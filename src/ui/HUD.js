@@ -88,7 +88,7 @@ export class HUD {
         return el(
           'div',
           { class: 'seat' + (active ? ' active' : '') },
-          el('span', { class: 'swatch', style: `background:${pal[colour]}` }),
+          el('span', { class: 'swatch', style: `background:var(--color-player-${colour}, ${pal[colour]})` }),
           el(
             'span',
             {},

@@ -4,12 +4,12 @@ import { generateBoard } from './tilings/Tiling.js';
 import { Game } from './engine/Game.js';
 import { Clock } from './engine/Clock.js';
 import { Renderer } from './render/Renderer.js';
-import { THEMES } from './render/Themes.js';
+import { THEMES, THEME_LIST, THEME_IDS, applyTheme } from './render/Themes.js';
 import { HUD } from './ui/HUD.js';
 import { Settings } from './ui/Settings.js';
 import { Bot } from './ai/Bot.js';
 
-const themeIds = Object.keys(THEMES);
+const themeIds = THEME_IDS;
 const DISPLAY_KEY = 'bridges.display';
 
 // Display settings are per device (localStorage); game config is per game (URL).
@@ -31,6 +31,7 @@ function saveDisplay(d) {
 }
 
 let display = loadDisplay();
+applyTheme(display.theme);
 
 const canvas = document.getElementById('gl');
 let renderer;
@@ -69,7 +70,7 @@ const hud = new HUD({
 const settings = new Settings({
   dialogEl: document.getElementById('settings'),
   tilings: tilingList,
-  themes: themeIds,
+  themes: THEME_LIST,
   onConfig: (partial) => start(normalize({ ...config, ...partial }, tilingIds), []),
   onDisplay: (partial) => applyDisplay(normalizeDisplay({ ...display, ...partial }, themeIds)),
 });
@@ -83,6 +84,7 @@ function refresh() {
 function applyDisplay(d) {
   display = d;
   saveDisplay(d);
+  applyTheme(d.theme);
   renderer.setDisplay(d, game);
   hud.setTheme(THEMES[d.theme]);
   settings.setDisplay(d);

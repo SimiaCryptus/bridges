@@ -1,13 +1,15 @@
 :root {
-  --bg: #14171c;
-  --panel: rgba(22, 26, 33, 0.86);
-  --panel-solid: #171b22;
-  --fg: #e6e9ef;
-  --muted: #9aa3b2;
-  --accent: #7cc4ff;
-  --p0: #e5484d;
-  --p1: #3b82f6;
-  --p2: #eab308;
+  --bg: var(--color-canvas);
+  --panel: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+  --panel-solid: var(--color-surface-1);
+  --fg: var(--color-text);
+  --muted: var(--color-text-muted);
+  --accent: var(--color-brand);
+  --border-subtle: color-mix(in oklab, var(--color-border) 28%, transparent);
+  --border-med: color-mix(in oklab, var(--color-border) 42%, transparent);
+  --p0: var(--color-player-0);
+  --p1: var(--color-player-1);
+  --p2: var(--color-player-2);
   font-family:
     system-ui,
     -apple-system,
@@ -39,7 +41,7 @@ aside {
   top: 12px;
   padding: 14px 16px;
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   backdrop-filter: blur(8px);
   max-height: calc(100% - 24px);
@@ -75,8 +77,8 @@ h1 {
   border-radius: 6px;
 }
 .seat.active {
-  background: rgba(255, 255, 255, 0.08);
-  outline: 1px solid rgba(255, 255, 255, 0.15);
+  background: color-mix(in oklab, var(--color-text) 8%, transparent);
+  outline: 1px solid var(--border-med);
 }
 .seat .bot {
   color: var(--muted);
@@ -88,13 +90,13 @@ h1 {
   font-weight: 600;
 }
 .seat .clock.low {
-  color: #f87171;
+  color: var(--color-danger);
 }
 .swatch {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-text) 28%, transparent);
 }
 .meter {
   color: var(--muted);
@@ -112,19 +114,25 @@ h1 {
   margin: 8px 0 0;
 }
 button {
-  background: #262c36;
+  background: var(--color-surface-2);
   color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-med);
   border-radius: 8px;
   padding: 6px 10px;
   cursor: pointer;
   font: inherit;
 }
 button:hover {
-  background: #313949;
+  background: var(--color-surface-3);
 }
 button.primary {
-  border-color: rgba(124, 196, 255, 0.45);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  border-color: transparent;
+  font-weight: 600;
+}
+button.primary:hover {
+  background: color-mix(in oklab, var(--color-brand) 88%, var(--color-text));
 }
 button[hidden] {
   display: none;
@@ -143,7 +151,7 @@ button[hidden] {
 dialog#settings {
   background: var(--panel-solid);
   color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-med);
   border-radius: 14px;
   padding: 0;
   width: min(560px, calc(100% - 24px));
@@ -181,7 +189,7 @@ button.close {
   border-radius: 50%;
 }
 fieldset {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 10px 12px 4px;
   margin: 0;
@@ -217,11 +225,12 @@ select,
 input[type='range'] {
   width: 100%;
   font: inherit;
+  accent-color: var(--color-brand);
 }
 select {
-  background: #1c2129;
+  background: var(--color-surface-2);
   color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-med);
   border-radius: 6px;
   padding: 4px;
 }
@@ -246,12 +255,12 @@ output {
   white-space: nowrap;
 }
 .badge.clean {
-  background: #16391f;
-  color: #8be59a;
+  background: color-mix(in oklab, var(--color-success) 18%, var(--color-surface-1));
+  color: var(--color-success);
 }
 .badge.pinched {
-  background: #3d2a12;
-  color: #f3c56b;
+  background: color-mix(in oklab, var(--color-warning) 18%, var(--color-surface-1));
+  color: var(--color-warning);
 }
 .hint {
   color: var(--muted);
@@ -260,7 +269,56 @@ output {
   margin: -2px 0 10px;
 }
 .hint.warn {
-  color: #f3c56b;
+  color: var(--color-warning);
+}
+
+/* ---- theme swatch grid (Settings -> Display) ---- */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 6px;
+  margin: 2px 0 10px;
+}
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--fg);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.theme-card:hover {
+  background: var(--color-surface-3);
+  border-color: var(--border-med);
+}
+.theme-card.active {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 1px var(--color-brand);
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-2));
+  font-weight: 600;
+}
+.theme-chips {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+}
+.theme-chips i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in oklab, var(--color-text) 24%, transparent);
+}
+.theme-card-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #toasts {
@@ -274,7 +332,7 @@ output {
 }
 .toast {
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-med);
   border-radius: 8px;
   padding: 8px 14px;
   animation: fade 3s forwards;
@@ -303,14 +361,14 @@ output {
   background: var(--panel);
   color: var(--fg);
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-med);
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 13px;
   backdrop-filter: blur(8px);
 }
 .home-link:hover {
-  background: #313949;
+  background: var(--color-surface-3);
 }
 @media (max-width: 720px) {
   #hud {

@@ -191,18 +191,52 @@ export class Settings {
         text: 'Changing the board, the rules or the players starts a new game.',
       })
     );
+    this.themeValue = themes[0]?.id ?? themes[0] ?? 'slate';
+    this.themeButtons = new Map();
+    const themeGrid = el(
+      'div',
+      { class: 'theme-grid', role: 'group', 'aria-label': 'Colour themes' },
+      ...themes.map((t) => {
+        const id = typeof t === 'string' ? t : t.id;
+        const label = typeof t === 'string' ? t : t.label;
+        const sw = typeof t === 'string' ? null : t.swatches;
+        const chips = sw
+          ? el(
+              'span',
+              { class: 'theme-chips', 'aria-hidden': 'true' },
+              el('i', { style: `background:${sw.canvas}` }),
+              el('i', { style: `background:${sw.surface}` }),
+              el('i', { style: `background:${sw.brand}` }),
+              el('i', { style: `background:${sw.accent}` })
+            )
+          : null;
+        const btn = el(
+          'button',
+          {
+            type: 'button',
+            class: 'theme-card',
+            'data-theme-id': id,
+            'aria-pressed': 'false',
+            title: `${label}${t.colorScheme ? ` (${t.colorScheme})` : ''}`,
+            onclick: () => {
+              this.themeValue = id;
+              this._syncThemeButtons();
+              dispChanged();
+            },
+          },
+          chips,
+          el('span', { class: 'theme-card-label', text: label })
+        );
+        this.themeButtons.set(id, btn);
+        return btn;
+      })
+    );
+
     const display = el(
       'fieldset',
       {},
       el('legend', { text: 'Display' }),
-      row(
-        'Theme',
-        select(
-          'theme',
-          themes.map((t) => [t, t]),
-          dispChanged
-        )
-      ),
+      themeGrid,
       row(
         'Borders',
         select(
@@ -302,10 +336,18 @@ export class Settings {
     f.clock.value = key;
   }
 
+  _syncThemeButtons() {
+    for (const [id, btn] of this.themeButtons) {
+      const active = id === this.themeValue;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
   readDisplay() {
     const f = this.fields;
     return {
-      theme: f.theme.value,
+      theme: this.themeValue,
       borders: f.borders.value,
       links: f.links.checked,
       animations: f.animations.checked,
@@ -314,7 +356,8 @@ export class Settings {
 
   setDisplay(d) {
     const f = this.fields;
-    f.theme.value = d.theme;
+    this.themeValue = d.theme;
+    this._syncThemeButtons();
     f.borders.value = d.borders;
     f.links.checked = !!d.links;
     f.animations.checked = !!d.animations;

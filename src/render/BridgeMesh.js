@@ -16,7 +16,10 @@ export class BridgeMesh extends THREE.Group {
           metalness: 0.55,
         })
     );
-    this.cutMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 1 });
+    this.cutMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(theme.cut),
+      roughness: 1,
+    });
   }
 
   addBridge(b) {

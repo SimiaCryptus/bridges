@@ -114,7 +114,7 @@ export class BoardMesh extends THREE.Mesh {
     geo.setAttribute('aConn', new THREE.BufferAttribute(cn, 1));
 
     const palette = [theme.empty, ...theme.players].slice(0, 4);
-    while (palette.length < 4) palette.push('#888888');
+    while (palette.length < 4) palette.push(theme.rail);
     const mat = new THREE.ShaderMaterial({
       vertexShader,
       fragmentShader,

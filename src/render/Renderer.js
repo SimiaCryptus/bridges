@@ -30,9 +30,10 @@ export class Renderer {
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
     this.rig = new CameraRig(this.camera, canvas);
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.2);
-    key.position.set(6, 12, 8);
-    this.scene.add(key, new THREE.HemisphereLight(0xdde6ff, 0x30281c, 0.9));
+    this.keyLight = new THREE.DirectionalLight(this.theme.sun, 2.2);
+    this.keyLight.position.set(6, 12, 8);
+    this.hemiLight = new THREE.HemisphereLight(this.theme.sky, this.theme.ground, 0.9);
+    this.scene.add(this.keyLight, this.hemiLight);
 
     this.table = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
@@ -105,6 +106,9 @@ export class Renderer {
       this.theme = THEMES[this.display.theme] ?? THEMES.slate;
       this.scene.background.set(this.theme.background);
       this.table.material.color.set(this.theme.table);
+      this.keyLight.color.set(this.theme.sun);
+      this.hemiLight.color.set(this.theme.sky);
+      this.hemiLight.groundColor.set(this.theme.ground);
       if (this.board) {
         this.setBoard(this.board, false);
         if (game) this.sync(game);
@@ -178,7 +182,7 @@ export class Renderer {
     for (const side of board.sides) {
       const arc = board.arcs[side.id];
       const col = new THREE.Color(
-        neutral ? this.theme.rail : (this.theme.players[arc.owner] ?? '#888888')
+        neutral ? this.theme.rail : (this.theme.players[arc.owner] ?? this.theme.rail)
       ).multiplyScalar(neutral ? 1 : 0.8);
       const dx = side.b[0] - side.a[0],
         dy = side.b[1] - side.a[1];
