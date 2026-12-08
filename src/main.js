@@ -5,6 +5,7 @@ import { Game } from './engine/Game.js';
 import { Clock } from './engine/Clock.js';
 import { Renderer } from './render/Renderer.js';
 import { THEMES, THEME_LIST, THEME_IDS, applyTheme } from './render/Themes.js';
+import { createThemeSync } from './render/themeSync.js';
 import { HUD } from './ui/HUD.js';
 import { Settings } from './ui/Settings.js';
 import { Bot } from './ai/Bot.js';
@@ -12,7 +13,7 @@ import { Bot } from './ai/Bot.js';
 const themeIds = THEME_IDS;
 const DISPLAY_KEY = 'bridges.display';
 
-// Display settings are per device (localStorage); game config is per game (URL).
+// Display settings (non-theme) are per device (localStorage); game config is per game (URL).
 function loadDisplay() {
   let stored = {};
   try {
@@ -24,17 +25,35 @@ function loadDisplay() {
 }
 function saveDisplay(d) {
   try {
-    localStorage.setItem(DISPLAY_KEY, JSON.stringify(d));
+    const { borders, links, animations } = d;
+    localStorage.setItem(DISPLAY_KEY, JSON.stringify({ borders, links, animations }));
   } catch {
     /* private mode etc. */
   }
 }
 
 let display = loadDisplay();
-applyTheme(display.theme);
+let renderer, hud, settings;
+let config, board, game;
+
+const themeSync = createThemeSync({
+  gameId: 'bridges',
+  themes: THEME_LIST,
+  legacyStorageKeys: [DISPLAY_KEY],
+  onApply: (themeId) => {
+    display = { ...display, theme: themeId };
+    applyTheme(themeId);
+    document.documentElement.style.colorScheme = '';
+    if (renderer) renderer.setDisplay(display, game);
+    if (hud) {
+      hud.setTheme(THEMES[themeId]);
+      if (game) hud.update(game, config, board, tilings[config.tiling]);
+    }
+    if (settings) settings.setDisplay(display);
+  },
+});
 
 const canvas = document.getElementById('gl');
-let renderer;
 try {
   renderer = new Renderer(canvas, display);
 } catch (err) {
@@ -45,7 +64,6 @@ try {
   throw err;
 }
 
-let config, board, game;
 let clock = null,
   clockTimer = 0;
 const bot = new Bot();
@@ -55,7 +73,7 @@ let undoing = false;
 const isBot = (seat) => (config?.bots?.[seat] ?? 'human') !== 'human';
 const isBotTurn = () => game.phase === 'playing' && isBot(game.seatOf(game.turn));
 
-const hud = new HUD({
+hud = new HUD({
   hudEl: document.getElementById('hud'),
   toastEl: document.getElementById('toasts'),
   theme: THEMES[display.theme],
@@ -67,12 +85,21 @@ const hud = new HUD({
   onSettings: () => settings.open(),
 });
 
-const settings = new Settings({
+settings = new Settings({
   dialogEl: document.getElementById('settings'),
   tilings: tilingList,
   themes: THEME_LIST,
   onConfig: (partial) => start(normalize({ ...config, ...partial }, tilingIds), []),
-  onDisplay: (partial) => applyDisplay(normalizeDisplay({ ...display, ...partial }, themeIds)),
+  onDisplay: (partial) => {
+    const next = normalizeDisplay({ ...display, ...partial }, themeIds);
+    if (next.theme !== display.theme) {
+      display = { ...next, theme: display.theme };
+      saveDisplay(display);
+      themeSync.select(next.theme);
+    } else {
+      applyDisplay(next);
+    }
+  },
 });
 settings.setDisplay(display);
 
@@ -84,9 +111,7 @@ function refresh() {
 function applyDisplay(d) {
   display = d;
   saveDisplay(d);
-  applyTheme(d.theme);
   renderer.setDisplay(d, game);
-  hud.setTheme(THEMES[d.theme]);
   settings.setDisplay(d);
   if (game) hud.update(game, config, board, tilings[config.tiling]);
 }

@@ -10,13 +10,13 @@ export class Renderer {
   constructor(canvas, display = {}) {
     this.canvas = canvas;
     this.display = {
-      theme: 'slate',
+      theme: 'mainMenu',
       borders: 'anchored',
       links: true,
       animations: true,
       ...display,
     };
-    this.theme = THEMES[this.display.theme] ?? THEMES.slate;
+    this.theme = THEMES[this.display.theme] ?? THEMES.mainMenu;
     this.gl = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -103,7 +103,7 @@ export class Renderer {
     const themeChanged = display.theme !== undefined && display.theme !== this.display.theme;
     this.display = { ...this.display, ...display };
     if (themeChanged) {
-      this.theme = THEMES[this.display.theme] ?? THEMES.slate;
+      this.theme = THEMES[this.display.theme] ?? THEMES.mainMenu;
       this.scene.background.set(this.theme.background);
       this.table.material.color.set(this.theme.table);
       this.keyLight.color.set(this.theme.sun);

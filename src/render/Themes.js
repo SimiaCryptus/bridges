@@ -4,7 +4,7 @@ export { themes as THEME_LIST, themeIds as THEME_IDS, defaultTheme as DEFAULT_TH
 
 /** Per-theme physical tile geometry overrides (non-colour sculptural traits). */
 const GEOMETRY_OVERRIDES = {
-  paper: { gap: 0.03, height: 0.08, border: 0.08 },
+  newGame: { gap: 0.03, height: 0.08, border: 0.08 },
 };
 const DEFAULT_GEOMETRY = { gap: 0.05, height: 0.16, border: 0.1 };
 

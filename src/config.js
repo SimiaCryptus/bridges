@@ -51,12 +51,12 @@ export const DEFAULTS = Object.freeze({
  * part of the shared URL, and changing them never restarts a game.
  */
 export const DISPLAY_DEFAULTS = Object.freeze({
-  theme: 'slate',
+  theme: 'mainMenu',
   borders: 'anchored', // paint tile borders: off | anchored (group reaches an owned side) | spanning (reaches both)
   links: true, // link bars between connected tiles
   animations: true, // claim rise, ripple, hover lift
 });
-export function normalizeDisplay(partial = {}, themeIds = ['slate']) {
+export function normalizeDisplay(partial = {}, themeIds = ['mainMenu']) {
   const d = { ...DISPLAY_DEFAULTS, ...partial };
   if (!themeIds.includes(d.theme)) d.theme = DISPLAY_DEFAULTS.theme;
   if (!BORDER_MODES.includes(d.borders)) d.borders = DISPLAY_DEFAULTS.borders;

@@ -191,7 +191,7 @@ export class Settings {
         text: 'Changing the board, the rules or the players starts a new game.',
       })
     );
-    this.themeValue = themes[0]?.id ?? themes[0] ?? 'slate';
+    this.themeValue = themes[0]?.id ?? themes[0] ?? 'mainMenu';
     this.themeButtons = new Map();
     const themeGrid = el(
       'div',

@@ -10,34 +10,39 @@ export default {
     format: 'oklch',
     scope: ':root',
     switchMode: ['attribute'],
-    defaultTheme: 'slate',
+    defaultTheme: 'mainMenu',
     fallback: false,
   },
 
-  pcad: `# Bridges — parametric OKLab colour system (10 themes across dark & light polarities)
+  pcad: `# Bridges — parametric OKLab colour system (8 Canonical Core + 2 Tier C signature themes)
 # Controls both the HUD/Settings stylesheets and the Three.js 3D board via CSS custom properties.
 space oklab
 units none deg
 gamut srgb
 
-var s1Step       = 0.025  locked  # canvas -> surface1 (HUD panel & settings dialog)
-var s2Step       = 0.065  locked  # canvas -> surface2 (buttons & inputs)
-var s3Step       = 0.11   locked  # canvas -> surface3 (button hover & active controls)
-var accentDH     = 150    locked  # colour-theory hue harmony from brand (180 comp, +-150 split, +-120 triadic)
-var accentC      = 0.14   locked  # secondary accent chroma
-var accentL      = 0.78   locked  # target lightness for secondary accent
-var textL        = 0.94   locked  # target lightness for primary body text
-var mutedL       = 0.74   locked  # target lightness for muted labels & hints
-var borderL      = 0.56   locked  # target lightness for UI borders
-var onBrandL     = 0.18   locked  # target lightness for text on primary buttons
-var statusL      = 0.80   locked  # target lightness for status badges & warnings
-var textFloor    = 7      locked  # AAA body text
-var mutedFloor   = 4.5    locked  # AA muted labels & hints
-var borderFloor  = 3      locked  # UI borders
-var onBrandFloor = 4.5    locked  # AA text on primary buttons
-var statusFloor  = 4.5    locked  # AA status badges & low-clock warning
+var s1Step        = 0.025  locked  # canvas -> surface1 (HUD panel & settings dialog)
+var s2Step        = 0.065  locked  # canvas -> surface2 (buttons & inputs)
+var s3Step        = 0.11   locked  # canvas -> surface3 (button hover & active controls)
+var hoverStep     = 0.06   locked  # brand -> brandHover lightness delta
+var accentDH      = 150    locked  # colour-theory hue harmony from brand (180 comp, +-150 split, +-120 triadic)
+var accentC       = 0.14   locked  # secondary accent chroma
+var accentL       = 0.78   locked  # target lightness for secondary accent
+var textL         = 0.94   locked  # target lightness for primary body text
+var mutedL        = 0.74   locked  # target lightness for muted labels & hints
+var borderL       = 0.56   locked  # target lightness for UI borders
+var onBrandL      = 0.18   locked  # target lightness for text on primary buttons
+var onAccentL     = 0.18   locked  # target lightness for text on accent surfaces
+var linkL         = 0.82   locked  # target lightness for links
+var statusL       = 0.80   locked  # target lightness for status badges & warnings
+var textFloor     = 7      locked  # AAA body text
+var mutedFloor    = 4.5    locked  # AA muted labels & hints
+var borderFloor   = 3      locked  # UI borders
+var onBrandFloor  = 4.5    locked  # AA text on primary buttons
+var onAccentFloor = 4.5    locked  # AA text on accent surfaces
+var linkFloor     = 4.5    locked  # AA link contrast against canvas
+var statusFloor   = 4.5    locked  # AA status badges & low-clock warning
 
-# ---- inputs (slate = default, preserves original Bridges palette) -------
+# ---- inputs (mainMenu = default dark, preserves original Bridges Slate palette) -------
 point canvas       at #14171c              anchor      # html/body & 3D scene background
 point brand        at #7cc4ff              anchor      # primary buttons, focus, active accents
 point player0      at #e5484d              anchor      # Player 1 cells, links, bridges, swatch
@@ -55,18 +60,21 @@ point statusGreen  at oklch(80% 0.14 148)  orientation # Hue family for clean ba
 point statusAmber  at oklch(82% 0.13 80)   orientation # Hue family for pinched/warn badge
 point statusRed    at oklch(74% 0.17 24)   orientation # Hue family for low-clock danger
 
-# ---- derived outputs (seeds = slate) ------------------------------------
-point surface1  at oklch(23% 0.012 256)  derived  # HUD panel & settings dialog
-point surface2  at oklch(27% 0.012 256)  derived  # buttons & select controls
-point surface3  at oklch(32% 0.012 256)  derived  # button hover & active states
-point text      at oklch(94% 0.014 256)  derived  # primary HUD copy
-point textMuted at oklch(74% 0.014 256)  derived  # secondary captions & hints
-point border    at oklch(56% 0.014 256)  derived  # panel & control outlines
-point accent    at oklch(78% 0.14 39)    derived  # colour-theory harmony secondary accent
-point onBrand   at oklch(18% 0.015 245)  derived  # text on primary / active buttons
-point success   at oklch(80% 0.14 148)   derived  # clean-board badge foreground
-point warning   at oklch(82% 0.13 80)    derived  # pinched-board & warning foreground
-point danger    at oklch(74% 0.17 24)    derived  # low-clock danger foreground
+# ---- derived outputs (seeds = mainMenu) ------------------------------------
+point surface1   at oklch(23% 0.012 256)  derived  # HUD panel & settings dialog
+point surface2   at oklch(27% 0.012 256)  derived  # buttons & select controls
+point surface3   at oklch(32% 0.012 256)  derived  # button hover & active states
+point text       at oklch(94% 0.014 256)  derived  # primary HUD copy
+point textMuted  at oklch(74% 0.014 256)  derived  # secondary captions & hints
+point border     at oklch(56% 0.014 256)  derived  # panel & control outlines
+point brandHover at oklch(85% 0.11 245)   derived  # hover state for primary brand controls
+point accent     at oklch(78% 0.14 39)    derived  # colour-theory harmony secondary accent
+point onBrand    at oklch(18% 0.015 245)  derived  # text on primary / active buttons
+point onAccent   at oklch(18% 0.015 39)   derived  # text on accent surfaces
+point link       at oklch(82% 0.12 245)   derived  # interactive link foreground
+point success    at oklch(80% 0.14 148)   derived  # clean-board badge foreground
+point warning    at oklch(82% 0.13 80)    derived  # pinched-board & warning foreground
+point danger     at oklch(74% 0.17 24)    derived  # low-clock danger foreground
 
 # ---- surfaces: lightness offsets from canvas, canvas hue & chroma -------
 dL canvas surface1 = s1Step
@@ -85,17 +93,32 @@ contrast text canvas      >= textFloor
 contrast textMuted canvas >= mutedFloor
 contrast border canvas    >= borderFloor
 
+# ---- brand hover & link -------------------------------------------------
+dL brand brandHover = hoverStep
+lock H brand brandHover weight 0.4
+lock C brand brandHover weight 0.15
+
+lock H brand link weight 0.3
+C link = 0.12 weight 0.2
+L link = linkL weight 0.2
+contrast link canvas >= linkFloor
+
 # ---- colour-theory secondary accent -------------------------------------
 dH brand accent = accentDH
 C accent = accentC
 L accent = accentL weight 0.2
 contrast accent canvas >= 4.5
 
-# ---- on-brand foreground ------------------------------------------------
+# ---- on-brand & on-accent foregrounds -----------------------------------
 lock H brand onBrand weight 0.2
 C onBrand = 0.015
 L onBrand = onBrandL weight 0.2
 contrast onBrand brand >= onBrandFloor
+
+lock H readingGray onAccent weight 0.2
+C onAccent = 0.015
+L onAccent = onAccentL weight 0.2
+contrast onAccent accent >= onAccentFloor
 
 # ---- semantic status colours --------------------------------------------
 lock H statusGreen success weight 0.4
@@ -114,15 +137,15 @@ L danger = statusL weight 0.2
 contrast danger canvas >= statusFloor
 
 # =========================================================================
-# DARK THEMES
+# CANONICAL CORE — DARK THEMES
 # =========================================================================
 
-theme slate {
+theme mainMenu {
   canvas at #14171c
   brand  at #7cc4ff
 }
 
-theme blueprint {
+theme hydroZone {
   canvas       at oklch(22% 0.062 252)
   brand        at oklch(84% 0.135 202)
   player0      at oklch(66% 0.19 28)
@@ -139,24 +162,29 @@ theme blueprint {
   var s1Step   = 0.035
   var s2Step   = 0.075
   var s3Step   = 0.12
+  var hoverStep = 0.05
   var accentDH = 180
   var accentC  = 0.14
   var accentL  = 0.80
+  var linkL    = 0.84
   var statusL  = 0.82
-  surface1  at oklch(25.5% 0.062 252)
-  surface2  at oklch(29.5% 0.062 252)
-  surface3  at oklch(34% 0.062 252)
-  text      at oklch(94% 0.022 242)
-  textMuted at oklch(76% 0.022 242)
-  border    at oklch(58% 0.022 242)
-  accent    at oklch(80% 0.14 22)
-  onBrand   at oklch(18% 0.015 202)
-  success   at oklch(82% 0.14 148)
-  warning   at oklch(82% 0.13 80)
-  danger    at oklch(78% 0.16 24)
+  surface1   at oklch(25.5% 0.062 252)
+  surface2   at oklch(29.5% 0.062 252)
+  surface3   at oklch(34% 0.062 252)
+  text       at oklch(94% 0.022 242)
+  textMuted  at oklch(76% 0.022 242)
+  border     at oklch(58% 0.022 242)
+  brandHover at oklch(89% 0.12 202)
+  accent     at oklch(80% 0.14 22)
+  onBrand    at oklch(18% 0.015 202)
+  onAccent   at oklch(18% 0.015 22)
+  link       at oklch(84% 0.12 202)
+  success    at oklch(82% 0.14 148)
+  warning    at oklch(82% 0.13 80)
+  danger     at oklch(78% 0.16 24)
 }
 
-theme forest {
+theme jungleBiome {
   canvas       at oklch(21% 0.036 158)
   brand        at oklch(88% 0.18 130)
   player0      at oklch(62% 0.18 28)
@@ -173,21 +201,26 @@ theme forest {
   var s1Step   = 0.035
   var s2Step   = 0.075
   var s3Step   = 0.12
+  var hoverStep = 0.05
   var accentDH = 120
   var accentC  = 0.13
   var accentL  = 0.78
+  var linkL    = 0.84
   var statusL  = 0.80
-  surface1  at oklch(24.5% 0.036 158)
-  surface2  at oklch(28.5% 0.036 158)
-  surface3  at oklch(33% 0.036 158)
-  text      at oklch(94% 0.016 158)
-  textMuted at oklch(74% 0.016 158)
-  border    at oklch(56% 0.016 158)
-  accent    at oklch(78% 0.13 250)
-  onBrand   at oklch(18% 0.015 130)
-  success   at oklch(80% 0.14 148)
-  warning   at oklch(80% 0.13 80)
-  danger    at oklch(76% 0.16 24)
+  surface1   at oklch(24.5% 0.036 158)
+  surface2   at oklch(28.5% 0.036 158)
+  surface3   at oklch(33% 0.036 158)
+  text       at oklch(94% 0.016 158)
+  textMuted  at oklch(74% 0.016 158)
+  border     at oklch(56% 0.016 158)
+  brandHover at oklch(93% 0.14 130)
+  accent     at oklch(78% 0.13 250)
+  onBrand    at oklch(18% 0.015 130)
+  onAccent   at oklch(18% 0.015 250)
+  link       at oklch(84% 0.12 130)
+  success    at oklch(80% 0.14 148)
+  warning    at oklch(80% 0.13 80)
+  danger     at oklch(76% 0.16 24)
 }
 
 theme synthwave {
@@ -204,26 +237,216 @@ theme synthwave {
   sceneGround  at oklch(18% 0.07 315)
   sceneSun     at oklch(94% 0.04 210)
   readingGray  at oklch(94% 0.022 292)
-  var s1Step   = 0.035
-  var s2Step   = 0.075
-  var s3Step   = 0.12
-  var accentDH = -140
-  var accentC  = 0.15
-  var accentL  = 0.82
-  var onBrandL = 0.14
-  var statusL  = 0.80
-  surface1  at oklch(21.5% 0.055 292)
-  surface2  at oklch(25.5% 0.055 292)
-  surface3  at oklch(30% 0.055 292)
-  text      at oklch(94% 0.022 292)
-  textMuted at oklch(74% 0.022 292)
-  border    at oklch(56% 0.022 292)
-  accent    at oklch(82% 0.15 198)
-  onBrand   at oklch(14% 0.015 338)
-  success   at oklch(80% 0.14 148)
-  warning   at oklch(80% 0.13 80)
-  danger    at oklch(76% 0.16 24)
+  var s1Step    = 0.035
+  var s2Step    = 0.075
+  var s3Step    = 0.12
+  var hoverStep = 0.06
+  var accentDH  = -140
+  var accentC   = 0.15
+  var accentL   = 0.82
+  var onBrandL  = 0.14
+  var onAccentL = 0.14
+  var linkL     = 0.80
+  var statusL   = 0.80
+  surface1   at oklch(21.5% 0.055 292)
+  surface2   at oklch(25.5% 0.055 292)
+  surface3   at oklch(30% 0.055 292)
+  text       at oklch(94% 0.022 292)
+  textMuted  at oklch(74% 0.022 292)
+  border     at oklch(56% 0.022 292)
+  brandHover at oklch(80% 0.18 338)
+  accent     at oklch(82% 0.15 198)
+  onBrand    at oklch(14% 0.015 338)
+  onAccent   at oklch(14% 0.015 198)
+  link       at oklch(80% 0.14 338)
+  success    at oklch(80% 0.14 148)
+  warning    at oklch(80% 0.13 80)
+  danger     at oklch(76% 0.16 24)
 }
+
+theme hardcoreMode {
+  canvas       at #000000
+  brand        at #00ff66
+  player0      at #ff2e2e
+  player1      at #00d4ff
+  player2      at #ffe600
+  sceneTable   at #141414
+  sceneRail    at #d4d4d4
+  sceneEmpty   at #383838
+  sceneCut     at #000000
+  sceneSky     at #ffffff
+  sceneGround  at #404040
+  sceneSun     at #ffffff
+  readingGray  at oklch(100% 0 0)
+  var s1Step    = 0.16
+  var s2Step    = 0.24
+  var s3Step    = 0.32
+  var hoverStep = -0.08
+  var accentDH  = 180
+  var accentC   = 0.18
+  var accentL   = 0.72
+  var textL     = 0.99
+  var mutedL    = 0.84
+  var borderL   = 0.72
+  var onBrandL  = 0.12
+  var onAccentL = 0.12
+  var linkL     = 0.88
+  var statusL   = 0.84
+  surface1   at oklch(16% 0 0)
+  surface2   at oklch(24% 0 0)
+  surface3   at oklch(32% 0 0)
+  text       at oklch(99% 0 0)
+  textMuted  at oklch(84% 0 0)
+  border     at oklch(72% 0 0)
+  brandHover at oklch(79% 0.22 148)
+  accent     at oklch(72% 0.18 328)
+  onBrand    at oklch(12% 0.015 150)
+  onAccent   at oklch(12% 0.005 0)
+  link       at oklch(88% 0.14 148)
+  success    at oklch(84% 0.16 148)
+  warning    at oklch(88% 0.15 88)
+  danger     at oklch(76% 0.20 24)
+}
+
+# =========================================================================
+# CANONICAL CORE — LIGHT THEMES
+# =========================================================================
+
+theme newGame {
+  canvas       at #f4f1ea
+  brand        at oklch(48% 0.15 256)
+  player0      at #d62828
+  player1      at #1d4ed8
+  player2      at #f59e0b
+  sceneTable   at #e8e3d8
+  sceneRail    at #b8ad9c
+  sceneEmpty   at #ffffff
+  sceneCut     at #2b2620
+  sceneSky     at #ffffff
+  sceneGround  at #c8bfa8
+  sceneSun     at #fffaf0
+  readingGray  at oklch(24% 0.016 78)
+  var s1Step    = -0.025
+  var s2Step    = -0.06
+  var s3Step    = -0.10
+  var hoverStep = -0.06
+  var accentDH  = 165
+  var accentC   = 0.13
+  var accentL   = 0.44
+  var textL     = 0.22
+  var mutedL    = 0.44
+  var borderL   = 0.54
+  var onBrandL  = 0.98
+  var onAccentL = 0.98
+  var linkL     = 0.44
+  var statusL   = 0.44
+  surface1   at oklch(93% 0.012 85)
+  surface2   at oklch(89.5% 0.012 85)
+  surface3   at oklch(85.5% 0.012 85)
+  text       at oklch(22% 0.016 78)
+  textMuted  at oklch(44% 0.016 78)
+  border     at oklch(54% 0.016 78)
+  brandHover at oklch(42% 0.15 256)
+  accent     at oklch(44% 0.13 61)
+  onBrand    at oklch(98% 0.015 256)
+  onAccent   at oklch(98% 0.015 61)
+  link       at oklch(44% 0.14 256)
+  success    at oklch(44% 0.14 148)
+  warning    at oklch(44% 0.13 72)
+  danger     at oklch(44% 0.16 24)
+}
+
+theme questLog {
+  canvas       at oklch(92% 0.032 68)
+  brand        at oklch(48% 0.145 36)
+  player0      at oklch(52% 0.18 26)
+  player1      at oklch(46% 0.15 242)
+  player2      at oklch(66% 0.15 80)
+  sceneTable   at oklch(86% 0.038 66)
+  sceneRail    at oklch(60% 0.062 56)
+  sceneEmpty   at oklch(98% 0.014 74)
+  sceneCut     at oklch(24% 0.032 48)
+  sceneSky     at oklch(98% 0.018 75)
+  sceneGround  at oklch(76% 0.044 64)
+  sceneSun     at oklch(99% 0.016 80)
+  readingGray  at oklch(24% 0.025 52)
+  var s1Step    = -0.03
+  var s2Step    = -0.065
+  var s3Step    = -0.105
+  var hoverStep = -0.06
+  var accentDH  = 180
+  var accentC   = 0.13
+  var accentL   = 0.42
+  var textL     = 0.22
+  var mutedL    = 0.43
+  var borderL   = 0.52
+  var onBrandL  = 0.98
+  var onAccentL = 0.98
+  var linkL     = 0.42
+  var statusL   = 0.42
+  surface1   at oklch(89% 0.032 68)
+  surface2   at oklch(85.5% 0.032 68)
+  surface3   at oklch(81.5% 0.032 68)
+  text       at oklch(22% 0.025 52)
+  textMuted  at oklch(43% 0.025 52)
+  border     at oklch(52% 0.025 52)
+  brandHover at oklch(42% 0.14 36)
+  accent     at oklch(42% 0.13 216)
+  onBrand    at oklch(98% 0.015 36)
+  onAccent   at oklch(98% 0.015 216)
+  link       at oklch(42% 0.13 36)
+  success    at oklch(42% 0.14 148)
+  warning    at oklch(42% 0.13 70)
+  danger     at oklch(42% 0.16 24)
+}
+
+theme powerUp {
+  canvas       at oklch(93% 0.028 128)
+  brand        at oklch(44% 0.125 148)
+  player0      at oklch(54% 0.19 28)
+  player1      at oklch(46% 0.15 258)
+  player2      at oklch(68% 0.15 86)
+  sceneTable   at oklch(87% 0.034 130)
+  sceneRail    at oklch(58% 0.052 138)
+  sceneEmpty   at oklch(99% 0.010 126)
+  sceneCut     at oklch(22% 0.025 142)
+  sceneSky     at oklch(99% 0.012 125)
+  sceneGround  at oklch(78% 0.038 132)
+  sceneSun     at oklch(99% 0.015 95)
+  readingGray  at oklch(24% 0.022 145)
+  var s1Step    = -0.03
+  var s2Step    = -0.065
+  var s3Step    = -0.105
+  var hoverStep = -0.06
+  var accentDH  = 180
+  var accentC   = 0.14
+  var accentL   = 0.43
+  var textL     = 0.22
+  var mutedL    = 0.44
+  var borderL   = 0.54
+  var onBrandL  = 0.98
+  var onAccentL = 0.98
+  var linkL     = 0.42
+  var statusL   = 0.43
+  surface1   at oklch(90% 0.028 128)
+  surface2   at oklch(86.5% 0.028 128)
+  surface3   at oklch(82.5% 0.028 128)
+  text       at oklch(22% 0.022 145)
+  textMuted  at oklch(44% 0.022 145)
+  border     at oklch(54% 0.022 145)
+  brandHover at oklch(38% 0.12 148)
+  accent     at oklch(43% 0.14 328)
+  onBrand    at oklch(98% 0.015 148)
+  onAccent   at oklch(98% 0.015 328)
+  link       at oklch(42% 0.12 148)
+  success    at oklch(43% 0.14 148)
+  warning    at oklch(43% 0.13 72)
+  danger     at oklch(43% 0.16 24)
+}
+
+# =========================================================================
+# TIER C — BRIDGES SIGNATURE THEMES
+# =========================================================================
 
 theme rosewood {
   canvas       at oklch(20% 0.050 350)
@@ -239,180 +462,29 @@ theme rosewood {
   sceneGround  at oklch(24% 0.045 352)
   sceneSun     at oklch(97% 0.022 65)
   readingGray  at oklch(94% 0.016 15)
-  var s1Step   = 0.035
-  var s2Step   = 0.075
-  var s3Step   = 0.12
-  var accentDH = 150
-  var accentC  = 0.12
-  var accentL  = 0.78
-  var statusL  = 0.80
-  surface1  at oklch(23.5% 0.050 350)
-  surface2  at oklch(27.5% 0.050 350)
-  surface3  at oklch(32% 0.050 350)
-  text      at oklch(94% 0.016 15)
-  textMuted at oklch(74% 0.016 15)
-  border    at oklch(56% 0.016 15)
-  accent    at oklch(78% 0.12 214)
-  onBrand   at oklch(18% 0.015 64)
-  success   at oklch(80% 0.14 148)
-  warning   at oklch(80% 0.13 80)
-  danger    at oklch(76% 0.16 24)
-}
-
-theme highContrast {
-  canvas       at #000000
-  brand        at #00ff66
-  player0      at #ff2e2e
-  player1      at #00d4ff
-  player2      at #ffe600
-  sceneTable   at #141414
-  sceneRail    at #d4d4d4
-  sceneEmpty   at #383838
-  sceneCut     at #000000
-  sceneSky     at #ffffff
-  sceneGround  at #404040
-  sceneSun     at #ffffff
-  readingGray  at oklch(100% 0 0)
-  var s1Step   = 0.16
-  var s2Step   = 0.24
-  var s3Step   = 0.32
-  var accentDH = 180
-  var accentC  = 0.20
-  var accentL  = 0.72
-  var textL    = 0.99
-  var mutedL   = 0.84
-  var borderL  = 0.72
-  var onBrandL = 0.12
-  var statusL  = 0.84
-  surface1  at oklch(16% 0 0)
-  surface2  at oklch(24% 0 0)
-  surface3  at oklch(32% 0 0)
-  text      at oklch(99% 0 0)
-  textMuted at oklch(84% 0 0)
-  border    at oklch(72% 0 0)
-  accent    at oklch(72% 0.20 330)
-  onBrand   at oklch(12% 0.015 150)
-  success   at oklch(84% 0.16 148)
-  warning   at oklch(88% 0.15 88)
-  danger    at oklch(76% 0.20 24)
-}
-
-# =========================================================================
-# LIGHT THEMES
-# =========================================================================
-
-theme paper {
-  canvas       at #f4f1ea
-  brand        at oklch(48% 0.15 256)
-  player0      at #d62828
-  player1      at #1d4ed8
-  player2      at #f59e0b
-  sceneTable   at #e8e3d8
-  sceneRail    at #b8ad9c
-  sceneEmpty   at #ffffff
-  sceneCut     at #2b2620
-  sceneSky     at #ffffff
-  sceneGround  at #c8bfa8
-  sceneSun     at #fffaf0
-  readingGray  at oklch(24% 0.016 78)
-  var s1Step   = -0.025
-  var s2Step   = -0.06
-  var s3Step   = -0.10
-  var accentDH = 165
-  var accentC  = 0.13
-  var accentL  = 0.44
-  var textL    = 0.22
-  var mutedL   = 0.44
-  var borderL  = 0.54
-  var onBrandL = 0.98
-  var statusL  = 0.44
-  surface1  at oklch(93% 0.012 85)
-  surface2  at oklch(89.5% 0.012 85)
-  surface3  at oklch(85.5% 0.012 85)
-  text      at oklch(22% 0.016 78)
-  textMuted at oklch(44% 0.016 78)
-  border    at oklch(54% 0.016 78)
-  accent    at oklch(44% 0.13 61)
-  onBrand   at oklch(98% 0.015 256)
-  success   at oklch(44% 0.14 148)
-  warning   at oklch(44% 0.13 72)
-  danger    at oklch(44% 0.16 24)
-}
-
-theme terracotta {
-  canvas       at oklch(92% 0.032 68)
-  brand        at oklch(48% 0.145 36)
-  player0      at oklch(52% 0.18 26)
-  player1      at oklch(46% 0.15 242)
-  player2      at oklch(66% 0.15 80)
-  sceneTable   at oklch(86% 0.038 66)
-  sceneRail    at oklch(60% 0.062 56)
-  sceneEmpty   at oklch(98% 0.014 74)
-  sceneCut     at oklch(24% 0.032 48)
-  sceneSky     at oklch(98% 0.018 75)
-  sceneGround  at oklch(76% 0.044 64)
-  sceneSun     at oklch(99% 0.016 80)
-  readingGray  at oklch(24% 0.025 52)
-  var s1Step   = -0.03
-  var s2Step   = -0.065
-  var s3Step   = -0.105
-  var accentDH = 180
-  var accentC  = 0.13
-  var accentL  = 0.42
-  var textL    = 0.22
-  var mutedL   = 0.43
-  var borderL  = 0.52
-  var onBrandL = 0.98
-  var statusL  = 0.42
-  surface1  at oklch(89% 0.032 68)
-  surface2  at oklch(85.5% 0.032 68)
-  surface3  at oklch(81.5% 0.032 68)
-  text      at oklch(22% 0.025 52)
-  textMuted at oklch(43% 0.025 52)
-  border    at oklch(52% 0.025 52)
-  accent    at oklch(42% 0.13 216)
-  onBrand   at oklch(98% 0.015 36)
-  success   at oklch(42% 0.14 148)
-  warning   at oklch(42% 0.13 70)
-  danger    at oklch(42% 0.16 24)
-}
-
-theme matcha {
-  canvas       at oklch(93% 0.028 128)
-  brand        at oklch(44% 0.125 148)
-  player0      at oklch(54% 0.19 28)
-  player1      at oklch(46% 0.15 258)
-  player2      at oklch(68% 0.15 86)
-  sceneTable   at oklch(87% 0.034 130)
-  sceneRail    at oklch(58% 0.052 138)
-  sceneEmpty   at oklch(99% 0.010 126)
-  sceneCut     at oklch(22% 0.025 142)
-  sceneSky     at oklch(99% 0.012 125)
-  sceneGround  at oklch(78% 0.038 132)
-  sceneSun     at oklch(99% 0.015 95)
-  readingGray  at oklch(24% 0.022 145)
-  var s1Step   = -0.03
-  var s2Step   = -0.065
-  var s3Step   = -0.105
-  var accentDH = 180
-  var accentC  = 0.14
-  var accentL  = 0.43
-  var textL    = 0.22
-  var mutedL   = 0.44
-  var borderL  = 0.54
-  var onBrandL = 0.98
-  var statusL  = 0.43
-  surface1  at oklch(90% 0.028 128)
-  surface2  at oklch(86.5% 0.028 128)
-  surface3  at oklch(82.5% 0.028 128)
-  text      at oklch(22% 0.022 145)
-  textMuted at oklch(44% 0.022 145)
-  border    at oklch(54% 0.022 145)
-  accent    at oklch(43% 0.14 328)
-  onBrand   at oklch(98% 0.015 148)
-  success   at oklch(43% 0.14 148)
-  warning   at oklch(43% 0.13 72)
-  danger    at oklch(43% 0.16 24)
+  var s1Step    = 0.035
+  var s2Step    = 0.075
+  var s3Step    = 0.12
+  var hoverStep = 0.05
+  var accentDH  = 150
+  var accentC   = 0.12
+  var accentL   = 0.78
+  var linkL     = 0.82
+  var statusL   = 0.80
+  surface1   at oklch(23.5% 0.050 350)
+  surface2   at oklch(27.5% 0.050 350)
+  surface3   at oklch(32% 0.050 350)
+  text       at oklch(94% 0.016 15)
+  textMuted  at oklch(74% 0.016 15)
+  border     at oklch(56% 0.016 15)
+  brandHover at oklch(87% 0.11 64)
+  accent     at oklch(78% 0.12 214)
+  onBrand    at oklch(18% 0.015 64)
+  onAccent   at oklch(18% 0.015 214)
+  link       at oklch(82% 0.12 64)
+  success    at oklch(80% 0.14 148)
+  warning    at oklch(80% 0.13 80)
+  danger     at oklch(76% 0.16 24)
 }
 
 theme sakura {
@@ -429,28 +501,34 @@ theme sakura {
   sceneGround  at oklch(80% 0.030 12)
   sceneSun     at oklch(99% 0.012 60)
   readingGray  at oklch(24% 0.020 350)
-  var s1Step   = -0.028
-  var s2Step   = -0.062
-  var s3Step   = -0.10
-  var accentDH = -150
-  var accentC  = 0.12
-  var accentL  = 0.44
-  var textL    = 0.22
-  var mutedL   = 0.44
-  var borderL  = 0.54
-  var onBrandL = 0.98
-  var statusL  = 0.44
-  surface1  at oklch(91.2% 0.022 14)
-  surface2  at oklch(87.8% 0.022 14)
-  surface3  at oklch(84% 0.022 14)
-  text      at oklch(22% 0.020 350)
-  textMuted at oklch(44% 0.020 350)
-  border    at oklch(54% 0.020 350)
-  accent    at oklch(44% 0.12 198)
-  onBrand   at oklch(98% 0.015 348)
-  success   at oklch(44% 0.14 148)
-  warning   at oklch(44% 0.13 72)
-  danger    at oklch(44% 0.16 24)
+  var s1Step    = -0.028
+  var s2Step    = -0.062
+  var s3Step    = -0.10
+  var hoverStep = -0.06
+  var accentDH  = -150
+  var accentC   = 0.12
+  var accentL   = 0.44
+  var textL     = 0.22
+  var mutedL    = 0.44
+  var borderL   = 0.54
+  var onBrandL  = 0.98
+  var onAccentL = 0.98
+  var linkL     = 0.44
+  var statusL   = 0.44
+  surface1   at oklch(91.2% 0.022 14)
+  surface2   at oklch(87.8% 0.022 14)
+  surface3   at oklch(84% 0.022 14)
+  text       at oklch(22% 0.020 350)
+  textMuted  at oklch(44% 0.020 350)
+  border     at oklch(54% 0.020 350)
+  brandHover at oklch(40% 0.15 348)
+  accent     at oklch(44% 0.12 198)
+  onBrand    at oklch(98% 0.015 348)
+  onAccent   at oklch(98% 0.015 198)
+  link       at oklch(44% 0.13 348)
+  success    at oklch(44% 0.14 148)
+  warning    at oklch(44% 0.13 72)
+  danger     at oklch(44% 0.16 24)
 }
 
 solver gauss-newton iterations 200 tolerance 1e-6`,
