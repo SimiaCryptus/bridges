@@ -29,7 +29,6 @@ export class HUD {
     this.badge = el('span', { class: 'badge' });
     this.summaryText = el('span', { class: 'summary-text' });
     hudEl.append(
-      el('h1', { text: 'Bridges' }),
       this.status,
       this.seats,
       el(
