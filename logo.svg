@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161f33"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c628c" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#222d45" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="blueTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#85c7ff"/>
+      <stop offset="100%" stop-color="#2b75db"/>
+    </linearGradient>
+    <linearGradient id="blueArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8daff"/>
+      <stop offset="45%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#2260c4"/>
+    </linearGradient>
+    <linearGradient id="redTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8e87"/>
+      <stop offset="100%" stop-color="#d63d47"/>
+    </linearGradient>
+    <linearGradient id="boardBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2b42"/>
+      <stop offset="100%" stop-color="#121929"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)" stroke="url(#rim)" stroke-width="4.5"/>
+
+  <!-- Centered isometric diamond board (shifted +12y and scaled slightly larger) -->
+  <g transform="translate(0, 12)">
+    <!-- 3D Board base thickness -->
+    <polygon points="256,104 452,250 452,276 256,422 60,276 60,250" fill="#0b101c"/>
+    <!-- Board top surface -->
+    <polygon points="256,94 452,240 256,386 60,240" fill="url(#boardBase)" stroke="#324366" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Colored player edge rails (Blue: TL & BR, Coral-Red: TR & BL) -->
+    <path d="M 62,238 L 254,96" stroke="#58a6ff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 258,384 L 450,242" stroke="#58a6ff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 258,96 L 450,238" stroke="#ff6b6b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 62,242 L 254,384" stroke="#ff6b6b" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Neutral tessellation cells (top, bottom, far-left, far-right) -->
+    <polygon points="256,116 308,155 256,194 204,155" fill="#23304a" stroke="#37496e" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="256,286 308,325 256,364 204,325" fill="#23304a" stroke="#37496e" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="140,201 192,240 140,279 88,240" fill="#23304a" stroke="#37496e" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="372,201 424,240 372,279 320,240" fill="#23304a" stroke="#37496e" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Coral-Red claimed tiles (Bottom-Left to Top-Right, severed beneath bridge) -->
+    <!-- Red tile BL -->
+    <polygon points="146,288 198,327 198,342 146,303" fill="#94242f"/>
+    <polygon points="250,288 198,327 198,342 250,303" fill="#b8323e"/>
+    <polygon points="198,249 250,288 198,327 146,288" fill="url(#redTile)" stroke="#ffb8b3" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Red tile TR -->
+    <polygon points="262,192 314,231 314,246 262,207" fill="#94242f"/>
+    <polygon points="366,192 314,231 314,246 366,207" fill="#b8323e"/>
+    <polygon points="314,153 366,192 314,231 262,192" fill="url(#redTile)" stroke="#ffb8b3" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Bold severed red connector stubs with crisp flat cut-off ends -->
+    <polygon points="210,256 238,235 250,244 222,265" fill="#ff6b6b" stroke="#ffb8b3" stroke-width="1.5"/>
+    <polygon points="262,217 290,196 302,205 274,226" fill="#ff6b6b" stroke="#ffb8b3" stroke-width="1.5"/>
+
+    <!-- Cast shadow of the bridge directly over the severed red gap -->
+    <ellipse cx="256" cy="242" rx="44" ry="24" fill="#070a12" opacity="0.8"/>
+
+    <!-- Blue claimed tiles (Top-Left to Bottom-Right) -->
+    <!-- Blue tile TL -->
+    <polygon points="146,192 198,231 198,246 146,207" fill="#1a478f"/>
+    <polygon points="250,192 198,231 198,246 250,207" fill="#235bb5"/>
+    <polygon points="198,153 250,192 198,231 146,192" fill="url(#blueTile)" stroke="#c2e4ff" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Blue tile BR -->
+    <polygon points="262,288 314,327 314,342 262,303" fill="#1a478f"/>
+    <polygon points="366,288 314,327 314,342 366,303" fill="#235bb5"/>
+    <polygon points="314,249 366,288 314,327 262,288" fill="url(#blueTile)" stroke="#c2e4ff" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Sculpted 3D Arched Overpass Bridge spanning TL Blue to BR Blue -->
+    <!-- Side wall / 3D underside depth -->
+    <path d="M 184,196 C 228,128 286,158 326,284 L 306,298 C 272,188 226,162 184,212 Z" fill="#184287" stroke="#0f2d5e" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Main arched bridge deck -->
+    <path d="M 180,188 C 232,110 294,144 334,274 L 308,292 C 274,174 226,144 176,204 Z" fill="url(#blueArch)" stroke="#d9f0ff" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Specular ridge highlight along arch crest -->
+    <path d="M 192,184 C 236,128 284,154 316,262" fill="none" stroke="#edf7ff" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+
+    <!-- Warm amber anchor pins on the two bridge ends -->
+    <circle cx="198" cy="192" r="11" fill="#f0b429" stroke="#fff4cc" stroke-width="3"/>
+    <circle cx="314" cy="286" r="11" fill="#f0b429" stroke="#fff4cc" stroke-width="3"/>
+  </g>
+</svg>

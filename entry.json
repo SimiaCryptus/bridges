@@ -5,6 +5,7 @@
     "href": "index.html",
     "readme": "README.md",
     "video": "/videos/Demo_Bridges.mp4",
+    "thumbnail": "logo.svg",
     "order": 4,
     "section": "games",
     "icon": "BR",
