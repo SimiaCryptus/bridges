@@ -20,6 +20,7 @@ import { Settings } from './ui/Settings.js';
 import { WelcomeOverlay, HelpDialog, PauseDialog } from './ui/Modals.js';
 import { recordResult } from './ui/stats.js';
 import { Bot } from './ai/Bot.js';
+import { initMultiplayer } from './net/multiplayer.js';
 
 const themeIds = THEME_IDS;
 const DISPLAY_KEY = 'bridges.display';
@@ -45,7 +46,7 @@ function saveDisplay(d) {
 
 let display = loadDisplay();
 let renderer, hud, settings, welcome, help, pauseDialog;
-let config, board, game;
+let config, board, game, mp;
 let paused = false;
 
 const themeSync = createThemeSync({
@@ -106,7 +107,8 @@ function syncUrl() {
     url.searchParams.delete('classic');
     if (url.searchParams.get('mode') === 'classic') url.searchParams.delete('mode');
   }
-  url.hash = toHash(config, game.moves);
+  // In online rooms, omit move list from hash so URLs stay clean & ?room= stays intact
+  url.hash = toHash(config, mp?.isActive() ? [] : game.moves);
   history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
 
@@ -139,13 +141,38 @@ hud = new HUD({
   hudEl: document.getElementById('hud'),
   toastEl: document.getElementById('toasts'),
   theme: THEMES[display.theme],
-  onUndo: () => undoMove(),
-  onSwap: () => game.canSwap() && !isBotTurn() && game.swap(),
-  onPass: () => game.canPass() && !isBotTurn() && game.pass(),
-  onNew: () => start(config, []),
+  onUndo: () => {
+    if (!mp?.isActive()) undoMove();
+  },
+  onSwap: () => {
+    if (!game.canSwap() || isBotTurn()) return;
+    if (mp?.isActive()) {
+      if (mp.canActLocal()) mp.submitMove(SWAP);
+    } else {
+      game.swap();
+    }
+  },
+  onPass: () => {
+    if (!game.canPass() || isBotTurn()) return;
+    if (mp?.isActive()) {
+      if (mp.canActLocal()) mp.submitMove(PASS);
+    } else {
+      game.pass();
+    }
+  },
+  onNew: () => {
+    if (!mp?.isActive()) start(config, []);
+  },
+  onForfeit: () => {
+    if (mp?.isActive() && window.confirm('Forfeit this online match?')) mp.forfeit();
+  },
+  onRematch: () => mp?.voteRematch(),
+  onCopyInvite: () => mp?.copyInviteLink(),
   onCopy: () => navigator.clipboard?.writeText(location.href).then(() => hud.toast('Link copied')),
   onSettings: () => settings.open(),
-  onPause: () => (paused ? resumeGame() : pauseGame()),
+  onPause: () => {
+    if (!mp?.isActive()) paused ? resumeGame() : pauseGame();
+  },
   onHelp: () => help.toggle(),
   onResetView: () => renderer.resetView(),
 });
@@ -407,7 +434,12 @@ function start(cfg, moves) {
 
 renderer.onPick = (id) => {
   if (!isInteractive()) return;
-  if (id >= 0 && game.isLegal(id) && !isBotTurn()) game.play(id);
+  if (id < 0 || !game.isLegal(id) || isBotTurn()) return;
+  if (mp?.isActive()) {
+    if (mp.canActLocal()) mp.submitMove(id);
+  } else {
+    game.play(id);
+  }
 };
 
 // ---- keyboard & visibility ----------------------------------------------
@@ -479,15 +511,25 @@ window.addEventListener('keydown', (e) => {
   if (settings.isOpen || help.isOpen || pauseDialog.isOpen) return;
 
   const k = e.key.toLowerCase();
-  if (k === 'u' || k === 'z') undoMove();
-  else if (k === 'n') start(config, []);
-  else if (k === 'p') {
-    if (game.canPass() && !isBotTurn()) game.pass();
-    else pauseGame();
+  if (k === 'u' || k === 'z') {
+    if (!mp?.isActive()) undoMove();
+  } else if (k === 'n') {
+    if (!mp?.isActive()) start(config, []);
+  } else if (k === 'p') {
+    if (game.canPass() && !isBotTurn()) {
+      if (mp?.isActive()) {
+        if (mp.canActLocal()) mp.submitMove(PASS);
+      } else {
+        game.pass();
+      }
+    } else if (!mp?.isActive()) {
+      pauseGame();
+    }
   } else if (k === 's') settings.open();
 });
 
 document.addEventListener('visibilitychange', () => {
+  if (mp?.isActive()) return;
   if (document.hidden && !paused && !welcome?.isOpen && game?.phase === 'playing') {
     if (clock || game.moves.length > 0) {
       pauseGame();
@@ -523,8 +565,26 @@ if (!autostart) {
 
 start(c0, m0);
 
+mp = initMultiplayer({
+  getConfig: () => config,
+  getGame: () => game,
+  getClock: () => clock,
+  normalizeConfig: (partial) => normalize(partial, tilingIds),
+  startOnlineBoard: (cfg) => {
+    welcome.hide();
+    paused = false;
+    renderer.rig.enabled = true;
+    start(cfg, []);
+  },
+  toast: (msg) => hud.toast(msg),
+  onMpUiUpdate: (mpState) => {
+    hud.setMultiplayerState(mpState, mp ? mp.canActLocal() : true);
+    if (game && board && config) hud.update(game, config, board, tilings[config.tiling]);
+  },
+});
+
 // Minimal read-only handle for E2E tests and automated demos.
 Object.defineProperty(window, '__bridges', {
-  get: () => ({ renderer, board, game, config, display, hud, settings, welcome, help, pauseDialog }),
+  get: () => ({ renderer, board, game, config, display, hud, settings, welcome, help, pauseDialog, mp }),
   configurable: true,
 });

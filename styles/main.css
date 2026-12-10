@@ -634,3 +634,58 @@ output {
     display: none;
   }
 }
+
+/* Online Multiplayer Banner & Presence Dot inside #hud */
+.mp-banner {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent, #7c5cff);
+  background: color-mix(in oklab, var(--accent, #7c5cff) 12%, var(--panel, #141824));
+  font-size: 12px;
+}
+
+.mp-banner .mp-msg {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.mp-banner .mp-qr {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 8px;
+}
+
+.mp-banner .mp-qr svg {
+  border-radius: 6px;
+  display: block;
+}
+
+.mp-banner .mp-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mp-banner button {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.mp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.mp-dot.on {
+  background: #3fb950;
+}
+
+.mp-dot.off {
+  background: #8b95a8;
+  opacity: 0.6;
+}
