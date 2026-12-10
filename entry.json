@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "/videos/Demo_Bridges.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/01-core-gameplay/screenshots/03-arched-bridge.png",
+        "demo/series/04-winning-paths-and-themes/screenshots/01-winning-path.png",
+        "demo/series/02-tessellations-and-sizes/screenshots/02-hex-classic.png",
+        "demo/series/02-tessellations-and-sizes/screenshots/03-cairo-pentagons.png",
+        "demo/series/02-tessellations-and-sizes/screenshots/04-three-player-hexagon.png",
+        "demo/series/04-winning-paths-and-themes/screenshots/03-theme-synthwave.png"
+    ],
+    "display": "catalog-display.js",
     "order": 4,
     "section": "games",
     "icon": "BR",
