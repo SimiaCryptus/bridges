@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Bridges — a three-dimensional generalization of classic Hex played across eleven mathematical tessellations.",
+  "durationMs": 7360,
+  "createdAt": "2026-12-10T19:19:19.753Z"
+}

@@ -56,10 +56,13 @@ const clockText = (key, [time, inc]) =>
  * (via `onConfig`); display changes apply live (via `onDisplay`).
  */
 export class Settings {
-  constructor({ dialogEl, tilings, themes, onConfig, onDisplay }) {
+  constructor({ dialogEl, tilings, themes, onConfig, onDisplay, onReset }) {
     this.dialog = dialogEl;
+    this.dialog.setAttribute('role', 'dialog');
+    this.dialog.setAttribute('aria-modal', 'true');
     this.onConfig = onConfig;
     this.onDisplay = onDisplay;
+    this.onReset = onReset;
     this.fields = {};
     this.clockValues = { ...CLOCKS };
 
@@ -99,10 +102,20 @@ export class Settings {
     this.goalHint = el('p', { class: 'hint' });
     this.borderHint = el('p', { class: 'hint' });
 
+    this.classicHint = el('p', {
+      class: 'hint',
+      text: 'Classic Mode locks a flat 2D hexagonal board with pure planar Hex connection rules and zero 3D overpass bridges.',
+    });
+
     const board = el(
       'fieldset',
       {},
       el('legend', { text: 'Board' }),
+      checkRow(
+        check('classic', cfgChanged),
+        'Classic Mode — flat 2D Hex board (no 3D overpasses)'
+      ),
+      this.classicHint,
       row(
         'Tiling',
         select(
@@ -250,6 +263,22 @@ export class Settings {
       checkRow(check('animations', dispChanged), 'Animations (claim rise, ripple, hover lift)')
     );
 
+    const footer = el(
+      'div',
+      { class: 'settings-footer' },
+      el('button', {
+        type: 'button',
+        text: 'Reset to Defaults',
+        onclick: () => this.onReset?.(),
+      }),
+      el('button', {
+        type: 'button',
+        class: 'primary',
+        text: 'Done',
+        onclick: () => this.close(),
+      })
+    );
+
     this.dialog.append(
       el(
         'div',
@@ -259,6 +288,7 @@ export class Settings {
           {},
           el('h2', { id: 'settings-title', text: 'Settings' }),
           el('button', {
+            type: 'button',
             class: 'close',
             'aria-label': 'Close settings',
             text: '×',
@@ -268,7 +298,8 @@ export class Settings {
         board,
         rules,
         players,
-        display
+        display,
+        footer
       )
     );
     // click on the backdrop (the dialog element itself, which has no padding) closes
@@ -294,6 +325,7 @@ export class Settings {
     const f = this.fields;
     const [time, increment] = this.clockValues[f.clock.value] ?? [0, 0];
     return {
+      classic: !!f.classic.checked,
       tiling: f.tiling.value,
       outline: f.outline.value,
       size: Number(f.size.value),
@@ -309,6 +341,8 @@ export class Settings {
 
   setConfig(cfg) {
     const f = this.fields;
+    const isClassic = !!cfg.classic;
+    f.classic.checked = isClassic;
     f.tiling.value = cfg.tiling;
     f.outline.value = cfg.outline;
     f.size.value = String(cfg.size);
@@ -319,7 +353,11 @@ export class Settings {
     f.pie.checked = cfg.variants.includes('pie');
     this.crossingHint.textContent = CROSSING_HINT[cfg.crossingMode] ?? '';
     this.goalHint.textContent = GOAL_HINT[cfg.goal] ?? '';
-    f.crossingMode.disabled = cfg.goal === 'go'; // liberties are edge-only in Go
+    f.tiling.disabled = isClassic;
+    f.outline.disabled = isClassic;
+    f.edgeMode.disabled = isClassic;
+    f.goal.disabled = isClassic;
+    f.crossingMode.disabled = isClassic || cfg.goal === 'go'; // liberties are edge-only in Go
     this.seatRows.forEach((r, i) => {
       r.hidden = i >= cfg.players;
       f[`bot${i}`].value = cfg.bots?.[i] ?? 'human';

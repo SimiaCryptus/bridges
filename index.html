@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Bridges — Hex on any tiling</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -124,7 +124,71 @@
   <body>
     <canvas id="gl" aria-label="Bridges board"></canvas>
     <aside id="hud"></aside>
-    <dialog id="settings" aria-labelledby="settings-title"></dialog>
+    <section
+      id="welcome-overlay"
+      class="welcome-overlay overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+      hidden
+    >
+      <div class="welcome-card">
+        <h1 id="welcome-title">Bridges</h1>
+        <p class="welcome-hook">
+          Claim tiles to build an unbroken path connecting your opposite sides before your opponent does.
+        </p>
+        <div class="welcome-group">
+          <span class="welcome-label">Mode</span>
+          <div class="seg-control classic-mode-toggle" role="group" aria-label="Game mode">
+            <button type="button" class="seg-btn active" data-classic="false" aria-pressed="true">
+              Signature 3D
+            </button>
+            <button type="button" class="seg-btn" data-classic="true" aria-pressed="false">
+              Classic 2D Hex
+            </button>
+          </div>
+          <p id="welcome-mode-desc" class="welcome-desc">
+            3D arched overpasses across 11 exotic tilings &amp; crossing rules.
+          </p>
+        </div>
+        <div class="welcome-group">
+          <span class="welcome-label">Board Size</span>
+          <div class="seg-control" role="group" aria-label="Board size">
+            <button type="button" class="seg-btn" data-size="7" aria-pressed="false">7×7</button>
+            <button type="button" class="seg-btn" data-size="9" aria-pressed="false">9×9</button>
+            <button type="button" class="seg-btn active" data-size="11" aria-pressed="true">
+              11×11
+            </button>
+          </div>
+        </div>
+        <div class="welcome-group">
+          <span class="welcome-label">Opponent</span>
+          <div class="seg-control" role="group" aria-label="Opponent">
+            <button type="button" class="seg-btn active" data-opponent="human" aria-pressed="true">
+              2P Local
+            </button>
+            <button type="button" class="seg-btn" data-opponent="easy" aria-pressed="false">
+              Easy Bot
+            </button>
+            <button type="button" class="seg-btn" data-opponent="medium" aria-pressed="false">
+              Medium
+            </button>
+            <button type="button" class="seg-btn" data-opponent="hard" aria-pressed="false">
+              Hard
+            </button>
+          </div>
+        </div>
+        <button id="welcome-play" type="button" class="primary welcome-cta">Play</button>
+        <div class="welcome-secondary">
+          <button id="welcome-help" type="button">How to Play (?)</button>
+          <button id="welcome-settings" type="button">⚙ Settings</button>
+        </div>
+        <p id="welcome-stats" class="welcome-stats" aria-live="polite"></p>
+      </div>
+    </section>
+    <dialog id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title"></dialog>
+    <dialog id="help" role="dialog" aria-modal="true" aria-labelledby="help-title"></dialog>
+    <dialog id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title"></dialog>
     <div id="toasts" aria-live="polite"></div>
     <noscript><p class="nojs">Bridges needs JavaScript (ES modules + WebGL).</p></noscript>
     <script type="module" src="src/main.js"></script>

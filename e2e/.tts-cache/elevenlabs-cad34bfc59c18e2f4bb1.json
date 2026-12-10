@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "On pinched tilings where four or more tiles meet at a corner, diagonal claims can cross. The earlier connection arches gracefully overhead as a three-dimensional bridge, cleanly severing the rival path beneath it.",
+  "durationMs": 13520,
+  "createdAt": "2026-12-10T19:19:26.976Z"
+}

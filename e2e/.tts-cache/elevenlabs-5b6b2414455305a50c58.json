@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Whether you are practicing solo or tuning tournament rules, Bridges includes built-in bots, instant undo, the pie rule, and even a full Go ruleset.",
+  "durationMs": 9600,
+  "createdAt": "2026-12-10T19:22:03.305Z"
+}

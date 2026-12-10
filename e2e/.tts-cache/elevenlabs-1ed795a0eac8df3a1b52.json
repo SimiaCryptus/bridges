@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "That completes our tour of Bridges. Pick a tiling, connect your rails, and enjoy the game!",
+  "durationMs": 5360,
+  "createdAt": "2026-12-10T19:23:52.565Z"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "You can also fine-tune tile borders and link bars on the fly to highlight spanning chains cleanly.",
+  "durationMs": 6160,
+  "createdAt": "2026-12-10T19:23:50.186Z"
+}

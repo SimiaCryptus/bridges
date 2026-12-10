@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Every move is encoded directly into the page URL, so clicking Copy Link shares the exact match state for instant replay without any server.",
+  "durationMs": 8960,
+  "createdAt": "2026-12-10T19:23:44.150Z"
+}

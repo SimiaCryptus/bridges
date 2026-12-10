@@ -1,4 +1,13 @@
-import { DEFAULTS, SWAP, PASS, normalize, fromHash, toHash, normalizeDisplay } from './config.js';
+import {
+  DEFAULTS,
+  DISPLAY_DEFAULTS,
+  SWAP,
+  PASS,
+  normalize,
+  fromHash,
+  toHash,
+  normalizeDisplay,
+} from './config.js';
 import { tilings, tilingIds, tilingList } from './tilings/registry.js';
 import { generateBoard } from './tilings/Tiling.js';
 import { Game } from './engine/Game.js';
@@ -8,6 +17,8 @@ import { THEMES, THEME_LIST, THEME_IDS, applyTheme } from './render/Themes.js';
 import { createThemeSync } from './render/themeSync.js';
 import { HUD } from './ui/HUD.js';
 import { Settings } from './ui/Settings.js';
+import { WelcomeOverlay, HelpDialog, PauseDialog } from './ui/Modals.js';
+import { recordResult } from './ui/stats.js';
 import { Bot } from './ai/Bot.js';
 
 const themeIds = THEME_IDS;
@@ -33,8 +44,9 @@ function saveDisplay(d) {
 }
 
 let display = loadDisplay();
-let renderer, hud, settings;
+let renderer, hud, settings, welcome, help, pauseDialog;
 let config, board, game;
+let paused = false;
 
 const themeSync = createThemeSync({
   gameId: 'bridges',
@@ -64,6 +76,18 @@ try {
   throw err;
 }
 
+renderer.onContextLost = () => {
+  if (!welcome?.isOpen && !paused) pauseGame();
+  hud?.toast('Graphics context paused — waiting to restore…');
+};
+renderer.onContextRestored = () => {
+  if (board) {
+    renderer.setBoard(board, false, !!config?.classic);
+    if (game) renderer.sync(game);
+  }
+  hud?.toast('Graphics context restored');
+};
+
 let clock = null,
   clockTimer = 0;
 const bot = new Bot();
@@ -72,6 +96,44 @@ let undoing = false;
 
 const isBot = (seat) => (config?.bots?.[seat] ?? 'human') !== 'human';
 const isBotTurn = () => game.phase === 'playing' && isBot(game.seatOf(game.turn));
+const isInteractive = () => !paused && !welcome?.isOpen && !settings?.isOpen && !help?.isOpen;
+
+function syncUrl() {
+  const url = new URL(location.href);
+  if (config.classic) {
+    url.searchParams.set('classic', '1');
+  } else {
+    url.searchParams.delete('classic');
+    if (url.searchParams.get('mode') === 'classic') url.searchParams.delete('mode');
+  }
+  url.hash = toHash(config, game.moves);
+  history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
+function pauseSummary() {
+  if (!config) return '';
+  const mode = config.classic ? 'Classic 2D Hex' : `Signature · ${tilings[config.tiling]?.name ?? config.tiling}`;
+  return `${mode} · ${config.size}×${config.size}`;
+}
+
+function pauseGame() {
+  if (paused || welcome?.isOpen) return;
+  paused = true;
+  ++thinkToken;
+  hud?.setThinking(-1);
+  if (clock) clock.stop();
+  renderer.rig.enabled = false;
+  pauseDialog?.open(pauseSummary());
+}
+
+function resumeGame() {
+  if (!paused) return;
+  paused = false;
+  pauseDialog?.close();
+  renderer.rig.enabled = !welcome?.isOpen;
+  syncClock();
+  scheduleBot();
+}
 
 hud = new HUD({
   hudEl: document.getElementById('hud'),
@@ -83,13 +145,24 @@ hud = new HUD({
   onNew: () => start(config, []),
   onCopy: () => navigator.clipboard?.writeText(location.href).then(() => hud.toast('Link copied')),
   onSettings: () => settings.open(),
+  onPause: () => (paused ? resumeGame() : pauseGame()),
+  onHelp: () => help.toggle(),
+  onResetView: () => renderer.resetView(),
 });
 
 settings = new Settings({
   dialogEl: document.getElementById('settings'),
   tilings: tilingList,
   themes: THEME_LIST,
-  onConfig: (partial) => start(normalize({ ...config, ...partial }, tilingIds), []),
+  onConfig: (partial) => {
+    const next = normalize({ ...config, ...partial }, tilingIds);
+    // When turning Classic Mode off, restore default Signature tiling if still on hex+strict
+    if (!partial.classic && config.classic && partial.tiling === 'hex' && partial.crossingMode === 'strict') {
+      next.tiling = DEFAULTS.tiling;
+      next.crossingMode = DEFAULTS.crossingMode;
+    }
+    start(next, []);
+  },
   onDisplay: (partial) => {
     const next = normalizeDisplay({ ...display, ...partial }, themeIds);
     if (next.theme !== display.theme) {
@@ -100,12 +173,78 @@ settings = new Settings({
       applyDisplay(next);
     }
   },
+  onReset: () => {
+    const resetDisp = normalizeDisplay({ ...DISPLAY_DEFAULTS, theme: display.theme }, themeIds);
+    applyDisplay(resetDisp);
+    start(normalize({ ...DEFAULTS }, tilingIds), []);
+    hud.toast('Settings reset to defaults');
+  },
 });
 settings.setDisplay(display);
 
+help = new HelpDialog(document.getElementById('help'));
+
+pauseDialog = new PauseDialog({
+  dialogEl: document.getElementById('pause'),
+  onResume: () => resumeGame(),
+  onNew: () => {
+    paused = false;
+    renderer.rig.enabled = true;
+    start(config, []);
+  },
+  onSettings: () => {
+    paused = false;
+    renderer.rig.enabled = true;
+    settings.open();
+  },
+  onMainMenu: () => {
+    paused = false;
+    ++thinkToken;
+    if (clock) clock.stop();
+    renderer.rig.enabled = false;
+    welcome.syncFromConfig(config);
+    welcome.show();
+  },
+});
+
+welcome = new WelcomeOverlay({
+  overlayEl: document.getElementById('welcome-overlay'),
+  onModeChange: (sel) => {
+    const partial = {
+      ...config,
+      classic: sel.classic,
+      size: sel.size,
+      bots: sel.bots,
+    };
+    if (!sel.classic && config.classic) {
+      partial.tiling = DEFAULTS.tiling;
+      partial.crossingMode = DEFAULTS.crossingMode;
+    }
+    start(normalize(partial, tilingIds), []);
+  },
+  onPlay: (sel) => {
+    const partial = {
+      ...config,
+      classic: sel.classic,
+      size: sel.size,
+      bots: sel.bots,
+    };
+    if (!sel.classic && config.classic) {
+      partial.tiling = DEFAULTS.tiling;
+      partial.crossingMode = DEFAULTS.crossingMode;
+    }
+    welcome.hide();
+    paused = false;
+    renderer.rig.enabled = true;
+    start(normalize(partial, tilingIds), []);
+  },
+  onSettings: () => settings.open(),
+  onHelp: () => help.open(),
+});
+
 function refresh() {
   hud.update(game, config, board, tilings[config.tiling]);
-  history.replaceState(null, '', toHash(config, game.moves));
+  syncUrl();
 }
 
 function applyDisplay(d) {
@@ -127,7 +266,7 @@ function setupClock() {
   hud.setClock(clock);
 }
 function tickClock() {
-  if (!clock || game.phase !== 'playing') return;
+  if (!clock || paused || welcome?.isOpen || game.phase !== 'playing') return;
   const flagged = clock.tick();
   if (flagged >= 0) game.timeout(game.colourOf(flagged));
   else hud.updateClocks();
@@ -135,6 +274,10 @@ function tickClock() {
 /** After undo / replay: run whoever is on move now (only once the clock has started). */
 function syncClock() {
   if (!clock || clock.active < 0 || clock.flagged >= 0) return;
+  if (paused || welcome?.isOpen) {
+    clock.stop();
+    return;
+  }
   if (game.phase === 'playing') clock.switchTo(game.seatOf(game.turn));
   else clock.stop();
 }
@@ -143,7 +286,7 @@ function syncClock() {
 function scheduleBot() {
   const token = ++thinkToken;
   hud.setThinking(-1);
-  if (undoing || game.phase !== 'playing') return;
+  if (undoing || paused || welcome?.isOpen || game.phase !== 'playing') return;
   const seat = game.seatOf(game.turn);
   if (!isBot(seat)) return;
   hud.setThinking(seat);
@@ -152,10 +295,10 @@ function scheduleBot() {
   bot
     .choose(game, config, config.bots[seat])
     .then((move) => {
-      if (token !== thinkToken || game.phase !== 'playing') return;
+      if (token !== thinkToken || paused || welcome?.isOpen || game.phase !== 'playing') return;
       const wait = Math.max(0, 350 - (performance.now() - started)); // a beat, so replies feel deliberate
       setTimeout(() => {
-        if (token !== thinkToken || game.phase !== 'playing') return;
+        if (token !== thinkToken || paused || welcome?.isOpen || game.phase !== 'playing') return;
         hud.setThinking(-1);
         if (move === SWAP && game.canSwap()) game.swap();
         else if (move === PASS && game.canPass()) game.pass();
@@ -227,8 +370,21 @@ function start(cfg, moves) {
     scheduleBot();
   });
   game.on('end', ({ phase, winner }) => {
-    const name = winner >= 0 ? `Player ${game.seatOf(winner) + 1}` : '';
+    const winSeat = winner >= 0 ? game.seatOf(winner) : -1;
+    const name = winSeat >= 0 ? `Player ${winSeat + 1}` : '';
     const go = game.rules === 'go';
+    if (winSeat >= 0) {
+      const wonByHuman = !isBot(winSeat);
+      recordResult({
+        classic: !!config.classic,
+        wonByHuman,
+        moves: game.claims,
+      });
+      welcome?.refreshStats();
+    } else if (phase === 'draw') {
+      recordResult({ classic: !!config.classic, wonByHuman: false, moves: game.claims });
+      welcome?.refreshStats();
+    }
     hud.toast(
       phase === 'timeout'
         ? `${name} wins on time!`
@@ -243,28 +399,132 @@ function start(cfg, moves) {
   });
   settings.setConfig(config);
   settings.setBoard(board, config);
-  renderer.setBoard(board);
+  welcome?.syncFromConfig(config);
+  renderer.setBoard(board, true, !!config.classic);
   setupClock();
   game.replay(moves); // emits sync
 }
 
 renderer.onPick = (id) => {
+  if (!isInteractive()) return;
   if (id >= 0 && game.isLegal(id) && !isBotTurn()) game.play(id);
 };
 
+// ---- keyboard & visibility ----------------------------------------------
+function isInputFocused(target) {
+  if (!target) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || target.isContentEditable;
+}
+
 window.addEventListener('keydown', (e) => {
-  if (
-    e.target.tagName === 'INPUT' ||
-    e.target.tagName === 'SELECT' ||
-    e.target.tagName === 'TEXTAREA'
-  )
+  // Always allow Escape to close modals or toggle pause
+  if (e.key === 'Escape') {
+    if (help?.isOpen) {
+      e.preventDefault();
+      help.close();
+      return;
+    }
+    if (settings?.isOpen) {
+      e.preventDefault();
+      settings.close();
+      return;
+    }
+    if (pauseDialog?.isOpen) {
+      e.preventDefault();
+      resumeGame();
+      return;
+    }
+    if (isInputFocused(e.target)) {
+      e.target.blur();
+      return;
+    }
+    if (!welcome?.isOpen) {
+      e.preventDefault();
+      pauseGame();
+    }
     return;
-  if (settings.isOpen) return; // Escape closes the dialog natively
-  if (e.key === 'u') undoMove();
-  if (e.key === 'n') start(config, []);
-  if (e.key === 'p' && game.canPass() && !isBotTurn()) game.pass();
-  if (e.key === 's') settings.open();
+  }
+
+  if (isInputFocused(e.target)) return;
+
+  // Support Ctrl+Z / Cmd+Z for Undo without swallowing other browser shortcuts
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'z') {
+    if (isInteractive()) {
+      e.preventDefault();
+      undoMove();
+    }
+    return;
+  }
+
+  // Never swallow browser shortcuts (Ctrl/Cmd/Alt)
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    help.toggle();
+    return;
+  }
+
+  if (welcome?.isOpen) {
+    if ((e.key === 'Enter' || e.key === ' ') && !settings.isOpen && !help.isOpen) {
+      if (document.activeElement?.tagName !== 'BUTTON') {
+        e.preventDefault();
+        welcome.playBtn?.click();
+      }
+    }
+    return;
+  }
+
+  if (settings.isOpen || help.isOpen || pauseDialog.isOpen) return;
+
+  const k = e.key.toLowerCase();
+  if (k === 'u' || k === 'z') undoMove();
+  else if (k === 'n') start(config, []);
+  else if (k === 'p') {
+    if (game.canPass() && !isBotTurn()) game.pass();
+    else pauseGame();
+  } else if (k === 's') settings.open();
 });
 
-const { config: c0, moves: m0 } = fromHash(location.hash, tilingIds);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !paused && !welcome?.isOpen && game?.phase === 'playing') {
+    if (clock || game.moves.length > 0) {
+      pauseGame();
+    }
+  }
+});
+
+// ---- boot from URL query + hash -----------------------------------------
+const searchParams = new URLSearchParams(location.search);
+const { config: hashCfg, moves: m0 } = fromHash(location.hash, tilingIds);
+const urlClassic =
+  searchParams.get('classic') === '1' ||
+  searchParams.get('classic') === 'true' ||
+  searchParams.get('mode') === 'classic';
+const urlSize = searchParams.get('size');
+const initialPartial = { ...hashCfg };
+if (urlClassic) initialPartial.classic = true;
+if (urlSize) initialPartial.size = urlSize;
+const c0 = normalize(initialPartial, tilingIds);
+
+const autostart =
+  searchParams.get('autostart') === '1' ||
+  searchParams.get('autostart') === 'true' ||
+  searchParams.has('room') ||
+  m0.length > 0;
+
+if (!autostart) {
+  welcome.show();
+  renderer.rig.enabled = false;
+} else {
+  welcome.hide();
+}
+
 start(c0, m0);
+
+// Minimal read-only handle for E2E tests and automated demos.
+Object.defineProperty(window, '__bridges', {
+  get: () => ({ renderer, board, game, config, display, hud, settings, welcome, help, pauseDialog }),
+  configurable: true,
+});

@@ -19,6 +19,7 @@ export class CameraRig {
     this.camera = camera;
     this.dom = dom;
     this.enabled = true;
+    this.classicMode = false;
     this.damping = 10;
     this.rotateSpeed = 0.0045;
     this.minPhi = 0.05;
@@ -56,8 +57,23 @@ export class CameraRig {
       z0: center.z - radius,
       z1: center.z + radius,
     };
-    this.home = { target: center.clone(), dist: radius * 2.8, theta: 0, phi: 0.66 };
+    this.home = {
+      target: center.clone(),
+      dist: radius * 2.8,
+      theta: 0,
+      phi: this.classicMode ? this.minPhi : 0.66,
+    };
     this.reset(true);
+  }
+
+  /** Lock flat top-down 2D camera for Classic Hex mode, or restore 3D orbit. */
+  setClassicMode(isClassic) {
+    this.classicMode = !!isClassic;
+    if (this.home) {
+      this.home.phi = this.classicMode ? this.minPhi : 0.66;
+      this.home.theta = 0;
+      this.reset(true);
+    }
   }
 
   reset(snap = false) {
@@ -79,11 +95,13 @@ export class CameraRig {
 
   /** Orthographic-feeling study view: straight down, and back again. */
   toggleTopDown() {
+    if (this.classicMode) return;
     const top = this.goal.phi <= this.minPhi + 1e-3;
     this.goal.phi = top ? (this.home?.phi ?? 0.66) : this.minPhi;
   }
 
   orbit(dx, dy) {
+    if (this.classicMode) return;
     this.goal.theta -= dx * this.rotateSpeed;
     this.goal.phi = clamp(this.goal.phi - dy * this.rotateSpeed, this.minPhi, this.maxPhi);
   }
@@ -167,7 +185,10 @@ export class CameraRig {
       if (!this.enabled) return;
       this._pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (this._pointers.size === 1) {
-        this._mode = e.button === 2 || e.button === 1 || e.shiftKey || e.ctrlKey ? 'pan' : 'orbit';
+        this._mode =
+          this.classicMode || e.button === 2 || e.button === 1 || e.shiftKey || e.ctrlKey
+            ? 'pan'
+            : 'orbit';
       } else if (this._pointers.size === 2) {
         this._mode = 'pinch';
         this._pinch = this._pinchDist();
@@ -241,9 +262,11 @@ export class CameraRig {
           this.dolly(1.25);
           break;
         case 'r':
+        case 'R':
           this.reset();
           break;
         case 't':
+        case 'T':
           this.toggleTopDown();
           break;
         default:

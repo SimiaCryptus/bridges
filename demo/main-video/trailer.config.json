@@ -1,0 +1,59 @@
+{
+  "projectName": "Bridges",
+  "tagline": "Claim tiles on a rotatable 3D board to connect opposite sides as competing paths arch over each other as real 3D bridges.",
+  "repoUrl": "games.cognotik.com/games/bridges/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#14171c",
+    "surface": "#1a1d22",
+    "brand": "#7cc4ff",
+    "accent": "#ff9278",
+    "text": "#e5ecf5",
+    "textMuted": "#a5abb4"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Bridges",
+    "subtitle": "3D connection strategy across rotatable boards and arching paths.",
+    "badges": ["3D Arching Bridges", "Multiple Tessellations", "10 ThemeCAD Palettes"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Bridges",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/bridges/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-core-gameplay",
+      "label": "Core Gameplay & 3D Bridges"
+    },
+    {
+      "slug": "02-tessellations-and-sizes",
+      "label": "Tessellations & Board Sizes"
+    },
+    {
+      "slug": "03-bots-rules-and-controls",
+      "label": "Bots, Rules & Controls"
+    },
+    {
+      "slug": "04-winning-paths-and-themes",
+      "label": "Winning Paths & ThemeCAD Palettes"
+    }
+  ]
+}

@@ -33,6 +33,7 @@ export const clockLabel = (time, inc) =>
 
 export const DEFAULTS = Object.freeze({
   version: 1,
+  classic: false,
   tiling: 'triangle',
   outline: 'rhombus',
   size: 11,
@@ -69,6 +70,14 @@ const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v)) 
 
 export function normalize(partial = {}, tilingIds = ['triangle']) {
   const c = { ...DEFAULTS, ...partial };
+  c.classic = c.classic === true || c.classic === '1' || c.classic === 'true';
+  if (c.classic) {
+    c.tiling = tilingIds.includes('hex') ? 'hex' : tilingIds[0];
+    c.outline = 'rhombus';
+    c.edgeMode = 'centroid';
+    c.crossingMode = 'strict';
+    c.goal = 'opposite';
+  }
   if (!tilingIds.includes(c.tiling))
     c.tiling = tilingIds.includes(DEFAULTS.tiling) ? DEFAULTS.tiling : tilingIds[0];
   if (!OUTLINES[c.outline]) c.outline = DEFAULTS.outline;
@@ -119,6 +128,7 @@ export function decodeMoves(s) {
 
 export function toHash(cfg, moves = []) {
   const p = new URLSearchParams();
+  if (cfg.classic) p.set('classic', '1');
   p.set('t', cfg.tiling);
   p.set('o', cfg.outline);
   p.set('s', String(cfg.size));
@@ -140,6 +150,7 @@ export function toHash(cfg, moves = []) {
 export function fromHash(hash, tilingIds) {
   const p = new URLSearchParams((hash || '').replace(/^#/, ''));
   const partial = {};
+  if (p.has('classic')) partial.classic = p.get('classic') === '1' || p.get('classic') === 'true';
   if (p.has('t')) partial.tiling = p.get('t');
   if (p.has('o')) partial.outline = p.get('o');
   if (p.has('s')) partial.size = p.get('s');

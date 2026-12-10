@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Change the goal to Go, and the same three-dimensional tiling becomes a territory game with captures, passing, and live area scoring.",
+  "durationMs": 8000,
+  "createdAt": "2026-12-10T19:22:13.653Z"
+}

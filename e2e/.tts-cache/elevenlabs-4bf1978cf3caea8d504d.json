@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "With the pie rule enabled, Player Two can click Swap Sides after the opening move to take over the first tile and neutralize first-player advantage.",
+  "durationMs": 8800,
+  "createdAt": "2026-12-10T19:22:10.975Z"
+}

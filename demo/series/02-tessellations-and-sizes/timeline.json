@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-tessellations-and-sizes",
+  "title": "Episode 2 — Tessellations & Board Sizes",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:22:00.160Z",
+  "clockOriginEpochMs": 1796930452211,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 61960,
+    "rawVideoDurationMs": 61440
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2498,
+      "durationMs": 2496,
+      "label": "Tessellations & Board Sizes"
+    },
+    "gameplay": {
+      "startMs": 2498,
+      "endMs": 57699,
+      "durationMs": 55201,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 57699,
+      "endMs": 61565,
+      "durationMs": 3866,
+      "label": "Explore Bridges · Hex on Any Tiling"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Switching tessellations, board sizes, and 3-player hexagon outline",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 61566,
+        "durationMs": 61631
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Tessellations & Board Sizes",
+      "startMs": 2,
+      "endMs": 2498,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Tessellations & Board Sizes",
+        "subtitle": "Swap between 11 mathematical tilings, board sizes, and 3-player outlines.",
+        "commands": [
+          "Hexagon",
+          "Cairo Pentagons",
+          "3 Players"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2496
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3074,
+      "endMs": 10594,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 1,
+        "text": "Bridges turns one connection engine into eleven distinct board games by swapping the underlying tessellation and outline shape.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11050,
+      "endMs": 20090,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 2,
+        "text": "Opening Settings lets you choose any tiling. Classic Hexagons create a clean degree-three board where draws are mathematically impossible.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 12072,
+      "endMs": 12583,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11072
+      },
+      "id": 4,
+      "durationMs": 511
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-dialog",
+      "startMs": 12593,
+      "endMs": 13138,
+      "data": {
+        "slug": "settings-dialog",
+        "narrative": "Settings modal showing tiling selector, outline, size slider, and topology readout.",
+        "imageRelPath": "screenshots/01-settings-dialog.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 545
+    },
+    {
+      "kind": "select",
+      "label": "set-tiling",
+      "startMs": 13138,
+      "endMs": 16044,
+      "point": {
+        "x": 762,
+        "y": 117.5,
+        "normX": 0.5292,
+        "normY": 0.1175
+      },
+      "box": {
+        "x": 566,
+        "y": 102,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.102,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-tiling",
+        "text": "Triangular (3.3.3.3.3.3) Hexagonal (6.6.6) Square (4.4.4.4) Truncated square (4."
+      },
+      "data": {
+        "value": "hex"
+      },
+      "id": 6,
+      "durationMs": 2906
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 18539,
+      "endMs": 19159,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16060
+      },
+      "id": 7,
+      "durationMs": 620
+    },
+    {
+      "kind": "screenshot",
+      "label": "hex-classic",
+      "startMs": 20567,
+      "endMs": 20860,
+      "data": {
+        "slug": "hex-classic",
+        "narrative": "Classic Hexagonal tiling — clean degree-3 topology where draws are impossible.",
+        "imageRelPath": "screenshots/02-hex-classic.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 293
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20860,
+      "endMs": 30060,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switching to Cairo Pentagons or a Tri-Hexagonal kagome lattice transforms the geometry and tactics, updating the live topology readout as you go.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 21810,
+      "endMs": 22286,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20869
+      },
+      "id": 10,
+      "durationMs": 476
+    },
+    {
+      "kind": "select",
+      "label": "set-tiling",
+      "startMs": 22291,
+      "endMs": 25122,
+      "point": {
+        "x": 762,
+        "y": 117.5,
+        "normX": 0.5292,
+        "normY": 0.1175
+      },
+      "box": {
+        "x": 566,
+        "y": 102,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.102,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-tiling",
+        "text": "Triangular (3.3.3.3.3.3) Hexagonal (6.6.6) Square (4.4.4.4) Truncated square (4."
+      },
+      "data": {
+        "value": "cairo"
+      },
+      "id": 11,
+      "durationMs": 2831
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 27650,
+      "endMs": 28296,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25130
+      },
+      "id": 12,
+      "durationMs": 646
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 29251,
+      "endMs": 29656,
+      "point": {
+        "x": 729,
+        "y": 504,
+        "normX": 0.5063,
+        "normY": 0.504
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28499
+      },
+      "id": 13,
+      "durationMs": 405
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 30357,
+      "endMs": 30768,
+      "point": {
+        "x": 659,
+        "y": 490,
+        "normX": 0.4576,
+        "normY": 0.49
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29669
+      },
+      "id": 14,
+      "durationMs": 411
+    },
+    {
+      "kind": "screenshot",
+      "label": "cairo-pentagons",
+      "startMs": 30788,
+      "endMs": 31033,
+      "data": {
+        "slug": "cairo-pentagons",
+        "narrative": "Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles.",
+        "imageRelPath": "screenshots/03-cairo-pentagons.png",
+        "index": 3
+      },
+      "id": 15,
+      "durationMs": 245
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31033,
+      "endMs": 41353,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 4,
+        "text": "Drag the size slider for a quick tactical duel or a sprawling marathon, or switch the outline to Hexagon to open a three-player board with three pairs of opposite rails.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 32070,
+      "endMs": 32576,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31044
+      },
+      "id": 17,
+      "durationMs": 506
+    },
+    {
+      "kind": "select",
+      "label": "set-tiling",
+      "startMs": 32580,
+      "endMs": 35462,
+      "point": {
+        "x": 762,
+        "y": 117.5,
+        "normX": 0.5292,
+        "normY": 0.1175
+      },
+      "box": {
+        "x": 566,
+        "y": 102,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.102,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-tiling",
+        "text": "Triangular (3.3.3.3.3.3) Hexagonal (6.6.6) Square (4.4.4.4) Truncated square (4."
+      },
+      "data": {
+        "value": "triHex"
+      },
+      "id": 18,
+      "durationMs": 2882
+    },
+    {
+      "kind": "select",
+      "label": "set-outline",
+      "startMs": 35462,
+      "endMs": 38394,
+      "point": {
+        "x": 762,
+        "y": 156.5,
+        "normX": 0.5292,
+        "normY": 0.1565
+      },
+      "box": {
+        "x": 566,
+        "y": 141,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.141,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-outline",
+        "text": "Rhombus (Hex) — 2 players Square — 2 players Hexagon — 3 players"
+      },
+      "data": {
+        "value": "hexagon"
+      },
+      "id": 19,
+      "durationMs": 2932
+    },
+    {
+      "kind": "range",
+      "label": "set-size",
+      "startMs": 38394,
+      "endMs": 41364,
+      "point": {
+        "x": 756,
+        "y": 190,
+        "normX": 0.525,
+        "normY": 0.19
+      },
+      "box": {
+        "x": 568,
+        "y": 182,
+        "width": 376,
+        "height": 16,
+        "normX": 0.3944,
+        "normY": 0.182,
+        "normWidth": 0.2611,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input",
+        "id": "set-size"
+      },
+      "data": {
+        "value": 7
+      },
+      "id": 20,
+      "durationMs": 2970
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 43830,
+      "endMs": 44467,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41372
+      },
+      "id": 21,
+      "durationMs": 637
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 45341,
+      "endMs": 45744,
+      "point": {
+        "x": 720,
+        "y": 496,
+        "normX": 0.5,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44660
+      },
+      "id": 22,
+      "durationMs": 403
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 46453,
+      "endMs": 46852,
+      "point": {
+        "x": 639,
+        "y": 459,
+        "normX": 0.4438,
+        "normY": 0.459
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45758
+      },
+      "id": 23,
+      "durationMs": 399
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 47561,
+      "endMs": 47962,
+      "point": {
+        "x": 801,
+        "y": 459,
+        "normX": 0.5563,
+        "normY": 0.459
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46864
+      },
+      "id": 24,
+      "durationMs": 401
+    },
+    {
+      "kind": "screenshot",
+      "label": "three-player-hexagon",
+      "startMs": 47989,
+      "endMs": 48278,
+      "data": {
+        "slug": "three-player-hexagon",
+        "narrative": "Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7.",
+        "imageRelPath": "screenshots/04-three-player-hexagon.png",
+        "index": 4
+      },
+      "id": 25,
+      "durationMs": 289
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 48278,
+      "endMs": 57238,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every tiling and outline reshapes how chains form and cross. Next, we look at bots, undo, the pie rule, and Go mode.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Bridges · Hex on Any Tiling",
+      "startMs": 57699,
+      "endMs": 61565,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Bridges · Hex on Any Tiling",
+        "repoUrl": "https://games.cognotik.com/games/bridges/index.html",
+        "installCmd": "python3 -m http.server 8080",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 27,
+      "durationMs": 3866
+    }
+  ]
+}

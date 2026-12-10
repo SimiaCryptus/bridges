@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:25:10.143Z",
+  "episodes": [
+    {
+      "slug": "01-core-gameplay",
+      "title": "Episode 1 — Core Gameplay & Bridges",
+      "duration": "59.1s",
+      "durationSec": 59.08,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-tessellations-and-sizes",
+      "title": "Episode 2 — Tessellations & Board Sizes",
+      "duration": "62.0s",
+      "durationSec": 61.96,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-bots-rules-and-controls",
+      "title": "Episode 3 — Bots, Rules & Controls",
+      "duration": "70.5s",
+      "durationSec": 70.48,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-winning-paths-and-themes",
+      "title": "Episode 4 — Winning Paths & Themes",
+      "duration": "70.7s",
+      "durationSec": 70.72,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

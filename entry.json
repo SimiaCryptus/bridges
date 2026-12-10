@@ -9,6 +9,6 @@
     "order": 4,
     "section": "games",
     "icon": "BR",
-    "launchLabel": "Play bridges",
-    "pitch": "A generalized version of the classic game 'Hex' using a variety of tesselations and board sizes. The goal is to connect the two opposite sides of the board with a continuous path of your pieces."
+    "launchLabel": "Play Bridges",
+    "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges."
 }

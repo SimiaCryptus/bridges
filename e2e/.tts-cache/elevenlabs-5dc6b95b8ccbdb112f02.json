@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Drag anywhere to orbit the board, tap T for a flat top-down study view, and press R to glide smoothly back home.",
+  "durationMs": 8080,
+  "createdAt": "2026-12-10T19:19:29.668Z"
+}

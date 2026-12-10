@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-core-gameplay",
+  "title": "Episode 1 — Core Gameplay & Bridges",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:20:38.631Z",
+  "clockOriginEpochMs": 1796930372781,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 59080,
+    "rawVideoDurationMs": 58560
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2523,
+      "durationMs": 2514,
+      "label": "Core Gameplay & Bridges"
+    },
+    "gameplay": {
+      "startMs": 2523,
+      "endMs": 55438,
+      "durationMs": 52915,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 55438,
+      "endMs": 59324,
+      "durationMs": 3886,
+      "label": "Explore Bridges · Hex on Any Tiling"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Core gameplay, claims, bridges, and camera controls",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 59325,
+        "durationMs": 59436
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Core Gameplay & Bridges",
+      "startMs": 9,
+      "endMs": 2523,
+      "box": {
+        "x": 168.4,
+        "y": 334.2,
+        "width": 1103.2,
+        "height": 367.6,
+        "normX": 0.1169,
+        "normY": 0.3342,
+        "normWidth": 0.7661,
+        "normHeight": 0.3676
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Core Gameplay & Bridges",
+        "subtitle": "Claim tiles, connect opposite rails, and cross rivals with 3D bridges.",
+        "commands": [
+          "Click Tile",
+          "3D Bridge",
+          "Orbit / T / R"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2514
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3396,
+      "endMs": 10756,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Bridges — a three-dimensional generalization of classic Hex played across eleven mathematical tessellations.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "opening",
+      "startMs": 11222,
+      "endMs": 11431,
+      "data": {
+        "slug": "opening",
+        "narrative": "Opening 3D board on a 7×7 square tiling with colored rails and live HUD.",
+        "imageRelPath": "screenshots/01-opening.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 209
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11445,
+      "endMs": 22165,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click any empty tile to claim it. Each player races to build an unbroken chain between their two opposite colored rails, while the live connection meter tracks how many moves remain.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 12236,
+      "endMs": 12712,
+      "point": {
+        "x": 605,
+        "y": 585,
+        "normX": 0.4201,
+        "normY": 0.585
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11456
+      },
+      "id": 5,
+      "durationMs": 476
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 13423,
+      "endMs": 13900,
+      "point": {
+        "x": 720,
+        "y": 585,
+        "normX": 0.5,
+        "normY": 0.585
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12726
+      },
+      "id": 6,
+      "durationMs": 477
+    },
+    {
+      "kind": "screenshot",
+      "label": "claims-and-links",
+      "startMs": 22634,
+      "endMs": 22849,
+      "data": {
+        "slug": "claims-and-links",
+        "narrative": "Both players claim opening tiles as connection meters update in the HUD.",
+        "imageRelPath": "screenshots/02-claims-and-links.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 215
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22849,
+      "endMs": 36369,
+      "durationMs": 13520,
+      "data": {
+        "cueIndex": 3,
+        "text": "On pinched tilings where four or more tiles meet at a corner, diagonal claims can cross. The earlier connection arches gracefully overhead as a three-dimensional bridge, cleanly severing the rival path beneath it.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 23544,
+      "endMs": 24064,
+      "point": {
+        "x": 720,
+        "y": 495,
+        "normX": 0.5,
+        "normY": 0.495
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22860
+      },
+      "id": 9,
+      "durationMs": 520
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24763,
+      "endMs": 25290,
+      "point": {
+        "x": 610,
+        "y": 495,
+        "normX": 0.4236,
+        "normY": 0.495
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24081
+      },
+      "id": 10,
+      "durationMs": 527
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 25993,
+      "endMs": 26394,
+      "point": {
+        "x": 720,
+        "y": 412,
+        "normX": 0.5,
+        "normY": 0.412
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25311
+      },
+      "id": 11,
+      "durationMs": 401
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 27084,
+      "endMs": 27496,
+      "point": {
+        "x": 830,
+        "y": 495,
+        "normX": 0.5764,
+        "normY": 0.495
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26408
+      },
+      "id": 12,
+      "durationMs": 412
+    },
+    {
+      "kind": "screenshot",
+      "label": "arched-bridge",
+      "startMs": 36836,
+      "endMs": 37073,
+      "data": {
+        "slug": "arched-bridge",
+        "narrative": "Player 1's earlier diagonal arches over Player 2's severed crossing as a 3D bridge.",
+        "imageRelPath": "screenshots/03-arched-bridge.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 237
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 37073,
+      "endMs": 45153,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 4,
+        "text": "Drag anywhere to orbit the board, tap T for a flat top-down study view, and press R to glide smoothly back home.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "key",
+      "label": "t",
+      "startMs": 38772,
+      "endMs": 39487,
+      "data": {
+        "key": "t"
+      },
+      "id": 15,
+      "durationMs": 715
+    },
+    {
+      "kind": "screenshot",
+      "label": "top-down-camera",
+      "startMs": 39698,
+      "endMs": 39964,
+      "data": {
+        "slug": "top-down-camera",
+        "narrative": "Top-down study view (T) after orbiting the 3D board.",
+        "imageRelPath": "screenshots/04-top-down-camera.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 266
+    },
+    {
+      "kind": "key",
+      "label": "r",
+      "startMs": 39964,
+      "endMs": 40622,
+      "data": {
+        "key": "r"
+      },
+      "id": 17,
+      "durationMs": 658
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45608,
+      "endMs": 54968,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 5,
+        "text": "That covers the fundamentals of claiming tiles, forming bridges, and navigating the board. Next, we explore tessellations, board shapes, and sizes.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Bridges · Hex on Any Tiling",
+      "startMs": 55438,
+      "endMs": 59324,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Bridges · Hex on Any Tiling",
+        "repoUrl": "https://games.cognotik.com/games/bridges/index.html",
+        "installCmd": "python3 -m http.server 8080",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 19,
+      "durationMs": 3886
+    }
+  ]
+}

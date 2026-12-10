@@ -55,8 +55,12 @@ export class Renderer {
 
     this.onPick = null;
     this.onHover = null;
+    this.onContextLost = null;
+    this.onContextRestored = null;
     this.hover = -1;
     this.board = null;
+    this.classicMode = false;
+    this._contextLost = false;
 
     this._bindEvents();
     this._resize();
@@ -73,8 +77,9 @@ export class Renderer {
     return this.display.animations !== false && !this.reducedMotion;
   }
 
-  setBoard(board, fit = true) {
+  setBoard(board, fit = true, isClassic = this.classicMode) {
     this.board = board;
+    this.classicMode = !!isClassic;
     if (this.boardMesh) {
       this.boardMesh.geometry.dispose();
       this.boardMesh.material.dispose();
@@ -86,12 +91,14 @@ export class Renderer {
 
     this.boardMesh = new BoardMesh(board, this.theme);
     this.bridges = new BridgeMesh(board, this.theme, this.boardMesh.height);
+    this.bridges.visible = !this.classicMode;
     this.links = new LinkMesh(board, this.theme, this.boardMesh.height);
     this.frame = this._buildFrame(board);
     this.boardGroup.add(this.boardMesh, this.bridges, this.links, this.frame);
     this.pickPlane.constant = -this.boardMesh.height;
     this.hover = -1;
     this._applyDisplay();
+    this.rig.classicMode = this.classicMode;
     if (fit) this._fitCamera(board);
   }
 
@@ -227,12 +234,26 @@ export class Renderer {
       this.setHover(this.pick(e.clientX, e.clientY))
     );
     this.canvas.addEventListener('pointerleave', () => this.setHover(-1));
+    this.canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this._contextLost = true;
+      this.onContextLost?.();
+    });
+    this.canvas.addEventListener('webglcontextrestored', () => {
+      this._contextLost = false;
+      this._resize();
+      this.onContextRestored?.();
+    });
     window.addEventListener('resize', () => this._resize());
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver(() => this._resize());
+      this._ro.observe(document.documentElement);
+    }
   }
 
   _resize() {
-    const w = window.innerWidth,
-      h = window.innerHeight;
+    const w = Math.max(1, window.innerWidth),
+      h = Math.max(1, window.innerHeight);
     this.gl.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -240,7 +261,8 @@ export class Renderer {
 
   _loop() {
     requestAnimationFrame(this._loop);
-    const dt = Math.min(this.clock.getDelta(), 0.1);
+    if (this._contextLost) return;
+    const dt = Math.min(this.clock.getDelta(), 0.05);
     this.rig.update(dt);
     this.boardMesh?.update(this.clock.elapsedTime);
     this.gl.render(this.scene, this.camera);

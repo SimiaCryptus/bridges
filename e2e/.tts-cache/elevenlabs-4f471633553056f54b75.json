@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Click any empty tile to claim it. Each player races to build an unbroken chain between their two opposite colored rails, while the live connection meter tracks how many moves remain.",
+  "durationMs": 10720,
+  "createdAt": "2026-12-10T19:19:23.142Z"
+}

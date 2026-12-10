@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-bots-rules-and-controls",
+  "title": "Episode 3 — Bots, Rules & Controls",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:23:33.824Z",
+  "clockOriginEpochMs": 1796930536963,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 70480,
+    "rawVideoDurationMs": 69960
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2518,
+      "durationMs": 2516,
+      "label": "Bots, Rules & Controls"
+    },
+    "gameplay": {
+      "startMs": 2518,
+      "endMs": 66239,
+      "durationMs": 63721,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 66239,
+      "endMs": 70126,
+      "durationMs": 3887,
+      "label": "Explore Bridges · Hex on Any Tiling"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Bot opponent, Undo, Pie rule swap, and Go mode",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 70128,
+        "durationMs": 70207
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Bots, Rules & Controls",
+      "startMs": 2,
+      "endMs": 2518,
+      "box": {
+        "x": 164.3,
+        "y": 323.9,
+        "width": 1111.5,
+        "height": 370.4,
+        "normX": 0.1141,
+        "normY": 0.3239,
+        "normWidth": 0.7719,
+        "normHeight": 0.3704
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Bots, Rules & Controls",
+        "subtitle": "Play against AI bots, undo turns, swap with the pie rule, or switch to Go.",
+        "commands": [
+          "Easy Bot",
+          "Undo (U)",
+          "Pie Rule",
+          "Go Mode"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2516
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3003,
+      "endMs": 12603,
+      "durationMs": 9600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Whether you are practicing solo or tuning tournament rules, Bridges includes built-in bots, instant undo, the pie rule, and even a full Go ruleset.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13059,
+      "endMs": 20659,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 2,
+        "text": "Assigning Player Two to an easy bot lets you play against an AI opponent that thinks in a background thread and replies automatically.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 14022,
+      "endMs": 14531,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13082
+      },
+      "id": 4,
+      "durationMs": 509
+    },
+    {
+      "kind": "select",
+      "label": "set-bot1",
+      "startMs": 14536,
+      "endMs": 17287,
+      "point": {
+        "x": 762,
+        "y": 662.5,
+        "normX": 0.5292,
+        "normY": 0.6625
+      },
+      "box": {
+        "x": 566,
+        "y": 647,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.647,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-bot1",
+        "text": "Human Bot — easy Bot — medium Bot — hard"
+      },
+      "data": {
+        "value": "easy"
+      },
+      "id": 5,
+      "durationMs": 2751
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 19763,
+      "endMs": 20371,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17295
+      },
+      "id": 6,
+      "durationMs": 608
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 21208,
+      "endMs": 21629,
+      "point": {
+        "x": 720,
+        "y": 496,
+        "normX": 0.5,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20550
+      },
+      "id": 7,
+      "durationMs": 421
+    },
+    {
+      "kind": "screenshot",
+      "label": "bot-match",
+      "startMs": 22115,
+      "endMs": 22322,
+      "data": {
+        "slug": "bot-match",
+        "narrative": "Player 2 easy bot automatically replies in a background Web Worker.",
+        "imageRelPath": "screenshots/01-bot-match.png",
+        "index": 1
+      },
+      "id": 8,
+      "durationMs": 207
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22323,
+      "endMs": 30163,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Hit Undo, or press U, and Bridges steps back cleanly over the bot's reply so you can test a different line immediately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "Undo",
+      "startMs": 23285,
+      "endMs": 23917,
+      "point": {
+        "x": 58,
+        "y": 141.1,
+        "normX": 0.0403,
+        "normY": 0.1411
+      },
+      "box": {
+        "x": 29,
+        "y": 124.6,
+        "width": 58,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1246,
+        "normWidth": 0.0403,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "text": "Undo"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22323
+      },
+      "id": 10,
+      "durationMs": 632
+    },
+    {
+      "kind": "screenshot",
+      "label": "after-undo",
+      "startMs": 30633,
+      "endMs": 30851,
+      "data": {
+        "slug": "after-undo",
+        "narrative": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
+        "imageRelPath": "screenshots/02-after-undo.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 218
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30851,
+      "endMs": 39651,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 4,
+        "text": "With the pie rule enabled, Player Two can click Swap Sides after the opening move to take over the first tile and neutralize first-player advantage.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 31861,
+      "endMs": 32352,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30862
+      },
+      "id": 13,
+      "durationMs": 491
+    },
+    {
+      "kind": "select",
+      "label": "set-bot1",
+      "startMs": 32358,
+      "endMs": 35137,
+      "point": {
+        "x": 762,
+        "y": 662.5,
+        "normX": 0.5292,
+        "normY": 0.6625
+      },
+      "box": {
+        "x": 566,
+        "y": 647,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.647,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-bot1",
+        "text": "Human Bot — easy Bot — medium Bot — hard"
+      },
+      "data": {
+        "value": "human"
+      },
+      "id": 14,
+      "durationMs": 2779
+    },
+    {
+      "kind": "click",
+      "label": "set-pie",
+      "startMs": 37596,
+      "endMs": 38475,
+      "point": {
+        "x": 484.5,
+        "y": 535,
+        "normX": 0.3365,
+        "normY": 0.535
+      },
+      "box": {
+        "x": 478,
+        "y": 528.5,
+        "width": 13,
+        "height": 13,
+        "normX": 0.3319,
+        "normY": 0.5285,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "set-pie"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35137
+      },
+      "id": 15,
+      "durationMs": 879
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 40908,
+      "endMs": 41513,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38484
+      },
+      "id": 16,
+      "durationMs": 605
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 42371,
+      "endMs": 42844,
+      "point": {
+        "x": 720,
+        "y": 496,
+        "normX": 0.5,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41719
+      },
+      "id": 17,
+      "durationMs": 473
+    },
+    {
+      "kind": "click",
+      "label": "Swap sides (pie rule)",
+      "startMs": 43778,
+      "endMs": 44334,
+      "point": {
+        "x": 171,
+        "y": 141.1,
+        "normX": 0.1188,
+        "normY": 0.1411
+      },
+      "box": {
+        "x": 93,
+        "y": 124.6,
+        "width": 156.1,
+        "height": 33,
+        "normX": 0.0646,
+        "normY": 0.1246,
+        "normWidth": 0.1084,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "text": "Swap sides (pie rule)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42857
+      },
+      "id": 18,
+      "durationMs": 556
+    },
+    {
+      "kind": "screenshot",
+      "label": "pie-rule-swap",
+      "startMs": 44344,
+      "endMs": 44559,
+      "data": {
+        "slug": "pie-rule-swap",
+        "narrative": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
+        "imageRelPath": "screenshots/03-pie-rule-swap.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 215
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44559,
+      "endMs": 52559,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 5,
+        "text": "Change the goal to Go, and the same three-dimensional tiling becomes a territory game with captures, passing, and live area scoring.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 45534,
+      "endMs": 46016,
+      "point": {
+        "x": 76.8,
+        "y": 180.1,
+        "normX": 0.0533,
+        "normY": 0.1801
+      },
+      "box": {
+        "x": 29,
+        "y": 163.6,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0201,
+        "normY": 0.1636,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44571
+      },
+      "id": 21,
+      "durationMs": 482
+    },
+    {
+      "kind": "select",
+      "label": "set-goal",
+      "startMs": 46020,
+      "endMs": 48797,
+      "point": {
+        "x": 762,
+        "y": 467.7,
+        "normX": 0.5292,
+        "normY": 0.4677
+      },
+      "box": {
+        "x": 566,
+        "y": 452.2,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.4522,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-goal",
+        "text": "opposite — connect your two sides fork — connect all of your sides go — surround"
+      },
+      "data": {
+        "value": "go"
+      },
+      "id": 22,
+      "durationMs": 2777
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 51178,
+      "endMs": 51835,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": 0.029,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48805
+      },
+      "id": 23,
+      "durationMs": 657
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 52673,
+      "endMs": 53091,
+      "point": {
+        "x": 720,
+        "y": 496,
+        "normX": 0.5,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51995
+      },
+      "id": 24,
+      "durationMs": 418
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 53752,
+      "endMs": 54172,
+      "point": {
+        "x": 641,
+        "y": 460,
+        "normX": 0.4451,
+        "normY": 0.46
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 53106
+      },
+      "id": 25,
+      "durationMs": 420
+    },
+    {
+      "kind": "click",
+      "label": "Pass",
+      "startMs": 55127,
+      "endMs": 55665,
+      "point": {
+        "x": 118.8,
+        "y": 141.1,
+        "normX": 0.0825,
+        "normY": 0.1411
+      },
+      "box": {
+        "x": 93,
+        "y": 124.6,
+        "width": 51.8,
+        "height": 33,
+        "normX": 0.0646,
+        "normY": 0.1246,
+        "normWidth": 0.0359,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "text": "Pass"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54183
+      },
+      "id": 26,
+      "durationMs": 538
+    },
+    {
+      "kind": "screenshot",
+      "label": "go-mode",
+      "startMs": 55685,
+      "endMs": 55937,
+      "data": {
+        "slug": "go-mode",
+        "narrative": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
+        "imageRelPath": "screenshots/04-go-mode.png",
+        "index": 4
+      },
+      "id": 27,
+      "durationMs": 252
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 55938,
+      "endMs": 65778,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 6,
+        "text": "From solo bot matches to Go on exotic tilings, the controls stay fast and responsive. Finally, let's complete a winning path and customize the board's look.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Bridges · Hex on Any Tiling",
+      "startMs": 66239,
+      "endMs": 70126,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Bridges · Hex on Any Tiling",
+        "repoUrl": "https://games.cognotik.com/games/bridges/index.html",
+        "installCmd": "python3 -m http.server 8080",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 29,
+      "durationMs": 3887
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-tessellations-and-sizes",
+  "title": "Episode 2 — Tessellations & Board Sizes",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:22:00.163Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 61.96,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Switching tessellations, board sizes, and 3-player hexagon outline",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Settings modal showing tiling selector, outline, size slider, and topology readout.",
+          "imageRelPath": "screenshots/01-settings-dialog.png",
+          "alt": "Settings modal showing tiling selector, outline, size slider, and topology readout."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Classic Hexagonal tiling — clean degree-3 topology where draws are impossible.",
+          "imageRelPath": "screenshots/02-hex-classic.png",
+          "alt": "Classic Hexagonal tiling — clean degree-3 topology where draws are impossible."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles.",
+          "imageRelPath": "screenshots/03-cairo-pentagons.png",
+          "alt": "Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7.",
+          "imageRelPath": "screenshots/04-three-player-hexagon.png",
+          "alt": "Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7."
+        }
+      ],
+      "durationMs": 61631
+    }
+  ]
+}

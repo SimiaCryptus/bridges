@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-bots-rules-and-controls",
+  "title": "Episode 3 — Bots, Rules & Controls",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-10T19:23:33.826Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 70.48,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Bot opponent, Undo, Pie rule swap, and Go mode",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Player 2 easy bot automatically replies in a background Web Worker.",
+          "imageRelPath": "screenshots/01-bot-match.png",
+          "alt": "Player 2 easy bot automatically replies in a background Web Worker."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
+          "imageRelPath": "screenshots/02-after-undo.png",
+          "alt": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
+          "imageRelPath": "screenshots/03-pie-rule-swap.png",
+          "alt": "After Player 2 invokes the pie rule, seats swap colors seamlessly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
+          "imageRelPath": "screenshots/04-go-mode.png",
+          "alt": "Go ruleset active on a Hex tiling with Pass control and live area scoring."
+        }
+      ],
+      "durationMs": 70207
+    }
+  ]
+}

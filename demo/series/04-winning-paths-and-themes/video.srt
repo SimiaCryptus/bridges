@@ -1,0 +1,24 @@
+1
+00:00:03,008 --> 00:00:11,248
+Let's see how a match concludes when a player completes a winning chain, and how ThemeCAD palettes transform the entire three-dimensional scene.
+
+2
+00:00:11,712 --> 00:00:23,072
+On a compact five-by-five hex board, Player One builds a direct path from rail to rail. The moment the final tile lands, the winning chain illuminates and the victory banner appears.
+
+3
+00:00:23,798 --> 00:00:32,758
+Every move is encoded directly into the page URL, so clicking Copy Link shares the exact match state for instant replay without any server.
+
+4
+00:00:33,214 --> 00:00:43,934
+Open Settings to switch live between ten perceptual color themes — from crisp daylight New Game, to glowing Synthwave, to rich Jungle Biome — without resetting the board.
+
+5
+00:00:53,794 --> 00:00:59,954
+You can also fine-tune tile borders and link bars on the fly to highlight spanning chains cleanly.
+
+6
+00:01:00,674 --> 00:01:06,034
+That completes our tour of Bridges. Pick a tiling, connect your rails, and enjoy the game!
+

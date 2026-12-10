@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Drag the size slider for a quick tactical duel or a sprawling marathon, or switch the outline to Hexagon to open a three-player board with three pairs of opposite rails.",
+  "durationMs": 10320,
+  "createdAt": "2026-12-10T19:20:49.745Z"
+}

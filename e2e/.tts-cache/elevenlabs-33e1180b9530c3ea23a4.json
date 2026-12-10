@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Assigning Player Two to an easy bot lets you play against an AI opponent that thinks in a background thread and replies automatically.",
+  "durationMs": 7600,
+  "createdAt": "2026-12-10T19:22:05.804Z"
+}

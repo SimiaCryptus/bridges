@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Hit Undo, or press U, and Bridges steps back cleanly over the bot's reply so you can test a different line immediately.",
+  "durationMs": 7840,
+  "createdAt": "2026-12-10T19:22:08.275Z"
+}

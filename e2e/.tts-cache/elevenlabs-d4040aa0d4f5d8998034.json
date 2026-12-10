@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "On a compact five-by-five hex board, Player One builds a direct path from rail to rail. The moment the final tile lands, the winning chain illuminates and the victory banner appears.",
+  "durationMs": 11360,
+  "createdAt": "2026-12-10T19:23:41.411Z"
+}
