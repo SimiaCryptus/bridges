@@ -45,9 +45,9 @@ function saveDisplay(d) {
 }
 
 let display = loadDisplay();
-// eslint-disable-next-line prefer-const
+ 
 let renderer, hud, settings, welcome, help, pauseDialog;
-// eslint-disable-next-line prefer-const
+ 
 let config, board, game, mp;
 let paused = false;
 

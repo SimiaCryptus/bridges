@@ -1,62 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="mainMenu" data-default-theme="mainMenu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 3 — Bots, Rules &amp; Controls</title>
-  <meta name="demo-duration" content="70.5s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="6" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 3 — Bots, Rules &amp; Controls</title>
+    <meta name="demo-duration" content="70.5s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="6" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+        </div>
+        <h1>Episode 3 — Bots, Rules &amp; Controls</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T19:23:33.826Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 4</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (70.5s, 6 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 3 — Bots, Rules &amp; Controls</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T19:23:33.826Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 4</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (70.5s, 6 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 3: Bot opponent, Undo, Pie rule swap, and Go mode <span class="status-badge passed">PASS (70.2s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 3: Bot opponent, Undo, Pie rule swap, and Go mode
+          <span class="status-badge passed">PASS (70.2s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Player 2 easy bot automatically replies in a background Web Worker.</figcaption>
-          <img src="screenshots/01-bot-match.png" alt="Player 2 easy bot automatically replies in a background Web Worker." loading="lazy" />
+          <figcaption>
+            Player 2 easy bot automatically replies in a background Web Worker.
+          </figcaption>
+          <img
+            src="screenshots/01-bot-match.png"
+            alt="Player 2 easy bot automatically replies in a background Web Worker."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.</figcaption>
-          <img src="screenshots/02-after-undo.png" alt="Clicking Undo steps back cleanly over the bot's reply to Player 1's turn." loading="lazy" />
+          <figcaption>
+            Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.
+          </figcaption>
+          <img
+            src="screenshots/02-after-undo.png"
+            alt="Clicking Undo steps back cleanly over the bot's reply to Player 1's turn."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>After Player 2 invokes the pie rule, seats swap colors seamlessly.</figcaption>
-          <img src="screenshots/03-pie-rule-swap.png" alt="After Player 2 invokes the pie rule, seats swap colors seamlessly." loading="lazy" />
+          <figcaption>
+            After Player 2 invokes the pie rule, seats swap colors seamlessly.
+          </figcaption>
+          <img
+            src="screenshots/03-pie-rule-swap.png"
+            alt="After Player 2 invokes the pie rule, seats swap colors seamlessly."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Go ruleset active on a Hex tiling with Pass control and live area scoring.</figcaption>
-          <img src="screenshots/04-go-mode.png" alt="Go ruleset active on a Hex tiling with Pass control and live area scoring." loading="lazy" />
+          <figcaption>
+            Go ruleset active on a Hex tiling with Pass control and live area scoring.
+          </figcaption>
+          <img
+            src="screenshots/04-go-mode.png"
+            alt="Go ruleset active on a Hex tiling with Pass control and live area scoring."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Bridges</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">Generated by <code>Bridges</code> Playwright demo suite.</footer>
+  </body>
 </html>

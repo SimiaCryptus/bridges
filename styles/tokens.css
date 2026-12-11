@@ -27,7 +27,7 @@
   --color-warning: oklch(80% 0.13 80);
   --color-danger: oklch(77.831% 0.12987 24);
 }
-[data-theme="mainMenu"] {
+[data-theme='mainMenu'] {
   --color-canvas: oklch(20.369% 0.01103 260.67);
   --color-brand: oklch(79.571% 0.11113 244.56);
   --color-player-0: oklch(62.557% 0.19334 23.03);
@@ -55,7 +55,7 @@
   --color-warning: oklch(80% 0.13 80);
   --color-danger: oklch(77.831% 0.12987 24);
 }
-[data-theme="hydroZone"] {
+[data-theme='hydroZone'] {
   --color-canvas: oklch(22% 0.062 252);
   --color-brand: oklch(84% 0.135 202);
   --color-player-0: oklch(66% 0.19 28);
@@ -83,7 +83,7 @@
   --color-warning: oklch(82% 0.13 80);
   --color-danger: oklch(79.212% 0.12016 24);
 }
-[data-theme="jungleBiome"] {
+[data-theme='jungleBiome'] {
   --color-canvas: oklch(21% 0.036 158);
   --color-brand: oklch(88% 0.18 130);
   --color-player-0: oklch(62% 0.18 28);
@@ -111,7 +111,7 @@
   --color-warning: oklch(80% 0.13 80);
   --color-danger: oklch(77.831% 0.12987 24);
 }
-[data-theme="synthwave"] {
+[data-theme='synthwave'] {
   --color-canvas: oklch(18% 0.055 292);
   --color-brand: oklch(74% 0.22 338);
   --color-player-0: oklch(66% 0.24 345);
@@ -139,7 +139,7 @@
   --color-warning: oklch(80% 0.13 80);
   --color-danger: oklch(77.831% 0.12987 24);
 }
-[data-theme="hardcoreMode"] {
+[data-theme='hardcoreMode'] {
   --color-canvas: oklch(0% 0 0);
   --color-brand: oklch(87.177% 0.25472 147.64);
   --color-player-0: oklch(64.532% 0.24039 27.31);
@@ -167,7 +167,7 @@
   --color-warning: oklch(84% 0.13 80);
   --color-danger: oklch(80.632% 0.11045 24);
 }
-[data-theme="newGame"] {
+[data-theme='newGame'] {
   --color-canvas: oklch(95.853% 0.00984 87.47);
   --color-brand: oklch(48% 0.15 256);
   --color-player-0: oklch(56.764% 0.20841 27.06);
@@ -195,7 +195,7 @@
   --color-warning: oklch(44.353% 0.10514 80);
   --color-danger: oklch(44% 0.16 24);
 }
-[data-theme="questLog"] {
+[data-theme='questLog'] {
   --color-canvas: oklch(92% 0.032 68);
   --color-brand: oklch(48% 0.145 36);
   --color-player-0: oklch(52% 0.18 26);
@@ -223,7 +223,7 @@
   --color-warning: oklch(42.289% 0.10488 80);
   --color-danger: oklch(42% 0.16 24);
 }
-[data-theme="powerUp"] {
+[data-theme='powerUp'] {
   --color-canvas: oklch(93% 0.028 128);
   --color-brand: oklch(44% 0.125 148);
   --color-player-0: oklch(54% 0.19 28);
@@ -251,7 +251,7 @@
   --color-warning: oklch(43.326% 0.10489 80);
   --color-danger: oklch(43% 0.16 24);
 }
-[data-theme="rosewood"] {
+[data-theme='rosewood'] {
   --color-canvas: oklch(20% 0.05 350);
   --color-brand: oklch(82% 0.12 64);
   --color-player-0: oklch(60% 0.2 20);
@@ -279,7 +279,7 @@
   --color-warning: oklch(80% 0.13 80);
   --color-danger: oklch(77.831% 0.12987 24);
 }
-[data-theme="sakura"] {
+[data-theme='sakura'] {
   --color-canvas: oklch(94% 0.022 14);
   --color-brand: oklch(46% 0.155 348);
   --color-player-0: oklch(54% 0.2 16);

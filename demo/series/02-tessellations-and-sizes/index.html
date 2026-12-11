@@ -1,62 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="mainMenu" data-default-theme="mainMenu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 2 — Tessellations &amp; Board Sizes</title>
-  <meta name="demo-duration" content="62.0s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="5" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 2 — Tessellations &amp; Board Sizes</title>
+    <meta name="demo-duration" content="62.0s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="5" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+        </div>
+        <h1>Episode 2 — Tessellations &amp; Board Sizes</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T19:22:00.163Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 4</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (62.0s, 5 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 2 — Tessellations &amp; Board Sizes</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T19:22:00.163Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 4</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (62.0s, 5 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 2: Switching tessellations, board sizes, and 3-player hexagon outline <span class="status-badge passed">PASS (61.6s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 2: Switching tessellations, board sizes, and 3-player hexagon outline
+          <span class="status-badge passed">PASS (61.6s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Settings modal showing tiling selector, outline, size slider, and topology readout.</figcaption>
-          <img src="screenshots/01-settings-dialog.png" alt="Settings modal showing tiling selector, outline, size slider, and topology readout." loading="lazy" />
+          <figcaption>
+            Settings modal showing tiling selector, outline, size slider, and topology readout.
+          </figcaption>
+          <img
+            src="screenshots/01-settings-dialog.png"
+            alt="Settings modal showing tiling selector, outline, size slider, and topology readout."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Classic Hexagonal tiling — clean degree-3 topology where draws are impossible.</figcaption>
-          <img src="screenshots/02-hex-classic.png" alt="Classic Hexagonal tiling — clean degree-3 topology where draws are impossible." loading="lazy" />
+          <figcaption>
+            Classic Hexagonal tiling — clean degree-3 topology where draws are impossible.
+          </figcaption>
+          <img
+            src="screenshots/02-hex-classic.png"
+            alt="Classic Hexagonal tiling — clean degree-3 topology where draws are impossible."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles.</figcaption>
-          <img src="screenshots/03-cairo-pentagons.png" alt="Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles." loading="lazy" />
+          <figcaption>
+            Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles.
+          </figcaption>
+          <img
+            src="screenshots/03-cairo-pentagons.png"
+            alt="Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7.</figcaption>
-          <img src="screenshots/04-three-player-hexagon.png" alt="Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7." loading="lazy" />
+          <figcaption>
+            Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7.
+          </figcaption>
+          <img
+            src="screenshots/04-three-player-hexagon.png"
+            alt="Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Bridges</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">Generated by <code>Bridges</code> Playwright demo suite.</footer>
+  </body>
 </html>

@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Tessellations & Board Sizes",
         "subtitle": "Swap between 11 mathematical tilings, board sizes, and 3-player outlines.",
-        "commands": [
-          "Hexagon",
-          "Cairo Pentagons",
-          "3 Players"
-        ],
+        "commands": ["Hexagon", "Cairo Pentagons", "3 Players"],
         "theme": "system"
       },
       "id": 1,

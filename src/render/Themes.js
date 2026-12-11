@@ -39,7 +39,13 @@ export function tokenToHex(raw) {
 
   return (
     '#' +
-    [r, g, bl].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')
+    [r, g, bl]
+      .map((v) =>
+        Math.round(v * 255)
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
   );
 }
 

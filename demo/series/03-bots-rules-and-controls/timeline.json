@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Bots, Rules & Controls",
         "subtitle": "Play against AI bots, undo turns, swap with the pie rule, or switch to Go.",
-        "commands": [
-          "Easy Bot",
-          "Undo (U)",
-          "Pie Rule",
-          "Go Mode"
-        ],
+        "commands": ["Easy Bot", "Undo (U)", "Pie Rule", "Go Mode"],
         "theme": "system"
       },
       "id": 1,
