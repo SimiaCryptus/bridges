@@ -49,7 +49,12 @@ export class HUD {
     this.mpBanner = el('div', { class: 'mp-banner' });
     this.mpBanner.hidden = true;
     this.seats = el('div', { class: 'seats' });
-    this.undoBtn = el('button', { type: 'button', text: 'Undo', title: 'Undo (U / Z)', onclick: onUndo });
+    this.undoBtn = el('button', {
+      type: 'button',
+      text: 'Undo',
+      title: 'Undo (U / Z)',
+      onclick: onUndo,
+    });
     this.swapBtn = el('button', { type: 'button', text: 'Swap sides (pie rule)', onclick: onSwap });
     this.swapBtn.hidden = true;
     this.passBtn = el('button', {
@@ -177,13 +182,14 @@ export class HUD {
         return el(
           'div',
           { class: 'seat' + (active ? ' active' : '') },
-          el('span', { class: 'swatch', style: `background:var(--color-player-${colour}, ${pal[colour]})` }),
+          el('span', {
+            class: 'swatch',
+            style: `background:var(--color-player-${colour}, ${pal[colour]})`,
+          }),
           el(
             'span',
             {},
-            mp
-              ? el('span', { class: 'mp-dot ' + (mpPlayer?.connected ? 'on' : 'off') })
-              : null,
+            mp ? el('span', { class: 'mp-dot ' + (mpPlayer?.connected ? 'on' : 'off') }) : null,
             el('span', { text: seatLabel(seat) }),
             !mp && bot !== 'human' ? el('span', { class: 'bot', text: `${bot} bot` }) : null
           ),
@@ -221,7 +227,9 @@ export class HUD {
         (passes ? ` · ${passes} pass${passes > 1 ? 'es' : ''} in a row` : '');
     }
 
-    const humanTurn = mp ? this.canActOnline : (bots[game.seatOf(game.turn)] ?? 'human') === 'human';
+    const humanTurn = mp
+      ? this.canActOnline
+      : (bots[game.seatOf(game.turn)] ?? 'human') === 'human';
     this.undoBtn.hidden = Boolean(mp);
     this.pauseBtn.hidden = Boolean(mp);
     if (mp) {
@@ -246,7 +254,8 @@ export class HUD {
       : clean
         ? 'clean'
         : `pinched · deg ${board.maxDegree}`;
-    this.badge.className = 'badge ' + (config.classic ? 'classic-badge' : clean ? 'clean' : 'pinched');
+    this.badge.className =
+      'badge ' + (config.classic ? 'classic-badge' : clean ? 'clean' : 'pinched');
     this.summaryText.textContent = config.classic
       ? `Classic 2D Hex · ${config.size}×${config.size}` +
         (config.variants.includes('pie') ? ' · pie' : '') +
@@ -276,7 +285,9 @@ export class HUD {
         ${qr ? `<div class="mp-qr">${qr}</div>` : ''}
         <div class="mp-actions"><button type="button" id="bridges-mp-copy">Copy Invite Link</button></div>
       `;
-      this.mpBanner.querySelector('#bridges-mp-copy')?.addEventListener('click', () => this.onCopyInvite?.());
+      this.mpBanner
+        .querySelector('#bridges-mp-copy')
+        ?.addEventListener('click', () => this.onCopyInvite?.());
       return;
     }
     if (game.phase !== 'playing') {
@@ -289,7 +300,9 @@ export class HUD {
           </button>
         </div>
       `;
-      this.mpBanner.querySelector('#bridges-mp-rematch')?.addEventListener('click', () => this.onRematch?.());
+      this.mpBanner
+        .querySelector('#bridges-mp-rematch')
+        ?.addEventListener('click', () => this.onRematch?.());
       return;
     }
     if (mp.opponentOffline) {

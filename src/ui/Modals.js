@@ -180,10 +180,14 @@ export class HelpDialog {
           'section',
           { class: 'help-section' },
           el('h3', { text: 'Mouse & Touch' }),
-          el('ul', { class: 'help-list' },
+          el(
+            'ul',
+            { class: 'help-list' },
             el('li', { text: 'Tap / Click an empty tile to claim it.' }),
             el('li', { text: 'Drag to orbit in Signature 3D mode (or pan in Classic 2D mode).' }),
-            el('li', { text: 'Right-drag or Shift-drag to pan; scroll wheel or 2-finger pinch to zoom.' })
+            el('li', {
+              text: 'Right-drag or Shift-drag to pan; scroll wheel or 2-finger pinch to zoom.',
+            })
           )
         ),
         el(

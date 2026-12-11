@@ -17,7 +17,9 @@ export class Connectivity {
     const ds = this.sets[player];
     for (const nb of this.board.cells[cell].neighbors) if (owner[nb] === player) ds.union(cell, nb);
     for (const [a, b] of unions) ds.union(a, b);
-    for (const arc of this.board.cells[cell].arcs) ds.union(cell, this.sentinel(arc));
+    for (const arc of this.board.cells[cell].arcs) {
+      if (this.board.arcs[arc].owner === player) ds.union(cell, this.sentinel(arc));
+    }
   }
 
   same(player, x, y) {

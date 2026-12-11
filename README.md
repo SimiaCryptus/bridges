@@ -1,97 +1,83 @@
 # Bridges
 
-**Claim tiles on a rotatable 3D board and race to link your two opposite
-sides—on any tile pattern you choose.**
+[![CI](https://github.com/Simiacryptus/bridges/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/bridges/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://simiacryptus.github.io/bridges/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/bridges/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Claim tiles on a rotatable 3D board to connect your opposite sides before your rivals do — across dozens of tilings where competing diagonals arch over each other as real 3D bridges.**
 
-Bridges is a strategy board game played on a lit, tactile 3D surface that you
-can spin, tilt, and zoom. Two or three players take turns claiming empty tiles
-one at a time, each trying to build a single unbroken path of their color
-connecting their two opposite edges of the board before anyone else does.
+![Bridges screenshot](demo/series/01-core-gameplay/screenshots/03-arched-bridge.png)
 
-Nobody captures pieces and nobody moves a tile once it's placed. Every turn is
-a simple choice: push your own path forward, or step in to cut off a rival's
-route. Best of all, you're not stuck on one fixed grid—you can play on
-hexagons, squares, triangles, pentagons, star-and-triangle patterns, organic
-hand-drawn cells, and more.
+## Play Online
 
-## The idea in brief
+- **Play this repo (GitHub Pages):** https://simiacryptus.github.io/bridges/
+- **Play in the arcade:** https://games.cognotik.com/games/bridges/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-Classic connection games like *Hex* (invented independently by Piet Hein in
-1942 and John Nash in 1948) are beloved because their rules fit in two
-sentences, ties are impossible, and yet every match feels full of tension.
-Normally, though, they are locked to one board shape: a diamond of hexagons.
+## Quick Start (Local Development)
 
-Bridges asks a simple question: what happens if you keep that clean
-race-to-connect rule and swap out the tile pattern and board shape? Changing
-the shapes creates a fun twist. On boards like squares, two diagonal paths can
-try to cross at the same corner. Whenever that happens, the first path arches
-over the second as a real little 3D overpass bridge, visibly cutting the later
-path underneath. It's a rule you don't have to memorize—you can watch it
-happen right on the board.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-## Why it's interesting
+```bash
+git clone https://github.com/Simiacryptus/bridges.git
+cd bridges
+./setup
+./serve
+```
 
-- **One simple rule, dozens of boards.** Every tile pattern changes how the
-  game feels—hexagons play smooth and classical, squares are sharp and full of
-  sudden ambushes, and pentagonal or star-and-triangle boards feel wonderfully
-  fresh even after you know the rules.
-- **Two- and three-player matches.** Play head-to-head on a four-sided board,
-  or jump into a three-player showdown on a six-sided board where each player
-  owns a pair of opposite edges. Three-player matches bring lively table
-  politics, with optional rules to keep the endgame fair.
-- **Tactile 3D presentation.** Claimed tiles rise and settle with a glossy
-  finish, ripples spread across neighboring cells, bridges arch cleanly over
-  crossed paths, and the winning chain lights up from edge to edge as the
-  camera orbits.
-- **Fair from the first move.** An optional "pie rule" lets the second player
-  choose to swap colors after the opening move, keeping the starting turn
-  balanced without adding complicated rules.
-- **Accessible by design.** Players are distinguished by patterns as well as
-  color, the entire board can be played by keyboard or announced aloud for
-  screen readers, and there's a plain-text mode if you prefer playing without
-  3D graphics.
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-## Who might enjoy this
+## Fork & Make It Yours
 
-- Complete newcomers looking for a quick-to-learn strategy game with rules
-  that take thirty seconds to pick up and zero guesswork.
-- Fans of classic tabletop connection and territory games who want fresh board
-  shapes and new tactical twists.
-- Friends looking for a thoughtful two- or three-player browser game—or solo
-  players who want to test themselves against an adjustable computer opponent.
-- Curious minds who enjoy visual patterns, geometry, and seeing how changing a
-  board's shape transforms the way a game plays.
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-## Playing a game
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/bridges/`!
 
-Open the game in your browser—no installs, no accounts, just open and play.
-Pick a tile pattern, board shape, and player count from the setup panel (with
-live previews), then click or tap tiles to claim them. Drag to orbit the
-board, right-drag or shift-drag to pan, and scroll or pinch to zoom (`R`
-resets the camera and `T` snaps to a top-down view).
+### Easy First Tweaks (5-Minute Experiments)
 
-Any seat can be handed to a computer opponent on easy, medium, or hard, and
-you can turn on an optional match timer that adds a few bonus seconds after
-each move. Your setup lives right in the page URL, so you can bookmark a
-favorite board or share a link—and when a match ends, you get a link that
-replays the whole game from move one.
+- **Change default board & rules:** Edit `DEFAULTS` in `src/config.js` (default tiling, board size, crossing mode, or player count).
+- **Customize the color themes:** Edit `theme.themecad.js` and run `npm run solve:theme`.
+- **Tweak bot strength or search budgets:** Adjust heuristics and Monte-Carlo budgets in `src/ai/search.js` and `src/ai/Bot.js`, then run `./test`.
+- **Add a new geometric tiling:** Inspect `src/tilings/cairo.js` or `src/tilings/hex.js`, register your tiling in `src/tilings/registry.js`, and verify with `tests/topology.test.js`.
 
-## Bonus mode: Go on any board
+## Project Map
 
-Switch the **goal** setting to `go` and any tile pattern turns into a
-territory-capture game inspired by Go: take turns placing stones, capture
-enemy groups when you surround all of their open neighboring spaces, and pass
-(`Pass` or `P`) when no useful moves remain. Once everyone passes, whoever
-controls the most tiles and surrounded empty space wins. It supports two or
-three players, optional timers, the swap rule, and all computer difficulty
-levels.
+```text
+├── index.html          # Main entry page, HUD & modal dialogs
+├── styles/             # Layout, HUD & ThemeCAD CSS tokens
+├── src/
+│   ├── config.js       # Game defaults, presets & URL config codec
+│   ├── engine/         # Pure game state, connectivity, chords & Go rules
+│   ├── tilings/        # Parametric board tilings (hex, triangle, Cairo, etc.)
+│   ├── geometry/       # Polygon clipping, welding & spatial hashing
+│   ├── ai/             # Web Worker bot & shortest-path / Monte-Carlo search
+│   ├── render/         # Three.js 3D board, tiles & arched bridge meshes
+│   ├── ui/             # HUD, settings, help & input controls
+│   └── main.js         # App entrypoint & session lifecycle
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Playwright browser tests & narrated demo scripts
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-## Have an idea? Make it real on GitHub
+## Scripts
 
-Bridges is open source on [GitHub](https://github.com/Simiacryptus/bridges).
-Whether you spotted a bug, have feedback to share, want to pitch a new tile
-pattern, twist, or game mode, or feel like forking the repo to bring your own
-idea to life, you're warmly invited to jump in—opening an issue with a rough
-idea from a non-coder is just as welcome as a pull request.
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, theme validation, tests, and build   |
+
+## Contributing & License
+
+Ideas, bug reports, new tilings, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

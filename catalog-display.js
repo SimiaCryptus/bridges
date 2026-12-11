@@ -68,10 +68,7 @@ export function createCatalogDisplay({ THREE, group, accentColor }) {
       new THREE.Vector3(...spec.p1),
       new THREE.Vector3(...spec.p2)
     );
-    const bead = new THREE.Mesh(
-      beadGeo,
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
+    const bead = new THREE.Mesh(beadGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
     group.add(bead);
     return { mesh: bead, curve, phase: i * 0.33, speed: 0.22 + i * 0.05 };
   });

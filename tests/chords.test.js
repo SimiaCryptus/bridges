@@ -12,7 +12,7 @@ const setup = (crossingMode, size = 3) => {
 };
 
 test('bridge: the older chord bridges over, the newer one is severed', () => {
-  const { game, at } = setup('bridge');
+  const { game, at } = setup('bridge', 4);
   game.play(at(0, 0)); // P0
   game.play(at(2, 2)); // P1
   const r1 = game.play(at(1, 1)); // P0 completes diagonal (0,0)-(1,1)

@@ -45,7 +45,9 @@ function saveDisplay(d) {
 }
 
 let display = loadDisplay();
+// eslint-disable-next-line prefer-const
 let renderer, hud, settings, welcome, help, pauseDialog;
+// eslint-disable-next-line prefer-const
 let config, board, game, mp;
 let paused = false;
 
@@ -114,7 +116,9 @@ function syncUrl() {
 
 function pauseSummary() {
   if (!config) return '';
-  const mode = config.classic ? 'Classic 2D Hex' : `Signature · ${tilings[config.tiling]?.name ?? config.tiling}`;
+  const mode = config.classic
+    ? 'Classic 2D Hex'
+    : `Signature · ${tilings[config.tiling]?.name ?? config.tiling}`;
   return `${mode} · ${config.size}×${config.size}`;
 }
 
@@ -184,7 +188,12 @@ settings = new Settings({
   onConfig: (partial) => {
     const next = normalize({ ...config, ...partial }, tilingIds);
     // When turning Classic Mode off, restore default Signature tiling if still on hex+strict
-    if (!partial.classic && config.classic && partial.tiling === 'hex' && partial.crossingMode === 'strict') {
+    if (
+      !partial.classic &&
+      config.classic &&
+      partial.tiling === 'hex' &&
+      partial.crossingMode === 'strict'
+    ) {
       next.tiling = DEFAULTS.tiling;
       next.crossingMode = DEFAULTS.crossingMode;
     }
@@ -585,6 +594,18 @@ mp = initMultiplayer({
 
 // Minimal read-only handle for E2E tests and automated demos.
 Object.defineProperty(window, '__bridges', {
-  get: () => ({ renderer, board, game, config, display, hud, settings, welcome, help, pauseDialog, mp }),
+  get: () => ({
+    renderer,
+    board,
+    game,
+    config,
+    display,
+    hud,
+    settings,
+    welcome,
+    help,
+    pauseDialog,
+    mp,
+  }),
   configurable: true,
 });

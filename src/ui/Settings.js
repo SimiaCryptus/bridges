@@ -111,10 +111,7 @@ export class Settings {
       'fieldset',
       {},
       el('legend', { text: 'Board' }),
-      checkRow(
-        check('classic', cfgChanged),
-        'Classic Mode — flat 2D Hex board (no 3D overpasses)'
-      ),
+      checkRow(check('classic', cfgChanged), 'Classic Mode — flat 2D Hex board (no 3D overpasses)'),
       this.classicHint,
       row(
         'Tiling',

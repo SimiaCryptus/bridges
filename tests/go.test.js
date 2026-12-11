@@ -46,7 +46,7 @@ test('a surrounded stone is captured and the point becomes empty', () => {
   assert.equal(game.turn, 1);
   assert.ok(!game.isLegal(at(1, 1)));
   assert.ok(!game.legalCells().includes(at(1, 1)));
-  assert.ok(game.isLegal(at(0, 0)));
+  assert.ok(game.isLegal(at(0, 4)));
 });
 
 test('simple ko forbids an immediate retake, then allows it', () => {

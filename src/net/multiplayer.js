@@ -73,7 +73,8 @@ export function initMultiplayer(app) {
       ...ctx.settings,
       players: 2,
       outline: ctx.settings.outline === 'hexagon' ? 'rhombus' : ctx.settings.outline,
-      goal: ctx.mode === 'go' ? 'go' : ctx.settings.goal === 'fork' ? 'opposite' : ctx.settings.goal,
+      goal:
+        ctx.mode === 'go' ? 'go' : ctx.settings.goal === 'fork' ? 'opposite' : ctx.settings.goal,
       seed: ctx.seed,
       bots: ['human', 'human'],
     });
@@ -236,11 +237,7 @@ export function initMultiplayer(app) {
       if (!game || game.phase !== 'playing') return false;
       if (getMySeat() !== game.seatOf(game.turn)) return false;
       ctx.pending = true;
-      return mp.send(
-        'turn:move',
-        { round: ctx.round, ply: game.plies, move },
-        { endTurn: true }
-      );
+      return mp.send('turn:move', { round: ctx.round, ply: game.plies, move }, { endTurn: true });
     },
     forfeit: () => {
       if (!ctx) return;

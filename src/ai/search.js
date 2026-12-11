@@ -34,12 +34,14 @@ const shuffle = (list, rand) => {
 /** Returns a cell id, `SWAP` (pie rule), or `null` when there is nothing to play. */
 export function chooseMove(game, { level = 'medium', budgetMs = 300, seed = 1 } = {}) {
   const rand = rng(seed);
+  if (game.rules === 'go') {
+    return game.phase === 'playing' ? chooseGoMove(game, { level, budgetMs, rand }) : null;
+  }
   const legal = game.legalCells();
   if (!legal.length) return null;
   const { board } = game;
   const me = game.turn;
   if (game.canSwap() && shouldSwap(board, game.moves[0])) return SWAP;
-  if (game.rules === 'go') return chooseGoMove(game, { level, budgetMs, rand });
 
   const ev = new Evaluator(board, game.config.crossingMode, game.players);
   const owner = game.owner.slice();
