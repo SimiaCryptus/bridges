@@ -45,10 +45,12 @@ function saveDisplay(d) {
 }
 
 let display = loadDisplay();
- 
+
+/* eslint-disable prefer-const */
 let renderer, hud, settings, welcome, help, pauseDialog;
- 
+
 let config, board, game, mp;
+/* eslint-enable prefer-const */
 let paused = false;
 
 const themeSync = createThemeSync({
