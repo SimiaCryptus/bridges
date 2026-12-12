@@ -611,3 +611,62 @@ Object.defineProperty(window, '__bridges', {
   }),
   configurable: true,
 });
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------
+let xrSession = null;
+
+async function enterBridgesXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  if (welcome && typeof welcome.hide === 'function') {
+    welcome.hide();
+    paused = false;
+  }
+  renderer.xrActive = true;
+  renderer.rig.enabled = false;
+  const savedTableVis = renderer.table.visible;
+  renderer.table.visible = false;
+
+  xrSession = await CognotikXR.start({
+    renderer: renderer.gl,
+    scene: renderer.scene,
+    camera: renderer.camera,
+    contentRoot: renderer.boardGroup,
+    tabletopSizeMeters: 0.82,
+    simulator: Boolean(ctx.simulator),
+    onHover: (raycaster) => {
+      renderer.setHover(renderer.pickRay(raycaster));
+    },
+    onSelect: (raycaster) => {
+      const id = renderer.pickRay(raycaster);
+      if (id >= 0 && typeof renderer.onPick === 'function') {
+        renderer.onPick(id);
+      }
+    },
+    hud: {
+      controls: [
+        { id: 'new', label: 'New Board', onClick: () => start(config, []) },
+      ],
+    },
+    onSessionEnd: () => {
+      renderer.xrActive = false;
+      renderer.xrUpdater = null;
+      renderer.rig.enabled = true;
+      renderer.table.visible = savedTableVis;
+      xrSession = null;
+    },
+  });
+  renderer.xrUpdater = (dt) => {
+    if (xrSession) xrSession.update(dt);
+  };
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterBridgesXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterBridgesXR((ev && ev.detail) || {}).catch((err) => console.warn('[bridges XR]', err));
+});

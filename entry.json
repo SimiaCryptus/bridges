@@ -23,5 +23,18 @@
   "section": "games",
   "icon": "BR",
   "launchLabel": "Play Bridges",
-  "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges."
+  "pitch": "Claim tiles on a rotatable 3D board to connect your two opposite sides before your rivals do. Choose from dozens of tile patterns—where competing diagonal paths arch over each other as real 3D bridges.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

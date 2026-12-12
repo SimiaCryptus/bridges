@@ -65,7 +65,9 @@ export class Renderer {
     this._bindEvents();
     this._resize();
     this._loop = this._loop.bind(this);
-    requestAnimationFrame(this._loop);
+    this.xrActive = false;
+    this.xrUpdater = null;
+    this.gl.setAnimationLoop(this._loop);
   }
 
   now() {
@@ -161,7 +163,15 @@ export class Renderer {
     const r = this.canvas.getBoundingClientRect();
     this._ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(this._ndc, this.camera);
-    const hit = this.raycaster.ray.intersectPlane(this.pickPlane, this._hit);
+    return this.pickRay(this.raycaster);
+  }
+
+  pickRay(raycaster) {
+    if (!this.board) return -1;
+    this.boardGroup.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(this.boardGroup.matrixWorld).invert();
+    const localRay = raycaster.ray.clone().applyMatrix4(inv);
+    const hit = localRay.intersectPlane(this.pickPlane, this._hit);
     if (!hit) return -1;
     return this.board.cellAt(hit.x, -hit.z);
   }
@@ -260,10 +270,10 @@ export class Renderer {
   }
 
   _loop() {
-    requestAnimationFrame(this._loop);
     if (this._contextLost) return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
-    this.rig.update(dt);
+    if (!this.xrActive) this.rig.update(dt);
+    if (this.xrUpdater) this.xrUpdater(dt);
     this.boardMesh?.update(this.clock.elapsedTime);
     this.gl.render(this.scene, this.camera);
   }
