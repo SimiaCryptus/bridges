@@ -21,6 +21,8 @@ import { WelcomeOverlay, HelpDialog, PauseDialog } from './ui/Modals.js';
 import { recordResult } from './ui/stats.js';
 import { Bot } from './ai/Bot.js';
 import { initMultiplayer } from './net/multiplayer.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 const themeIds = THEME_IDS;
 const DISPLAY_KEY = 'bridges.display';
@@ -49,9 +51,11 @@ let display = loadDisplay();
 /* eslint-disable prefer-const */
 let renderer, hud, settings, welcome, help, pauseDialog;
 
-let config, board, game, mp;
+let config, board, game, mp, difficultySync;
 /* eslint-enable prefer-const */
 let paused = false;
+let difficultyCfg = getDifficultyConfig(DEFAULT_DIFFICULTY);
+let pendingDifficultySize = null;
 
 const themeSync = createThemeSync({
   gameId: 'bridges',
@@ -111,9 +115,25 @@ function syncUrl() {
     url.searchParams.delete('classic');
     if (url.searchParams.get('mode') === 'classic') url.searchParams.delete('mode');
   }
+  const diffId = difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY;
+  if (diffId && diffId !== DEFAULT_DIFFICULTY) {
+    url.searchParams.set('difficulty', diffId);
+  } else {
+    url.searchParams.delete('difficulty');
+    url.searchParams.delete('diff');
+  }
   // In online rooms, omit move list from hash so URLs stay clean & ?room= stays intact
   url.hash = toHash(config, mp?.isActive() ? [] : game.moves);
   history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
+function startNewGame() {
+  const nextCfg =
+    pendingDifficultySize != null
+      ? normalize({ ...config, size: pendingDifficultySize }, tilingIds)
+      : config;
+  pendingDifficultySize = null;
+  start(nextCfg, []);
 }
 
 function pauseSummary() {
@@ -167,7 +187,7 @@ hud = new HUD({
     }
   },
   onNew: () => {
-    if (!mp?.isActive()) start(config, []);
+    if (!mp?.isActive()) startNewGame();
   },
   onForfeit: () => {
     if (mp?.isActive() && window.confirm('Forfeit this online match?')) mp.forfeit();
@@ -211,9 +231,15 @@ settings = new Settings({
       applyDisplay(next);
     }
   },
+  onDifficultyChange: (nextId) => {
+    difficultySync?.set(nextId);
+  },
   onReset: () => {
     const resetDisp = normalizeDisplay({ ...DISPLAY_DEFAULTS, theme: display.theme }, themeIds);
     applyDisplay(resetDisp);
+    if (difficultySync && difficultySync.get() !== DEFAULT_DIFFICULTY) {
+      difficultySync.set(DEFAULT_DIFFICULTY);
+    }
     start(normalize({ ...DEFAULTS }, tilingIds), []);
     hud.toast('Settings reset to defaults');
   },
@@ -228,7 +254,7 @@ pauseDialog = new PauseDialog({
   onNew: () => {
     paused = false;
     renderer.rig.enabled = true;
-    start(config, []);
+    startNewGame();
   },
   onSettings: () => {
     paused = false;
@@ -247,6 +273,9 @@ pauseDialog = new PauseDialog({
 
 welcome = new WelcomeOverlay({
   overlayEl: document.getElementById('welcome-overlay'),
+  onDifficultyChange: (nextId) => {
+    difficultySync?.set(nextId);
+  },
   onModeChange: (sel) => {
     const partial = {
       ...config,
@@ -331,7 +360,12 @@ function scheduleBot() {
   hud.update(game, config, board, tilings[config.tiling]);
   const started = performance.now();
   bot
-    .choose(game, config, config.bots[seat])
+    .choose(
+      game,
+      config,
+      config.bots[seat],
+      difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY
+    )
     .then((move) => {
       if (token !== thinkToken || paused || welcome?.isOpen || game.phase !== 'playing') return;
       const wait = Math.max(0, 350 - (performance.now() - started)); // a beat, so replies feel deliberate
@@ -356,6 +390,10 @@ function scheduleBot() {
 }
 
 function undoMove() {
+  if (!difficultyCfg.allowUndo) {
+    hud.toast('Undo is disabled on Insane difficulty');
+    return;
+  }
   if (!game.moves.length) return;
   undoing = true;
   try {
@@ -525,7 +563,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'u' || k === 'z') {
     if (!mp?.isActive()) undoMove();
   } else if (k === 'n') {
-    if (!mp?.isActive()) start(config, []);
+    if (!mp?.isActive()) startNewGame();
   } else if (k === 'p') {
     if (game.canPass() && !isBotTurn()) {
       if (mp?.isActive()) {
@@ -548,8 +586,57 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+// ---- difficulty sync ----------------------------------------------------
+function applyGameDifficulty(cfg, info, source) {
+  difficultyCfg = cfg;
+  hud?.setDifficulty(cfg);
+  settings?.setDifficulty(cfg);
+  welcome?.setDifficulty(cfg);
+
+  if (!game || !config) return;
+
+  if (mp?.isActive()) {
+    refresh();
+    return;
+  }
+
+  const sizeChanged = config.size !== cfg.boardSize;
+  const isIdle = welcome?.isOpen || game.moves.length === 0;
+  if (source === 'game' || isIdle) {
+    pendingDifficultySize = null;
+    if (sizeChanged) {
+      start(normalize({ ...config, size: cfg.boardSize }, tilingIds), []);
+    } else {
+      refresh();
+    }
+  } else {
+    refresh();
+    if (sizeChanged) {
+      pendingDifficultySize = cfg.boardSize;
+      hud.toast(
+        `Difficulty set to ${info.label} — ${cfg.boardSize}×${cfg.boardSize} board applies on next game`
+      );
+    } else {
+      pendingDifficultySize = null;
+      hud.toast(`Difficulty set to ${info.label}`);
+    }
+  }
+}
+
+difficultySync = createDifficultySync({
+  onApply: (info, { source }) => {
+    applyGameDifficulty(getDifficultyConfig(info.id), info, source);
+  },
+});
+settings.populateDifficulty((sel) => difficultySync.populateSelect(sel));
+welcome.populateDifficulty((sel) => difficultySync.populateSelect(sel));
+settings.setDifficulty(difficultyCfg);
+welcome.setDifficulty(difficultyCfg);
+hud.setDifficulty(difficultyCfg);
+
 // ---- boot from URL query + hash -----------------------------------------
 const searchParams = new URLSearchParams(location.search);
+const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
 const { config: hashCfg, moves: m0 } = fromHash(location.hash, tilingIds);
 const urlClassic =
   searchParams.get('classic') === '1' ||
@@ -558,7 +645,11 @@ const urlClassic =
 const urlSize = searchParams.get('size');
 const initialPartial = { ...hashCfg };
 if (urlClassic) initialPartial.classic = true;
-if (urlSize) initialPartial.size = urlSize;
+if (urlSize) {
+  initialPartial.size = urlSize;
+} else if (!hashParams.has('s') && m0.length === 0) {
+  initialPartial.size = difficultyCfg.boardSize;
+}
 const c0 = normalize(initialPartial, tilingIds);
 
 const autostart =
@@ -608,6 +699,8 @@ Object.defineProperty(window, '__bridges', {
     help,
     pauseDialog,
     mp,
+    difficultySync,
+    difficulty: difficultyCfg,
   }),
   configurable: true,
 });
@@ -643,9 +736,7 @@ async function enterBridgesXR(ctx = {}) {
       }
     },
     hud: {
-      controls: [
-        { id: 'new', label: 'New Board', onClick: () => start(config, []) },
-      ],
+      controls: [{ id: 'new', label: 'New Board', onClick: () => start(config, []) }],
     },
     onSessionEnd: () => {
       renderer.xrActive = false;

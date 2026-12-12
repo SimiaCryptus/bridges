@@ -8,6 +8,7 @@ const MODE_DESC = {
 
 const OPPONENT_LABELS = {
   human: '2P Local',
+  auto: 'vs Bot',
   easy: 'vs Easy Bot',
   medium: 'vs Medium Bot',
   hard: 'vs Hard Bot',
@@ -17,14 +18,17 @@ const OPPONENT_LABELS = {
  * Lightweight Welcome Overlay controller bound to #welcome-overlay in index.html.
  */
 export class WelcomeOverlay {
-  constructor({ overlayEl, onPlay, onModeChange, onSettings, onHelp }) {
+  constructor({ overlayEl, onPlay, onModeChange, onDifficultyChange, onSettings, onHelp }) {
     this.el = overlayEl;
     this.onPlay = onPlay;
     this.onModeChange = onModeChange;
+    this.onDifficultyChange = onDifficultyChange;
 
     this.modeButtons = Array.from(overlayEl.querySelectorAll('[data-classic]'));
     this.sizeButtons = Array.from(overlayEl.querySelectorAll('[data-size]'));
     this.oppButtons = Array.from(overlayEl.querySelectorAll('[data-opponent]'));
+    this.difficultySelect = overlayEl.querySelector('#welcome-difficulty');
+    this.difficultyDescEl = overlayEl.querySelector('#welcome-difficulty-desc');
     this.modeDescEl = overlayEl.querySelector('#welcome-mode-desc');
     this.statsEl = overlayEl.querySelector('#welcome-stats');
     this.playBtn = overlayEl.querySelector('#welcome-play');
@@ -34,6 +38,11 @@ export class WelcomeOverlay {
     this.classic = false;
     this.size = 11;
     this.opponent = 'human';
+    this.difficultyInfo = null;
+
+    this.difficultySelect?.addEventListener('change', () => {
+      this.onDifficultyChange?.(this.difficultySelect.value);
+    });
 
     for (const btn of this.modeButtons) {
       btn.addEventListener('click', () => {
@@ -80,10 +89,28 @@ export class WelcomeOverlay {
     };
   }
 
+  populateDifficulty(populateFn) {
+    if (this.difficultySelect && typeof populateFn === 'function') {
+      populateFn(this.difficultySelect);
+    }
+  }
+
+  setDifficulty(diffCfg) {
+    this.difficultyInfo = diffCfg;
+    if (this.difficultySelect && diffCfg?.id) {
+      this.difficultySelect.value = diffCfg.id;
+    }
+    if (this.difficultyDescEl && diffCfg?.summary) {
+      this.difficultyDescEl.textContent = diffCfg.summary;
+    }
+    this.refreshStats();
+  }
+
   syncFromConfig(cfg) {
     this.classic = !!cfg.classic;
     this.size = cfg.size;
-    this.opponent = cfg.bots?.[1] ?? 'human';
+    const rawOpp = cfg.bots?.[1] ?? 'human';
+    this.opponent = rawOpp === 'human' ? 'human' : 'auto';
     this._syncUI();
   }
 
@@ -114,7 +141,11 @@ export class WelcomeOverlay {
     const s = getStats(this.classic);
     const label = this.classic ? 'Classic 2D Hex' : 'Signature Bridges';
     if (!s.games) {
-      this.statsEl.textContent = `${label} · ${this.size}×${this.size} · ${OPPONENT_LABELS[this.opponent] ?? '2P Local'}`;
+      const oppLabel =
+        this.opponent === 'auto' && this.difficultyInfo
+          ? `vs ${this.difficultyInfo.shortLabel} Bot`
+          : (OPPONENT_LABELS[this.opponent] ?? '2P Local');
+      this.statsEl.textContent = `${label} · ${this.size}×${this.size} · ${oppLabel}`;
     } else {
       const best = s.bestMoves ? ` · Fastest win: ${s.bestMoves} moves` : '';
       this.statsEl.textContent = `${label} record: ${s.wins}W / ${s.games}G${best}`;

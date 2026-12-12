@@ -1,18 +1,19 @@
 import { PASS } from '../config.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 import { GoState } from '../engine/Go.js';
 
 /**
- * Move selection for Go on any tiling.  Pure; runs in the Worker or in Node.
+ * Move selection for Go on any tiling across the 11-level difficulty scale.
+ * Pure; runs in the Worker or in Node.
  *
- *  easy   : random non-eye-filling legal move, greedy for captures.
- *  medium : one-ply heuristic (captures, ataris, saving own groups, no self-atari).
- *  hard   : medium's shortlist, then flat Monte-Carlo playouts within the budget.
+ *  guided (G3–G6 / easy)   : random non-eye-filling legal move, calibrated capture awareness.
+ *  greedy (G7–G10 / medium): one-ply heuristic (captures, ataris, saving groups, no self-atari).
+ *  mc     (Hard–Insane)    : greedy shortlist, then flat Monte-Carlo playouts within the budget.
  *
  * Every level passes once only eye-filling or illegal moves remain, which is
  * how bot games end: the opponent passes back and the board is scored.
  */
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
-const SHORTLIST = 10;
 const pick = (list, rand) => list[Math.floor(rand() * list.length)];
 
 /** `cell` is completely surrounded by `player`'s stones: filling it only loses an eye. */
@@ -80,7 +81,9 @@ export function playout(sim, me, rand, maxPlies) {
 }
 
 /** Returns a cell id or `PASS`. */
-export function chooseGoMove(game, { level = 'medium', budgetMs = 300, rand = Math.random } = {}) {
+export function chooseGoMove(game, { level = 'grade-10', budgetMs, rand = Math.random } = {}) {
+  const diffCfg = getDifficultyConfig(level);
+  const effectiveBudget = budgetMs !== undefined ? budgetMs : diffCfg.botBudgetMs;
   const go = game.go,
     me = game.turn;
   const cands = [];
@@ -89,25 +92,40 @@ export function chooseGoMove(game, { level = 'medium', budgetMs = 300, rand = Ma
   }
   if (!cands.length) return PASS;
 
-  if (level === 'easy') {
+  if (diffCfg.botStrategy === 'guided') {
     const caps = cands.filter((c) => go.capturesAt(c, me).length);
-    if (caps.length && rand() < 0.8) return pick(caps, rand);
+    if (caps.length && rand() < diffCfg.botBlockRate) return pick(caps, rand);
     return pick(cands, rand);
   }
 
-  const scored = cands.map((c) => ({ c, s: heuristic(go, c, me) + rand() * 0.5, w: 0, n: 0 }));
+  const scored = cands.map((c) => ({
+    c,
+    s: heuristic(go, c, me) + rand() * diffCfg.botNoise,
+    w: 0,
+    n: 0,
+  }));
   scored.sort((a, b) => b.s - a.s);
-  if (level !== 'hard' || budgetMs <= 0) return scored[0].c;
 
-  // hard: flat Monte Carlo over the shortlist, heuristic rank as a prior
-  const K = Math.min(scored.length, SHORTLIST);
+  if (diffCfg.botStrategy === 'greedy') {
+    if (diffCfg.botBlunderRate > 0 && scored.length > 1 && rand() < diffCfg.botBlunderRate) {
+      const topN = Math.min(scored.length, 4);
+      return scored[1 + Math.floor(rand() * (topN - 1))].c;
+    }
+    return scored[0].c;
+  }
+
+  if (effectiveBudget <= 0) return scored[0].c;
+
+  // mc (hard / very-hard / insane): flat Monte Carlo over the shortlist, heuristic rank as a prior
+  const K = Math.min(scored.length, Math.max(8, diffCfg.botShortlist - 2));
   const short = scored.slice(0, K);
   const sMin = short[K - 1].s,
     sMax = short[0].s;
   const sim = new GoState(go.board, go.players);
   const maxPlies = go.plies + 3 * go.n;
-  const deadline = now() + budgetMs;
-  for (let i = 0; now() < deadline && i < 20000; i++) {
+  const deadline = now() + effectiveBudget;
+  const maxPlayouts = Math.max(10000, Math.round((diffCfg.botMaxPlayouts || 40000) / 2));
+  for (let i = 0; now() < deadline && i < maxPlayouts; i++) {
     const cand = short[i % K];
     sim.copyFrom(go);
     sim.play(cand.c);

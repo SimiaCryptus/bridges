@@ -15,8 +15,8 @@ export const CROSSING_MODES = ['strict', 'bridge', 'open'];
 export const GOALS = ['opposite', 'fork', 'go'];
 export const VARIANTS = ['pie'];
 export const BORDER_MODES = ['off', 'anchored', 'spanning'];
-/** Who sits in a seat: a human or a bot level (difficulty = thinking budget). */
-export const BOTS = ['human', 'easy', 'medium', 'hard'];
+/** Who sits in a seat: a human, difficulty-matched bot ('auto'), or a fixed legacy bot tier. */
+export const BOTS = ['human', 'auto', 'easy', 'medium', 'hard'];
 /** Clock presets: [main seconds, Fischer increment seconds]. */
 export const CLOCKS = {
   none: [0, 0],

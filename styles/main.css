@@ -92,6 +92,12 @@ input:focus-visible {
   gap: 8px;
   margin-bottom: 8px;
 }
+.status-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
 .status {
   font-weight: 600;
   min-height: 1.4em;
@@ -102,6 +108,13 @@ input:focus-visible {
   letter-spacing: 0.06em;
   font-size: 11px;
   text-transform: uppercase;
+}
+.badge.difficulty-badge {
+  background: color-mix(in oklab, var(--color-surface-3) 80%, var(--color-surface-1));
+  color: var(--fg);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  letter-spacing: 0.03em;
 }
 .badge[hidden] {
   display: none;
@@ -189,6 +202,10 @@ button.primary {
 }
 button[hidden] {
   display: none;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .summary {
   display: flex;
@@ -365,11 +382,19 @@ dialog#pause::backdrop {
   gap: 6px;
 }
 .welcome-label {
+  display: block;
+  margin: 0;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
   font-weight: 600;
+}
+.welcome-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
 }
 .welcome-desc {
   margin: 0;

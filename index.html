@@ -165,6 +165,13 @@
           </p>
         </div>
         <div class="welcome-group">
+          <label class="welcome-label" for="welcome-difficulty">Difficulty</label>
+          <select id="welcome-difficulty" class="welcome-select" aria-label="Difficulty"></select>
+          <p id="welcome-difficulty-desc" class="welcome-desc">
+            11×11 board · Standard rules · Balanced bot
+          </p>
+        </div>
+        <div class="welcome-group">
           <span class="welcome-label">Board Size</span>
           <div class="seg-control" role="group" aria-label="Board size">
             <button type="button" class="seg-btn" data-size="7" aria-pressed="false">7×7</button>
@@ -180,14 +187,8 @@
             <button type="button" class="seg-btn active" data-opponent="human" aria-pressed="true">
               2P Local
             </button>
-            <button type="button" class="seg-btn" data-opponent="easy" aria-pressed="false">
-              Easy Bot
-            </button>
-            <button type="button" class="seg-btn" data-opponent="medium" aria-pressed="false">
-              Medium
-            </button>
-            <button type="button" class="seg-btn" data-opponent="hard" aria-pressed="false">
-              Hard
+            <button type="button" class="seg-btn" data-opponent="auto" aria-pressed="false">
+              vs Bot
             </button>
           </div>
         </div>

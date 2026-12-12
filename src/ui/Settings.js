@@ -44,6 +44,7 @@ const BORDER_HINT = {
 };
 const BOT_LABEL = {
   human: 'Human',
+  auto: 'Bot — match difficulty',
   easy: 'Bot — easy',
   medium: 'Bot — medium',
   hard: 'Bot — hard',
@@ -56,12 +57,13 @@ const clockText = (key, [time, inc]) =>
  * (via `onConfig`); display changes apply live (via `onDisplay`).
  */
 export class Settings {
-  constructor({ dialogEl, tilings, themes, onConfig, onDisplay, onReset }) {
+  constructor({ dialogEl, tilings, themes, onConfig, onDisplay, onDifficultyChange, onReset }) {
     this.dialog = dialogEl;
     this.dialog.setAttribute('role', 'dialog');
     this.dialog.setAttribute('aria-modal', 'true');
     this.onConfig = onConfig;
     this.onDisplay = onDisplay;
+    this.onDifficultyChange = onDifficultyChange;
     this.onReset = onReset;
     this.fields = {};
     this.clockValues = { ...CLOCKS };
@@ -106,6 +108,19 @@ export class Settings {
       class: 'hint',
       text: 'Classic Mode locks a flat 2D hexagonal board with pure planar Hex connection rules and zero 3D overpass bridges.',
     });
+
+    this.difficultyHint = el('p', { class: 'hint' });
+    this.fields.difficulty = el('select', {
+      id: 'set-difficulty',
+      onchange: () => this.onDifficultyChange?.(this.fields.difficulty.value),
+    });
+    const difficultyFieldset = el(
+      'fieldset',
+      {},
+      el('legend', { text: 'Difficulty' }),
+      row('Level', this.fields.difficulty),
+      this.difficultyHint
+    );
 
     const board = el(
       'fieldset',
@@ -292,6 +307,7 @@ export class Settings {
             onclick: () => this.close(),
           })
         ),
+        difficultyFieldset,
         board,
         rules,
         players,
@@ -316,6 +332,21 @@ export class Settings {
   }
   toggle() {
     this.isOpen ? this.close() : this.open();
+  }
+
+  populateDifficulty(populateFn) {
+    if (this.fields.difficulty && typeof populateFn === 'function') {
+      populateFn(this.fields.difficulty);
+    }
+  }
+
+  setDifficulty(diffCfg) {
+    if (this.fields.difficulty && diffCfg?.id) {
+      this.fields.difficulty.value = diffCfg.id;
+    }
+    if (this.difficultyHint && diffCfg?.summary) {
+      this.difficultyHint.textContent = `${diffCfg.label}: ${diffCfg.summary}. Syncs with the site-wide difficulty bar.`;
+    }
   }
 
   readConfig() {

@@ -1,6 +1,5 @@
 import { chooseMove } from './search.js';
-
-const BUDGET_MS = { easy: 0, medium: 250, hard: 1500 };
+import { getDifficultyConfig, DEFAULT_DIFFICULTY } from '../difficultyConfig.js';
 
 /**
  * Main-thread facade over the bot worker.  If module workers are unavailable
@@ -39,18 +38,30 @@ export class Bot {
   }
 
   /** Resolves to a cell id, `SWAP`, or `null`. */
-  async choose(game, config, level) {
-    const budgetMs = BUDGET_MS[level] ?? 250;
+  async choose(game, config, level, difficultyId = DEFAULT_DIFFICULTY) {
+    const effectiveLevel = level === 'auto' ? difficultyId : level;
+    const diffCfg = getDifficultyConfig(effectiveLevel);
+    const budgetMs = diffCfg.botBudgetMs;
     const seed = (Math.random() * 2 ** 31) | 0;
     if (this.worker) {
       try {
-        return await this._remote({ config, moves: [...game.moves], level, budgetMs, seed });
+        return await this._remote({
+          config,
+          moves: [...game.moves],
+          level: diffCfg.id,
+          budgetMs,
+          seed,
+        });
       } catch {
         /* fall back below */
       }
     }
     await new Promise((r) => setTimeout(r, 20)); // let the UI paint the "thinking" state first
-    return chooseMove(game, { level, budgetMs: Math.min(budgetMs, 600), seed });
+    return chooseMove(game, {
+      level: diffCfg.id,
+      budgetMs: Math.min(budgetMs, 600),
+      seed,
+    });
   }
 
   _remote(msg) {

@@ -44,8 +44,20 @@ export class HUD {
       'data-classic-indicator': 'true',
     });
     this.classicBadge.hidden = true;
+    this.difficultyBadge = el('span', {
+      class: 'badge difficulty-badge',
+      text: 'Normal',
+      title: 'Grade 10 (Normal)',
+      'data-difficulty-indicator': 'true',
+    });
+    this.difficulty = null;
     this.status = el('div', { class: 'status', role: 'status', 'aria-live': 'polite' });
-    this.statusRow = el('div', { class: 'status-row' }, this.status, this.classicBadge);
+    this.statusRow = el(
+      'div',
+      { class: 'status-row' },
+      this.status,
+      el('div', { class: 'status-badges' }, this.difficultyBadge, this.classicBadge)
+    );
     this.mpBanner = el('div', { class: 'mp-banner' });
     this.mpBanner.hidden = true;
     this.seats = el('div', { class: 'seats' });
@@ -136,6 +148,13 @@ export class HUD {
   setTheme(theme) {
     this.theme = theme;
   }
+  setDifficulty(diffCfg) {
+    this.difficulty = diffCfg;
+    if (this.difficultyBadge && diffCfg) {
+      this.difficultyBadge.textContent = diffCfg.shortLabel;
+      this.difficultyBadge.title = `${diffCfg.label} — ${diffCfg.summary}`;
+    }
+  }
   setClock(clock) {
     this.clock = clock;
   }
@@ -156,6 +175,13 @@ export class HUD {
     this._lastPhase = game.phase;
     this.clockEls = [];
 
+    const allowUndo = this.difficulty ? this.difficulty.allowUndo !== false : true;
+    const showDistanceMeter = this.difficulty ? this.difficulty.showDistanceMeter !== false : true;
+    const formatBotTag = (botLevel) => {
+      if (botLevel === 'auto' && this.difficulty) return `${this.difficulty.shortLabel} bot`;
+      return `${botLevel} bot`;
+    };
+
     const seatLabel = (seat) => {
       if (mp && mp.seats?.[seat]) {
         const p = mp.seats[seat];
@@ -172,10 +198,10 @@ export class HUD {
         const mpPlayer = mp?.seats?.[seat] || null;
         const clockEl = this.clock ? el('span', { class: 'clock' }) : null;
         if (clockEl) this.clockEls[seat] = clockEl;
-        let meter;
+        let meter = '';
         if (go) {
           meter = `${score.area[colour]} pts (${score.stones[colour]} + ${score.territory[colour]})`;
-        } else {
+        } else if (showDistanceMeter) {
           const d = connectionDistance(board, game.owner, colour);
           meter = Number.isFinite(d) ? `${d} to connect` : 'cut off';
         }
@@ -191,7 +217,7 @@ export class HUD {
             {},
             mp ? el('span', { class: 'mp-dot ' + (mpPlayer?.connected ? 'on' : 'off') }) : null,
             el('span', { text: seatLabel(seat) }),
-            !mp && bot !== 'human' ? el('span', { class: 'bot', text: `${bot} bot` }) : null
+            !mp && bot !== 'human' ? el('span', { class: 'bot', text: formatBotTag(bot) }) : null
           ),
           clockEl,
           el('span', { class: 'meter', text: meter })
@@ -216,7 +242,7 @@ export class HUD {
     } else if (game.phase === 'draw') {
       this.status.textContent = go ? 'Everyone passed — scores tied.' : 'Board full — draw.';
     } else if (this.thinking >= 0) {
-      this.status.textContent = `Player ${this.thinking + 1} (${bots[this.thinking]} bot) is thinking…`;
+      this.status.textContent = `Player ${this.thinking + 1} (${formatBotTag(bots[this.thinking])}) is thinking…`;
     } else if (mp?.waitingForOpponent) {
       this.status.textContent = 'Waiting for opponent to join…';
     } else {
@@ -231,6 +257,8 @@ export class HUD {
       ? this.canActOnline
       : (bots[game.seatOf(game.turn)] ?? 'human') === 'human';
     this.undoBtn.hidden = Boolean(mp);
+    this.undoBtn.disabled = !allowUndo;
+    this.undoBtn.title = allowUndo ? 'Undo (U / Z)' : 'Undo is disabled on Insane difficulty';
     this.pauseBtn.hidden = Boolean(mp);
     if (mp) {
       this.newBtn.textContent = game.phase === 'playing' ? 'Forfeit' : 'Rematch';
