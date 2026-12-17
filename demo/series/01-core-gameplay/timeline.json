@@ -3,8 +3,8 @@
   "slug": "01-core-gameplay",
   "title": "Episode 1 — Core Gameplay & Bridges",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T10:25:33.114Z",
-  "clockOriginEpochMs": 1797503002546,
+  "generatedAt": "2026-12-17T16:33:13.900Z",
+  "clockOriginEpochMs": 1797525126909,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 86480,
-    "rawVideoDurationMs": 84640
+    "durationMs": 60200,
+    "rawVideoDurationMs": 59680
   },
   "segments": {
     "introSplash": {
-      "startMs": 60,
-      "endMs": 2847,
-      "durationMs": 2787,
+      "startMs": 9,
+      "endMs": 2524,
+      "durationMs": 2515,
       "label": "Core Gameplay & Bridges"
     },
     "gameplay": {
-      "startMs": 2847,
-      "endMs": 86550,
-      "durationMs": 83703,
+      "startMs": 2524,
+      "endMs": 56495,
+      "durationMs": 53971,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 86550,
-      "endMs": 90673,
-      "durationMs": 4123,
+      "startMs": 56495,
+      "endMs": 60379,
+      "durationMs": 3884,
       "label": "Explore Bridges · Hex on Any Tiling"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Core gameplay, claims, bridges, and camera controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 90681,
-        "durationMs": 90847
+        "endMs": 60381,
+        "durationMs": 60492
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Core Gameplay & Bridges",
-      "startMs": 60,
-      "endMs": 2847,
+      "startMs": 9,
+      "endMs": 2524,
       "box": {
-        "x": 161.9,
-        "y": 318.1,
-        "width": 1116.2,
-        "height": 372,
-        "normX": 0.1124,
-        "normY": 0.3181,
-        "normWidth": 0.7751,
-        "normHeight": 0.372
+        "x": 168.4,
+        "y": 334.2,
+        "width": 1103.2,
+        "height": 367.6,
+        "normX": 0.1169,
+        "normY": 0.3342,
+        "normWidth": 0.7661,
+        "normHeight": 0.3676
       },
       "data": {
         "badge": "Episode 1",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2787
+      "durationMs": 2515
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 9510,
-      "endMs": 16870,
+      "startMs": 4328,
+      "endMs": 11688,
       "durationMs": 7360,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "opening",
-      "startMs": 17415,
-      "endMs": 23861,
+      "startMs": 12165,
+      "endMs": 12427,
       "data": {
         "slug": "opening",
         "narrative": "Opening 3D board on a 7×7 square tiling with colored rails and live HUD.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 6446
+      "durationMs": 262
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 23916,
-      "endMs": 34636,
+      "startMs": 12438,
+      "endMs": 23158,
       "durationMs": 10720,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 26716,
-      "endMs": 27290,
+      "startMs": 13273,
+      "endMs": 13755,
       "point": {
         "x": 605,
         "y": 585,
@@ -130,16 +130,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23998
+        "glideStartMs": 12452
       },
       "id": 5,
-      "durationMs": 574
+      "durationMs": 482
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 30420,
-      "endMs": 30978,
+      "startMs": 14513,
+      "endMs": 14987,
       "point": {
         "x": 720,
         "y": 585,
@@ -148,16 +148,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27394
+        "glideStartMs": 13782
       },
       "id": 6,
-      "durationMs": 558
+      "durationMs": 474
     },
     {
       "kind": "screenshot",
       "label": "claims-and-links",
-      "startMs": 35199,
-      "endMs": 42347,
+      "startMs": 23641,
+      "endMs": 23888,
       "data": {
         "slug": "claims-and-links",
         "narrative": "Both players claim opening tiles as connection meters update in the HUD.",
@@ -165,13 +165,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 7148
+      "durationMs": 247
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 42351,
-      "endMs": 55871,
+      "startMs": 23888,
+      "endMs": 37408,
       "durationMs": 13520,
       "data": {
         "cueIndex": 3,
@@ -184,8 +184,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 45588,
-      "endMs": 46201,
+      "startMs": 24642,
+      "endMs": 25174,
       "point": {
         "x": 720,
         "y": 495,
@@ -194,16 +194,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42386
+        "glideStartMs": 23902
       },
       "id": 9,
-      "durationMs": 613
+      "durationMs": 532
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 49429,
-      "endMs": 50000,
+      "startMs": 25952,
+      "endMs": 26488,
       "point": {
         "x": 610,
         "y": 495,
@@ -212,16 +212,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46279
+        "glideStartMs": 25204
       },
       "id": 10,
-      "durationMs": 571
+      "durationMs": 536
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 52561,
-      "endMs": 53075,
+      "startMs": 27252,
+      "endMs": 27669,
       "point": {
         "x": 720,
         "y": 412,
@@ -230,16 +230,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50106
+        "glideStartMs": 26520
       },
       "id": 11,
-      "durationMs": 514
+      "durationMs": 417
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 56397,
-      "endMs": 56893,
+      "startMs": 28399,
+      "endMs": 28807,
       "point": {
         "x": 830,
         "y": 495,
@@ -248,16 +248,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53210
+        "glideStartMs": 27694
       },
       "id": 12,
-      "durationMs": 496
+      "durationMs": 408
     },
     {
       "kind": "screenshot",
       "label": "arched-bridge",
-      "startMs": 56994,
-      "endMs": 62322,
+      "startMs": 37883,
+      "endMs": 38125,
       "data": {
         "slug": "arched-bridge",
         "narrative": "Player 1's earlier diagonal arches over Player 2's severed crossing as a 3D bridge.",
@@ -265,13 +265,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 5328
+      "durationMs": 242
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 62322,
-      "endMs": 70402,
+      "startMs": 38125,
+      "endMs": 46205,
       "durationMs": 8080,
       "data": {
         "cueIndex": 4,
@@ -284,19 +284,19 @@
     {
       "kind": "key",
       "label": "t",
-      "startMs": 69381,
-      "endMs": 70155,
+      "startMs": 40236,
+      "endMs": 40960,
       "data": {
         "key": "t"
       },
       "id": 15,
-      "durationMs": 774
+      "durationMs": 724
     },
     {
       "kind": "screenshot",
       "label": "top-down-camera",
-      "startMs": 70465,
-      "endMs": 75895,
+      "startMs": 41181,
+      "endMs": 41481,
       "data": {
         "slug": "top-down-camera",
         "narrative": "Top-down study view (T) after orbiting the 3D board.",
@@ -304,24 +304,24 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 5430
+      "durationMs": 300
     },
     {
       "kind": "key",
       "label": "r",
-      "startMs": 75895,
-      "endMs": 76608,
+      "startMs": 41481,
+      "endMs": 42145,
       "data": {
         "key": "r"
       },
       "id": 17,
-      "durationMs": 713
+      "durationMs": 664
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 76609,
-      "endMs": 85969,
+      "startMs": 46662,
+      "endMs": 56022,
       "durationMs": 9360,
       "data": {
         "cueIndex": 5,
@@ -334,8 +334,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Bridges · Hex on Any Tiling",
-      "startMs": 86550,
-      "endMs": 90673,
+      "startMs": 56495,
+      "endMs": 60379,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -363,7 +363,7 @@
         }
       },
       "id": 19,
-      "durationMs": 4123
+      "durationMs": 3884
     }
   ]
 }

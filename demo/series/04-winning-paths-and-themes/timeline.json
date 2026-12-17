@@ -3,36 +3,45 @@
   "slug": "04-winning-paths-and-themes",
   "title": "Episode 4 — Winning Paths & Themes",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T03:40:11.247Z",
-  "clockOriginEpochMs": 1797478483738,
+  "generatedAt": "2026-12-17T16:36:58.753Z",
+  "clockOriginEpochMs": 1797525340927,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 327509
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 71480,
+    "rawVideoDurationMs": 70960
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2527,
-      "durationMs": 2518,
+      "startMs": 19,
+      "endMs": 2517,
+      "durationMs": 2498,
       "label": "Winning Paths & Themes"
     },
     "gameplay": {
-      "startMs": 2527,
-      "endMs": 327509,
-      "durationMs": 324982,
+      "startMs": 2517,
+      "endMs": 67163,
+      "durationMs": 64646,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 67163,
+      "endMs": 71048,
+      "durationMs": 3885,
+      "label": "Explore Bridges · Hex on Any Tiling"
+    },
     "sections": [
       {
         "title": "Episode 4: Completing a winning path, shareable links, and ThemeCAD themes",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299926,
-        "durationMs": 300031
+        "endMs": 71050,
+        "durationMs": 71115
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Winning Paths & Themes",
-      "startMs": 9,
-      "endMs": 2527,
+      "startMs": 19,
+      "endMs": 2517,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 4",
@@ -64,7 +73,707 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2518
+      "durationMs": 2498
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3464,
+      "endMs": 11704,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 1,
+        "text": "Let's see how a match concludes when a player completes a winning chain, and how ThemeCAD palettes transform the entire three-dimensional scene.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12174,
+      "endMs": 23534,
+      "durationMs": 11360,
+      "data": {
+        "cueIndex": 2,
+        "text": "On a compact five-by-five hex board, Player One builds a direct path from rail to rail. The moment the final tile lands, the winning chain illuminates and the victory banner appears.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 12884,
+      "endMs": 13238,
+      "point": {
+        "x": 807,
+        "y": 614,
+        "normX": 0.5604,
+        "normY": 0.614
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12191
+      },
+      "id": 4,
+      "durationMs": 354
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 13976,
+      "endMs": 14267,
+      "point": {
+        "x": 1044,
+        "y": 496,
+        "normX": 0.725,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13269
+      },
+      "id": 5,
+      "durationMs": 291
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 14959,
+      "endMs": 15314,
+      "point": {
+        "x": 720,
+        "y": 573,
+        "normX": 0.5,
+        "normY": 0.573
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14291
+      },
+      "id": 6,
+      "durationMs": 355
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 16043,
+      "endMs": 16331,
+      "point": {
+        "x": 396,
+        "y": 496,
+        "normX": 0.275,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15343
+      },
+      "id": 7,
+      "durationMs": 288
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 17022,
+      "endMs": 17369,
+      "point": {
+        "x": 637,
+        "y": 533,
+        "normX": 0.4424,
+        "normY": 0.533
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16350
+      },
+      "id": 8,
+      "durationMs": 347
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 18107,
+      "endMs": 18397,
+      "point": {
+        "x": 958,
+        "y": 460,
+        "normX": 0.6653,
+        "normY": 0.46
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17400
+      },
+      "id": 9,
+      "durationMs": 290
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 19097,
+      "endMs": 19447,
+      "point": {
+        "x": 558,
+        "y": 496,
+        "normX": 0.3875,
+        "normY": 0.496
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18420
+      },
+      "id": 10,
+      "durationMs": 350
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 20167,
+      "endMs": 20456,
+      "point": {
+        "x": 472,
+        "y": 533,
+        "normX": 0.3278,
+        "normY": 0.533
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19480
+      },
+      "id": 11,
+      "durationMs": 289
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 21212,
+      "endMs": 21568,
+      "point": {
+        "x": 482,
+        "y": 460,
+        "normX": 0.3347,
+        "normY": 0.46
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20482
+      },
+      "id": 12,
+      "durationMs": 356
+    },
+    {
+      "kind": "screenshot",
+      "label": "winning-path",
+      "startMs": 24015,
+      "endMs": 24221,
+      "data": {
+        "slug": "winning-path",
+        "narrative": "Player 1 connects both opposite rails, lighting up the winning chain.",
+        "imageRelPath": "screenshots/01-winning-path.png",
+        "index": 1
+      },
+      "id": 13,
+      "durationMs": 206
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24221,
+      "endMs": 33181,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 3,
+        "text": "Every move is encoded directly into the page URL, so clicking Copy Link shares the exact match state for instant replay without any server.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "Copy link",
+      "startMs": 25307,
+      "endMs": 25884,
+      "point": {
+        "x": 232.2,
+        "y": 175.5,
+        "normX": 0.1613,
+        "normY": 0.1755
+      },
+      "box": {
+        "x": 191.3,
+        "y": 159,
+        "width": 81.8,
+        "height": 33,
+        "normX": 0.1329,
+        "normY": 0.159,
+        "normWidth": 0.0568,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "text": "Copy link"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24231
+      },
+      "id": 15,
+      "durationMs": 577
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33641,
+      "endMs": 44361,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 4,
+        "text": "Open Settings to switch live between ten perceptual color themes — from crisp daylight New Game, to glowing Synthwave, to rich Jungle Biome — without resetting the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 34708,
+      "endMs": 35241,
+      "point": {
+        "x": 124.3,
+        "y": 214.5,
+        "normX": 0.0863,
+        "normY": 0.2145
+      },
+      "box": {
+        "x": 76.5,
+        "y": 198,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0531,
+        "normY": 0.198,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33657
+      },
+      "id": 17,
+      "durationMs": 533
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 37605,
+      "endMs": 38352,
+      "point": {
+        "x": 886,
+        "y": 676.9,
+        "normX": 0.6153,
+        "normY": 0.6769
+      },
+      "box": {
+        "x": 806,
+        "y": 1088.4,
+        "width": 160,
+        "height": 31,
+        "normX": 0.5597,
+        "normY": 1.0884,
+        "normWidth": 0.1111,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-card active",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35253
+      },
+      "id": 18,
+      "durationMs": 747
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 40661,
+      "endMs": 41293,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": -398,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": -0.398,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38362
+      },
+      "id": 19,
+      "durationMs": 632
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-new-game",
+      "startMs": 41324,
+      "endMs": 41666,
+      "data": {
+        "slug": "theme-new-game",
+        "narrative": "New Game light ThemeCAD palette applied live to the completed board.",
+        "imageRelPath": "screenshots/02-theme-new-game.png",
+        "index": 2
+      },
+      "id": 20,
+      "durationMs": 342
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 42651,
+      "endMs": 43183,
+      "point": {
+        "x": 124.3,
+        "y": 214.5,
+        "normX": 0.0863,
+        "normY": 0.2145
+      },
+      "box": {
+        "x": 76.5,
+        "y": 198,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0531,
+        "normY": 0.198,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41679
+      },
+      "id": 21,
+      "durationMs": 532
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 45570,
+      "endMs": 46319,
+      "point": {
+        "x": 554,
+        "y": 676.9,
+        "normX": 0.3847,
+        "normY": 0.6769
+      },
+      "box": {
+        "x": 474,
+        "y": 1088.4,
+        "width": 160,
+        "height": 31,
+        "normX": 0.3292,
+        "normY": 1.0884,
+        "normWidth": 0.1111,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-card",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43190
+      },
+      "id": 22,
+      "durationMs": 749
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 48833,
+      "endMs": 49465,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": -398,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": -0.398,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46333
+      },
+      "id": 23,
+      "durationMs": 632
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-synthwave",
+      "startMs": 49493,
+      "endMs": 49834,
+      "data": {
+        "slug": "theme-synthwave",
+        "narrative": "Synthwave neon ThemeCAD palette with high-contrast player tiles and rails.",
+        "imageRelPath": "screenshots/03-theme-synthwave.png",
+        "index": 3
+      },
+      "id": 24,
+      "durationMs": 341
+    },
+    {
+      "kind": "click",
+      "label": "⚙ Settings",
+      "startMs": 50859,
+      "endMs": 51388,
+      "point": {
+        "x": 124.3,
+        "y": 214.5,
+        "normX": 0.0863,
+        "normY": 0.2145
+      },
+      "box": {
+        "x": 76.5,
+        "y": 198,
+        "width": 95.6,
+        "height": 33,
+        "normX": 0.0531,
+        "normY": 0.198,
+        "normWidth": 0.0664,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "⚙ Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49845
+      },
+      "id": 25,
+      "durationMs": 529
+    },
+    {
+      "kind": "click",
+      "label": "Jungle Biome",
+      "startMs": 53687,
+      "endMs": 54467,
+      "point": {
+        "x": 886,
+        "y": 639.9,
+        "normX": 0.6153,
+        "normY": 0.6399
+      },
+      "box": {
+        "x": 806,
+        "y": 1051.4,
+        "width": 160,
+        "height": 31,
+        "normX": 0.5597,
+        "normY": 1.0514,
+        "normWidth": 0.1111,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-card",
+        "text": "Jungle Biome"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51397
+      },
+      "id": 26,
+      "durationMs": 780
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 54467,
+      "endMs": 60627,
+      "durationMs": 6160,
+      "data": {
+        "cueIndex": 5,
+        "text": "You can also fine-tune tile borders and link bars on the fly to highlight spanning chains cleanly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 27
+    },
+    {
+      "kind": "select",
+      "label": "set-borders",
+      "startMs": 54468,
+      "endMs": 57356,
+      "point": {
+        "x": 762,
+        "y": 791.9,
+        "normX": 0.5292,
+        "normY": 0.7919
+      },
+      "box": {
+        "x": 566,
+        "y": 776.4,
+        "width": 392,
+        "height": 31,
+        "normX": 0.3931,
+        "normY": 0.7764,
+        "normWidth": 0.2722,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-borders",
+        "text": "off anchored — reaches one of my sides spanning — reaches both of my sides"
+      },
+      "data": {
+        "value": "spanning"
+      },
+      "id": 28,
+      "durationMs": 2888
+    },
+    {
+      "kind": "click",
+      "label": "Close settings",
+      "startMs": 59745,
+      "endMs": 60340,
+      "point": {
+        "x": 963,
+        "y": 45,
+        "normX": 0.6688,
+        "normY": 0.045
+      },
+      "box": {
+        "x": 947,
+        "y": -381,
+        "width": 32,
+        "height": 32,
+        "normX": 0.6576,
+        "normY": -0.381,
+        "normWidth": 0.0222,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "className": "close",
+        "ariaLabel": "Close settings",
+        "text": "×"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 57375
+      },
+      "id": 29,
+      "durationMs": 595
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-jungle-biome",
+      "startMs": 61105,
+      "endMs": 61339,
+      "data": {
+        "slug": "theme-jungle-biome",
+        "narrative": "Jungle Biome ThemeCAD palette with spanning border mode highlighting the winning path.",
+        "imageRelPath": "screenshots/04-theme-jungle-biome.png",
+        "index": 4
+      },
+      "id": 30,
+      "durationMs": 234
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 61339,
+      "endMs": 66699,
+      "durationMs": 5360,
+      "data": {
+        "cueIndex": 6,
+        "text": "That completes our tour of Bridges. Pick a tiling, connect your rails, and enjoy the game!",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 31
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Bridges · Hex on Any Tiling",
+      "startMs": 67163,
+      "endMs": 71048,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Bridges · Hex on Any Tiling",
+        "repoUrl": "https://games.cognotik.com/games/bridges/index.html",
+        "installCmd": "python3 -m http.server 8080",
+        "theme": "jungleBiome",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 32,
+      "durationMs": 3885
     }
   ]
 }

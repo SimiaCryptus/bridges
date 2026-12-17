@@ -59,7 +59,7 @@ defineEpisode(
     });
 
     await expect(page.locator("#hud .summary-text")).toContainText("Hexagonal");
-    await expect(page.locator("#hud .badge")).toContainText("clean");
+    await expect(page.locator("#hud .badge.clean")).toContainText("clean");
     await demo.capture(
       page,
       "hex-classic",
