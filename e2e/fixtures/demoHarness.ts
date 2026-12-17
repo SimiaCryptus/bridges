@@ -79,6 +79,11 @@ export async function waitForBoardReady(page: Page): Promise<void> {
         app.renderer?.camera,
     );
   });
+  const welcomePlay = page.locator("#welcome-overlay:not([hidden]) #welcome-play");
+  if (await welcomePlay.isVisible().catch(() => false)) {
+    await welcomePlay.click();
+    await page.locator("#welcome-overlay").waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+  }
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>
