@@ -7,7 +7,7 @@
 
 > **Claim tiles on a rotatable 3D board to connect your opposite sides before your rivals do — across dozens of tilings where competing diagonals arch over each other as real 3D bridges.**
 
-![Bridges screenshot](demo/series/01-core-gameplay/screenshots/03-arched-bridge.png)
+![Bridges screenshot](demo/series/01-core-gameplay/screenshots/03-arched-bridge.webp)
 
 ## Play Online
 

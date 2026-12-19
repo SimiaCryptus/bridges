@@ -273,7 +273,7 @@
       "data": {
         "slug": "winning-path",
         "narrative": "Player 1 connects both opposite rails, lighting up the winning chain.",
-        "imageRelPath": "screenshots/01-winning-path.png",
+        "imageRelPath": "screenshots/01-winning-path.webp",
         "index": 1
       },
       "id": 13,
@@ -447,7 +447,7 @@
       "data": {
         "slug": "theme-new-game",
         "narrative": "New Game light ThemeCAD palette applied live to the completed board.",
-        "imageRelPath": "screenshots/02-theme-new-game.png",
+        "imageRelPath": "screenshots/02-theme-new-game.webp",
         "index": 2
       },
       "id": 20,
@@ -561,7 +561,7 @@
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave neon ThemeCAD palette with high-contrast player tiles and rails.",
-        "imageRelPath": "screenshots/03-theme-synthwave.png",
+        "imageRelPath": "screenshots/03-theme-synthwave.webp",
         "index": 3
       },
       "id": 24,
@@ -721,7 +721,7 @@
       "data": {
         "slug": "theme-jungle-biome",
         "narrative": "Jungle Biome ThemeCAD palette with spanning border mode highlighting the winning path.",
-        "imageRelPath": "screenshots/04-theme-jungle-biome.png",
+        "imageRelPath": "screenshots/04-theme-jungle-biome.webp",
         "index": 4
       },
       "id": 30,

@@ -144,7 +144,7 @@
       "data": {
         "slug": "settings-dialog",
         "narrative": "Settings modal showing tiling selector, outline, size slider, and topology readout.",
-        "imageRelPath": "screenshots/01-settings-dialog.png",
+        "imageRelPath": "screenshots/01-settings-dialog.webp",
         "index": 1
       },
       "id": 5,
@@ -224,7 +224,7 @@
       "data": {
         "slug": "hex-classic",
         "narrative": "Classic Hexagonal tiling — clean degree-3 topology where draws are impossible.",
-        "imageRelPath": "screenshots/02-hex-classic.png",
+        "imageRelPath": "screenshots/02-hex-classic.webp",
         "index": 2
       },
       "id": 8,
@@ -387,7 +387,7 @@
       "data": {
         "slug": "cairo-pentagons",
         "narrative": "Cairo pentagonal tiling with pinched degree-4 vertices and claimed tiles.",
-        "imageRelPath": "screenshots/03-cairo-pentagons.png",
+        "imageRelPath": "screenshots/03-cairo-pentagons.webp",
         "index": 3
       },
       "id": 15,
@@ -631,7 +631,7 @@
       "data": {
         "slug": "three-player-hexagon",
         "narrative": "Three-player hexagonal outline on a Tri-Hexagonal kagome board at size 7.",
-        "imageRelPath": "screenshots/04-three-player-hexagon.png",
+        "imageRelPath": "screenshots/04-three-player-hexagon.webp",
         "index": 4
       },
       "id": 25,

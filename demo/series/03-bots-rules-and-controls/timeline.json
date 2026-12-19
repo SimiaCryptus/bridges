@@ -229,7 +229,7 @@
       "data": {
         "slug": "bot-match",
         "narrative": "Player 2 easy bot automatically replies in a background Web Worker.",
-        "imageRelPath": "screenshots/01-bot-match.png",
+        "imageRelPath": "screenshots/01-bot-match.webp",
         "index": 1
       },
       "id": 8,
@@ -289,7 +289,7 @@
       "data": {
         "slug": "after-undo",
         "narrative": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
-        "imageRelPath": "screenshots/02-after-undo.png",
+        "imageRelPath": "screenshots/02-after-undo.webp",
         "index": 2
       },
       "id": 11,
@@ -498,7 +498,7 @@
       "data": {
         "slug": "pie-rule-swap",
         "narrative": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
-        "imageRelPath": "screenshots/03-pie-rule-swap.png",
+        "imageRelPath": "screenshots/03-pie-rule-swap.webp",
         "index": 3
       },
       "id": 19,
@@ -693,7 +693,7 @@
       "data": {
         "slug": "go-mode",
         "narrative": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
-        "imageRelPath": "screenshots/04-go-mode.png",
+        "imageRelPath": "screenshots/04-go-mode.webp",
         "index": 4
       },
       "id": 27,

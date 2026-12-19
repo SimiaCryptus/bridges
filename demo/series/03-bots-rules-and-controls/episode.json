@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Player 2 easy bot automatically replies in a background Web Worker.",
-          "imageRelPath": "screenshots/01-bot-match.png",
+          "imageRelPath": "screenshots/01-bot-match.webp",
           "alt": "Player 2 easy bot automatically replies in a background Web Worker."
         },
         {
           "kind": "screenshot",
           "text": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
-          "imageRelPath": "screenshots/02-after-undo.png",
+          "imageRelPath": "screenshots/02-after-undo.webp",
           "alt": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn."
         },
         {
           "kind": "screenshot",
           "text": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
-          "imageRelPath": "screenshots/03-pie-rule-swap.png",
+          "imageRelPath": "screenshots/03-pie-rule-swap.webp",
           "alt": "After Player 2 invokes the pie rule, seats swap colors seamlessly."
         },
         {
           "kind": "screenshot",
           "text": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
-          "imageRelPath": "screenshots/04-go-mode.png",
+          "imageRelPath": "screenshots/04-go-mode.webp",
           "alt": "Go ruleset active on a Hex tiling with Pass control and live area scoring."
         }
       ],

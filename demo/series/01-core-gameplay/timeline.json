@@ -97,7 +97,7 @@
       "data": {
         "slug": "opening",
         "narrative": "Opening 3D board on a 7×7 square tiling with colored rails and live HUD.",
-        "imageRelPath": "screenshots/01-opening.png",
+        "imageRelPath": "screenshots/01-opening.webp",
         "index": 1
       },
       "id": 3,
@@ -161,7 +161,7 @@
       "data": {
         "slug": "claims-and-links",
         "narrative": "Both players claim opening tiles as connection meters update in the HUD.",
-        "imageRelPath": "screenshots/02-claims-and-links.png",
+        "imageRelPath": "screenshots/02-claims-and-links.webp",
         "index": 2
       },
       "id": 7,
@@ -261,7 +261,7 @@
       "data": {
         "slug": "arched-bridge",
         "narrative": "Player 1's earlier diagonal arches over Player 2's severed crossing as a 3D bridge.",
-        "imageRelPath": "screenshots/03-arched-bridge.png",
+        "imageRelPath": "screenshots/03-arched-bridge.webp",
         "index": 3
       },
       "id": 13,
@@ -300,7 +300,7 @@
       "data": {
         "slug": "top-down-camera",
         "narrative": "Top-down study view (T) after orbiting the 3D board.",
-        "imageRelPath": "screenshots/04-top-down-camera.png",
+        "imageRelPath": "screenshots/04-top-down-camera.webp",
         "index": 4
       },
       "id": 16,
