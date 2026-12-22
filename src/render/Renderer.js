@@ -46,7 +46,8 @@ export class Renderer {
     this.boardGroup = new THREE.Group();
     this.scene.add(this.boardGroup);
 
-    this.clock = new THREE.Clock();
+    this.timer = THREE.Timer ? new THREE.Timer() : null;
+    this.clock = this.timer ? null : new THREE.Clock();
     this.raycaster = new THREE.Raycaster();
     this.pickPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     this._hit = new THREE.Vector3();
@@ -71,7 +72,7 @@ export class Renderer {
   }
 
   now() {
-    return this.clock.getElapsedTime();
+    return this.timer ? this.timer.getElapsed() : this.clock.getElapsedTime();
   }
 
   /** Animations are a display setting, but `prefers-reduced-motion` always wins. */
@@ -271,10 +272,11 @@ export class Renderer {
 
   _loop() {
     if (this._contextLost) return;
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    if (this.timer) this.timer.update();
+    const dt = Math.min(this.timer ? this.timer.getDelta() : this.clock.getDelta(), 0.05);
     if (!this.xrActive) this.rig.update(dt);
     if (this.xrUpdater) this.xrUpdater(dt);
-    this.boardMesh?.update(this.clock.elapsedTime);
+    this.boardMesh?.update(this.timer ? this.timer.getElapsed() : this.clock.elapsedTime);
     this.gl.render(this.scene, this.camera);
   }
 }
