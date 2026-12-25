@@ -3,7 +3,7 @@
   "slug": "01-core-gameplay",
   "title": "Episode 1 — Core Gameplay & Bridges",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T16:33:13.902Z",
+  "generatedAt": "2026-12-25T02:28:12.392Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 60.2,
+    "durationSec": 61.56,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Top-down study view (T) after orbiting the 3D board."
         }
       ],
-      "durationMs": 60492
+      "durationMs": 61649
     }
   ]
 }

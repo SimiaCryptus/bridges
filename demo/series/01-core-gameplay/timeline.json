@@ -3,8 +3,8 @@
   "slug": "01-core-gameplay",
   "title": "Episode 1 — Core Gameplay & Bridges",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T16:33:13.900Z",
-  "clockOriginEpochMs": 1797525126909,
+  "generatedAt": "2026-12-25T02:28:12.390Z",
+  "clockOriginEpochMs": 1798165623828,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,25 +13,25 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 60200,
-    "rawVideoDurationMs": 59680
+    "durationMs": 61560,
+    "rawVideoDurationMs": 61040
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2524,
-      "durationMs": 2515,
+      "startMs": 59,
+      "endMs": 2576,
+      "durationMs": 2517,
       "label": "Core Gameplay & Bridges"
     },
     "gameplay": {
-      "startMs": 2524,
-      "endMs": 56495,
-      "durationMs": 53971,
+      "startMs": 2576,
+      "endMs": 57664,
+      "durationMs": 55088,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 56495,
-      "endMs": 60379,
+      "startMs": 57664,
+      "endMs": 61548,
       "durationMs": 3884,
       "label": "Explore Bridges · Hex on Any Tiling"
     },
@@ -40,8 +40,8 @@
         "title": "Episode 1: Core gameplay, claims, bridges, and camera controls",
         "status": "passed",
         "startMs": 0,
-        "endMs": 60381,
-        "durationMs": 60492
+        "endMs": 61550,
+        "durationMs": 61649
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Core Gameplay & Bridges",
-      "startMs": 9,
-      "endMs": 2524,
+      "startMs": 59,
+      "endMs": 2576,
       "box": {
         "x": 168.4,
         "y": 334.2,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2515
+      "durationMs": 2517
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4328,
-      "endMs": 11688,
+      "startMs": 4184,
+      "endMs": 11544,
       "durationMs": 7360,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "opening",
-      "startMs": 12165,
-      "endMs": 12427,
+      "startMs": 12017,
+      "endMs": 12643,
       "data": {
         "slug": "opening",
         "narrative": "Opening 3D board on a 7×7 square tiling with colored rails and live HUD.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 262
+      "durationMs": 626
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12438,
-      "endMs": 23158,
+      "startMs": 12653,
+      "endMs": 23373,
       "durationMs": 10720,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 13273,
-      "endMs": 13755,
+      "startMs": 13430,
+      "endMs": 13912,
       "point": {
         "x": 605,
         "y": 585,
@@ -130,7 +130,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12452
+        "glideStartMs": 12670
       },
       "id": 5,
       "durationMs": 482
@@ -138,8 +138,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 14513,
-      "endMs": 14987,
+      "startMs": 14643,
+      "endMs": 15120,
       "point": {
         "x": 720,
         "y": 585,
@@ -148,16 +148,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13782
+        "glideStartMs": 13936
       },
       "id": 6,
-      "durationMs": 474
+      "durationMs": 477
     },
     {
       "kind": "screenshot",
       "label": "claims-and-links",
-      "startMs": 23641,
-      "endMs": 23888,
+      "startMs": 23847,
+      "endMs": 24504,
       "data": {
         "slug": "claims-and-links",
         "narrative": "Both players claim opening tiles as connection meters update in the HUD.",
@@ -165,13 +165,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 247
+      "durationMs": 657
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23888,
-      "endMs": 37408,
+      "startMs": 24504,
+      "endMs": 38024,
       "durationMs": 13520,
       "data": {
         "cueIndex": 3,
@@ -184,8 +184,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 24642,
-      "endMs": 25174,
+      "startMs": 25252,
+      "endMs": 25780,
       "point": {
         "x": 720,
         "y": 495,
@@ -194,16 +194,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23902
+        "glideStartMs": 24516
       },
       "id": 9,
-      "durationMs": 532
+      "durationMs": 528
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 25952,
-      "endMs": 26488,
+      "startMs": 26531,
+      "endMs": 27056,
       "point": {
         "x": 610,
         "y": 495,
@@ -212,16 +212,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25204
+        "glideStartMs": 25801
       },
       "id": 10,
-      "durationMs": 536
+      "durationMs": 525
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 27252,
-      "endMs": 27669,
+      "startMs": 27788,
+      "endMs": 28195,
       "point": {
         "x": 720,
         "y": 412,
@@ -230,16 +230,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26520
+        "glideStartMs": 27083
       },
       "id": 11,
-      "durationMs": 417
+      "durationMs": 407
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 28399,
-      "endMs": 28807,
+      "startMs": 28905,
+      "endMs": 29311,
       "point": {
         "x": 830,
         "y": 495,
@@ -248,16 +248,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27694
+        "glideStartMs": 28221
       },
       "id": 12,
-      "durationMs": 408
+      "durationMs": 406
     },
     {
       "kind": "screenshot",
       "label": "arched-bridge",
-      "startMs": 37883,
-      "endMs": 38125,
+      "startMs": 38502,
+      "endMs": 39290,
       "data": {
         "slug": "arched-bridge",
         "narrative": "Player 1's earlier diagonal arches over Player 2's severed crossing as a 3D bridge.",
@@ -265,13 +265,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 242
+      "durationMs": 788
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 38125,
-      "endMs": 46205,
+      "startMs": 39290,
+      "endMs": 47370,
       "durationMs": 8080,
       "data": {
         "cueIndex": 4,
@@ -284,19 +284,19 @@
     {
       "kind": "key",
       "label": "t",
-      "startMs": 40236,
-      "endMs": 40960,
+      "startMs": 41613,
+      "endMs": 42339,
       "data": {
         "key": "t"
       },
       "id": 15,
-      "durationMs": 724
+      "durationMs": 726
     },
     {
       "kind": "screenshot",
       "label": "top-down-camera",
-      "startMs": 41181,
-      "endMs": 41481,
+      "startMs": 42561,
+      "endMs": 43421,
       "data": {
         "slug": "top-down-camera",
         "narrative": "Top-down study view (T) after orbiting the 3D board.",
@@ -304,24 +304,24 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 300
+      "durationMs": 860
     },
     {
       "kind": "key",
       "label": "r",
-      "startMs": 41481,
-      "endMs": 42145,
+      "startMs": 43421,
+      "endMs": 44091,
       "data": {
         "key": "r"
       },
       "id": 17,
-      "durationMs": 664
+      "durationMs": 670
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 46662,
-      "endMs": 56022,
+      "startMs": 47828,
+      "endMs": 57188,
       "durationMs": 9360,
       "data": {
         "cueIndex": 5,
@@ -334,8 +334,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Bridges · Hex on Any Tiling",
-      "startMs": 56495,
-      "endMs": 60379,
+      "startMs": 57664,
+      "endMs": 61548,
       "box": {
         "x": 168.4,
         "y": 245.9,

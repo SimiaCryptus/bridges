@@ -3,7 +3,7 @@
   "slug": "03-bots-rules-and-controls",
   "title": "Episode 3 — Bots, Rules & Controls",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T16:35:40.823Z",
+  "generatedAt": "2026-12-25T02:30:55.764Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 71.76,
+    "durationSec": 83.24,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Go ruleset active on a Hex tiling with Pass control and live area scoring."
         }
       ],
-      "durationMs": 71460
+      "durationMs": 82858
     }
   ]
 }

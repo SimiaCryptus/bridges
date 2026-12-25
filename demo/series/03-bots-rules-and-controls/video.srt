@@ -1,24 +1,24 @@
 1
-00:00:03,445 --> 00:00:13,045
+00:00:03,299 --> 00:00:12,899
 Whether you are practicing solo or tuning tournament rules, Bridges includes built-in bots, instant undo, the pie rule, and even a full Go ruleset.
 
 2
-00:00:13,502 --> 00:00:21,102
+00:00:13,356 --> 00:00:20,956
 Assigning Player Two to an easy bot lets you play against an AI opponent that thinks in a background thread and replies automatically.
 
 3
-00:00:22,920 --> 00:00:30,760
+00:00:24,609 --> 00:00:32,449
 Hit Undo, or press U, and Bridges steps back cleanly over the bot's reply so you can test a different line immediately.
 
 4
-00:00:31,500 --> 00:00:40,300
+00:00:33,720 --> 00:00:42,520
 With the pie rule enabled, Player Two can click Swap Sides after the opening move to take over the first tile and neutralize first-player advantage.
 
 5
-00:00:45,323 --> 00:00:53,323
+00:00:52,717 --> 00:01:00,717
 Change the goal to Go, and the same three-dimensional tiling becomes a territory game with captures, passing, and live area scoring.
 
 6
-00:00:57,207 --> 00:01:07,047
+00:01:08,587 --> 00:01:18,427
 From solo bot matches to Go on exotic tilings, the controls stay fast and responsive. Finally, let's complete a winning path and customize the board's look.
 

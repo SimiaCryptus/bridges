@@ -3,8 +3,8 @@
   "slug": "03-bots-rules-and-controls",
   "title": "Episode 3 — Bots, Rules & Controls",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T16:35:40.821Z",
-  "clockOriginEpochMs": 1797525262737,
+  "generatedAt": "2026-12-25T02:30:55.761Z",
+  "clockOriginEpochMs": 1798165761992,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 71760,
-    "rawVideoDurationMs": 71240
+    "durationMs": 83240,
+    "rawVideoDurationMs": 82720
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2487,
-      "durationMs": 2486,
+      "startMs": 3,
+      "endMs": 2477,
+      "durationMs": 2474,
       "label": "Bots, Rules & Controls"
     },
     "gameplay": {
-      "startMs": 2487,
-      "endMs": 67519,
-      "durationMs": 65032,
+      "startMs": 2477,
+      "endMs": 78896,
+      "durationMs": 76419,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 67519,
-      "endMs": 71395,
-      "durationMs": 3876,
+      "startMs": 78896,
+      "endMs": 82798,
+      "durationMs": 3902,
       "label": "Explore Bridges · Hex on Any Tiling"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Bot opponent, Undo, Pie rule swap, and Go mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 71397,
-        "durationMs": 71460
+        "endMs": 82799,
+        "durationMs": 82858
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Bots, Rules & Controls",
-      "startMs": 1,
-      "endMs": 2487,
+      "startMs": 3,
+      "endMs": 2477,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2486
+      "durationMs": 2474
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3445,
-      "endMs": 13045,
+      "startMs": 3299,
+      "endMs": 12899,
       "durationMs": 9600,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13502,
-      "endMs": 21102,
+      "startMs": 13356,
+      "endMs": 20956,
       "durationMs": 7600,
       "data": {
         "cueIndex": 2,
@@ -107,21 +107,21 @@
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 14510,
-      "endMs": 15042,
+      "startMs": 14379,
+      "endMs": 14930,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13519
+        "glideStartMs": 13396
       },
       "id": 4,
-      "durationMs": 532
+      "durationMs": 551
     },
     {
       "kind": "select",
       "label": "set-bot1",
-      "startMs": 15052,
-      "endMs": 17818,
+      "startMs": 14936,
+      "endMs": 17837,
       "point": {
         "x": 762,
         "y": 857.7,
@@ -167,13 +167,13 @@
         "value": "easy"
       },
       "id": 5,
-      "durationMs": 2766
+      "durationMs": 2901
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 20218,
-      "endMs": 20821,
+      "startMs": 20997,
+      "endMs": 21745,
       "point": {
         "x": 963,
         "y": 45,
@@ -198,16 +198,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17830
+        "glideStartMs": 17846
       },
       "id": 6,
-      "durationMs": 603
+      "durationMs": 748
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 21697,
-      "endMs": 22127,
+      "startMs": 22912,
+      "endMs": 23369,
       "point": {
         "x": 720,
         "y": 496,
@@ -216,16 +216,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21020
+        "glideStartMs": 22107
       },
       "id": 7,
-      "durationMs": 430
+      "durationMs": 457
     },
     {
       "kind": "screenshot",
       "label": "bot-match",
-      "startMs": 22629,
-      "endMs": 22920,
+      "startMs": 23880,
+      "endMs": 24608,
       "data": {
         "slug": "bot-match",
         "narrative": "Player 2 easy bot automatically replies in a background Web Worker.",
@@ -233,13 +233,13 @@
         "index": 1
       },
       "id": 8,
-      "durationMs": 291
+      "durationMs": 728
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22920,
-      "endMs": 30760,
+      "startMs": 24609,
+      "endMs": 32449,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -252,21 +252,21 @@
     {
       "kind": "click",
       "label": "Undo",
-      "startMs": 23907,
-      "endMs": 24529,
+      "startMs": 25795,
+      "endMs": 26400,
       "point": {
         "x": 58,
-        "y": 175.5,
+        "y": 142.5,
         "normX": 0.0403,
-        "normY": 0.1755
+        "normY": 0.1425
       },
       "box": {
         "x": 29,
-        "y": 159,
+        "y": 126,
         "width": 58,
         "height": 33,
         "normX": 0.0201,
-        "normY": 0.159,
+        "normY": 0.126,
         "normWidth": 0.0403,
         "normHeight": 0.033
       },
@@ -276,16 +276,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22920
+        "glideStartMs": 24609
       },
       "id": 10,
-      "durationMs": 622
+      "durationMs": 605
     },
     {
       "kind": "screenshot",
       "label": "after-undo",
-      "startMs": 31239,
-      "endMs": 31500,
+      "startMs": 32931,
+      "endMs": 33720,
       "data": {
         "slug": "after-undo",
         "narrative": "Clicking Undo steps back cleanly over the bot's reply to Player 1's turn.",
@@ -293,13 +293,13 @@
         "index": 2
       },
       "id": 11,
-      "durationMs": 261
+      "durationMs": 789
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 31500,
-      "endMs": 40300,
+      "startMs": 33720,
+      "endMs": 42520,
       "durationMs": 8800,
       "data": {
         "cueIndex": 4,
@@ -312,21 +312,21 @@
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 32520,
-      "endMs": 33046,
+      "startMs": 34887,
+      "endMs": 35476,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -337,16 +337,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31513
+        "glideStartMs": 33733
       },
       "id": 13,
-      "durationMs": 526
+      "durationMs": 589
     },
     {
       "kind": "select",
       "label": "set-bot1",
-      "startMs": 33052,
-      "endMs": 35804,
+      "startMs": 35481,
+      "endMs": 39386,
       "point": {
         "x": 762,
         "y": 857.7,
@@ -372,13 +372,13 @@
         "value": "human"
       },
       "id": 14,
-      "durationMs": 2752
+      "durationMs": 3905
     },
     {
       "kind": "click",
       "label": "set-pie",
-      "startMs": 38263,
-      "endMs": 39010,
+      "startMs": 43056,
+      "endMs": 44209,
       "point": {
         "x": 484.5,
         "y": 730.2,
@@ -401,16 +401,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35804
+        "glideStartMs": 39386
       },
       "id": 15,
-      "durationMs": 747
+      "durationMs": 1153
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 41461,
-      "endMs": 42070,
+      "startMs": 47661,
+      "endMs": 48361,
       "point": {
         "x": 963,
         "y": 45,
@@ -435,16 +435,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39021
+        "glideStartMs": 44238
       },
       "id": 16,
-      "durationMs": 609
+      "durationMs": 700
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 42933,
-      "endMs": 43417,
+      "startMs": 49596,
+      "endMs": 50094,
       "point": {
         "x": 720,
         "y": 496,
@@ -453,29 +453,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42260
+        "glideStartMs": 48772
       },
       "id": 17,
-      "durationMs": 484
+      "durationMs": 498
     },
     {
       "kind": "click",
       "label": "Swap sides (pie rule)",
-      "startMs": 44460,
-      "endMs": 45046,
+      "startMs": 51284,
+      "endMs": 51900,
       "point": {
         "x": 171,
-        "y": 175.5,
+        "y": 142.5,
         "normX": 0.1188,
-        "normY": 0.1755
+        "normY": 0.1425
       },
       "box": {
         "x": 93,
-        "y": 159,
+        "y": 126,
         "width": 156.1,
         "height": 33,
         "normX": 0.0646,
-        "normY": 0.159,
+        "normY": 0.126,
         "normWidth": 0.1084,
         "normHeight": 0.033
       },
@@ -485,16 +485,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43439
+        "glideStartMs": 50127
       },
       "id": 18,
-      "durationMs": 586
+      "durationMs": 616
     },
     {
       "kind": "screenshot",
       "label": "pie-rule-swap",
-      "startMs": 45062,
-      "endMs": 45323,
+      "startMs": 51921,
+      "endMs": 52716,
       "data": {
         "slug": "pie-rule-swap",
         "narrative": "After Player 2 invokes the pie rule, seats swap colors seamlessly.",
@@ -502,13 +502,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 261
+      "durationMs": 795
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45323,
-      "endMs": 53323,
+      "startMs": 52717,
+      "endMs": 60717,
       "durationMs": 8000,
       "data": {
         "cueIndex": 5,
@@ -521,21 +521,21 @@
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 46334,
-      "endMs": 46858,
+      "startMs": 53996,
+      "endMs": 54563,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -546,16 +546,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45335
+        "glideStartMs": 52743
       },
       "id": 21,
-      "durationMs": 524
+      "durationMs": 567
     },
     {
       "kind": "select",
       "label": "set-goal",
-      "startMs": 46867,
-      "endMs": 49670,
+      "startMs": 54574,
+      "endMs": 58449,
       "point": {
         "x": 762,
         "y": 662.9,
@@ -581,13 +581,13 @@
         "value": "go"
       },
       "id": 22,
-      "durationMs": 2803
+      "durationMs": 3875
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 52045,
-      "endMs": 52652,
+      "startMs": 61947,
+      "endMs": 62666,
       "point": {
         "x": 963,
         "y": 45,
@@ -612,16 +612,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49683
+        "glideStartMs": 58458
       },
       "id": 23,
-      "durationMs": 607
+      "durationMs": 719
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 53719,
-      "endMs": 54148,
+      "startMs": 63978,
+      "endMs": 64420,
       "point": {
         "x": 720,
         "y": 496,
@@ -630,16 +630,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53031
+        "glideStartMs": 63116
       },
       "id": 24,
-      "durationMs": 429
+      "durationMs": 442
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 54866,
-      "endMs": 55301,
+      "startMs": 65298,
+      "endMs": 65740,
       "point": {
         "x": 641,
         "y": 460,
@@ -648,29 +648,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54167
+        "glideStartMs": 64463
       },
       "id": 25,
-      "durationMs": 435
+      "durationMs": 442
     },
     {
       "kind": "click",
       "label": "Pass",
-      "startMs": 56356,
-      "endMs": 56937,
+      "startMs": 66991,
+      "endMs": 67632,
       "point": {
         "x": 118.8,
-        "y": 175.5,
+        "y": 142.5,
         "normX": 0.0825,
-        "normY": 0.1755
+        "normY": 0.1425
       },
       "box": {
         "x": 93,
-        "y": 159,
+        "y": 126,
         "width": 51.8,
         "height": 33,
         "normX": 0.0646,
-        "normY": 0.159,
+        "normY": 0.126,
         "normWidth": 0.0359,
         "normHeight": 0.033
       },
@@ -680,16 +680,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55321
+        "glideStartMs": 65761
       },
       "id": 26,
-      "durationMs": 581
+      "durationMs": 641
     },
     {
       "kind": "screenshot",
       "label": "go-mode",
-      "startMs": 56969,
-      "endMs": 57207,
+      "startMs": 67669,
+      "endMs": 68587,
       "data": {
         "slug": "go-mode",
         "narrative": "Go ruleset active on a Hex tiling with Pass control and live area scoring.",
@@ -697,13 +697,13 @@
         "index": 4
       },
       "id": 27,
-      "durationMs": 238
+      "durationMs": 918
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 57207,
-      "endMs": 67047,
+      "startMs": 68587,
+      "endMs": 78427,
       "durationMs": 9840,
       "data": {
         "cueIndex": 6,
@@ -716,8 +716,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Bridges · Hex on Any Tiling",
-      "startMs": 67519,
-      "endMs": 71395,
+      "startMs": 78896,
+      "endMs": 82798,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -745,7 +745,7 @@
         }
       },
       "id": 29,
-      "durationMs": 3876
+      "durationMs": 3902
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "04-winning-paths-and-themes",
   "title": "Episode 4 — Winning Paths & Themes",
   "projectName": "Bridges",
-  "generatedAt": "2026-12-17T16:36:58.753Z",
-  "clockOriginEpochMs": 1797525340927,
+  "generatedAt": "2026-12-25T02:32:30.596Z",
+  "clockOriginEpochMs": 1798165855905,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 71480,
-    "rawVideoDurationMs": 70960
+    "durationMs": 84120,
+    "rawVideoDurationMs": 83600
   },
   "segments": {
     "introSplash": {
-      "startMs": 19,
-      "endMs": 2517,
-      "durationMs": 2498,
+      "startMs": 5,
+      "endMs": 2507,
+      "durationMs": 2502,
       "label": "Winning Paths & Themes"
     },
     "gameplay": {
-      "startMs": 2517,
-      "endMs": 67163,
-      "durationMs": 64646,
+      "startMs": 2507,
+      "endMs": 79828,
+      "durationMs": 77321,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 67163,
-      "endMs": 71048,
-      "durationMs": 3885,
+      "startMs": 79828,
+      "endMs": 83743,
+      "durationMs": 3915,
       "label": "Explore Bridges · Hex on Any Tiling"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Completing a winning path, shareable links, and ThemeCAD themes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 71050,
-        "durationMs": 71115
+        "endMs": 83744,
+        "durationMs": 83832
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Winning Paths & Themes",
-      "startMs": 19,
-      "endMs": 2517,
+      "startMs": 5,
+      "endMs": 2507,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
       },
       "data": {
         "badge": "Episode 4",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2498
+      "durationMs": 2502
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3464,
-      "endMs": 11704,
+      "startMs": 3873,
+      "endMs": 12113,
       "durationMs": 8240,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12174,
-      "endMs": 23534,
+      "startMs": 12580,
+      "endMs": 23940,
       "durationMs": 11360,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 12884,
-      "endMs": 13238,
+      "startMs": 13247,
+      "endMs": 13589,
       "point": {
         "x": 807,
         "y": 614,
@@ -116,16 +116,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12191
+        "glideStartMs": 12589
       },
       "id": 4,
-      "durationMs": 354
+      "durationMs": 342
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 13976,
-      "endMs": 14267,
+      "startMs": 14234,
+      "endMs": 14513,
       "point": {
         "x": 1044,
         "y": 496,
@@ -134,16 +134,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13269
+        "glideStartMs": 13607
       },
       "id": 5,
-      "durationMs": 291
+      "durationMs": 279
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 14959,
-      "endMs": 15314,
+      "startMs": 15215,
+      "endMs": 15557,
       "point": {
         "x": 720,
         "y": 573,
@@ -152,16 +152,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14291
+        "glideStartMs": 14529
       },
       "id": 6,
-      "durationMs": 355
+      "durationMs": 342
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 16043,
-      "endMs": 16331,
+      "startMs": 16236,
+      "endMs": 16520,
       "point": {
         "x": 396,
         "y": 496,
@@ -170,16 +170,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15343
+        "glideStartMs": 15576
       },
       "id": 7,
-      "durationMs": 288
+      "durationMs": 284
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 17022,
-      "endMs": 17369,
+      "startMs": 17174,
+      "endMs": 17517,
       "point": {
         "x": 637,
         "y": 533,
@@ -188,16 +188,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16350
+        "glideStartMs": 16537
       },
       "id": 8,
-      "durationMs": 347
+      "durationMs": 343
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 18107,
-      "endMs": 18397,
+      "startMs": 18191,
+      "endMs": 18472,
       "point": {
         "x": 958,
         "y": 460,
@@ -206,16 +206,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17400
+        "glideStartMs": 17538
       },
       "id": 9,
-      "durationMs": 290
+      "durationMs": 281
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 19097,
-      "endMs": 19447,
+      "startMs": 19140,
+      "endMs": 19482,
       "point": {
         "x": 558,
         "y": 496,
@@ -224,16 +224,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18420
+        "glideStartMs": 18491
       },
       "id": 10,
-      "durationMs": 350
+      "durationMs": 342
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 20167,
-      "endMs": 20456,
+      "startMs": 20242,
+      "endMs": 20540,
       "point": {
         "x": 472,
         "y": 533,
@@ -242,16 +242,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19480
+        "glideStartMs": 19512
       },
       "id": 11,
-      "durationMs": 289
+      "durationMs": 298
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 21212,
-      "endMs": 21568,
+      "startMs": 21213,
+      "endMs": 21553,
       "point": {
         "x": 482,
         "y": 460,
@@ -260,16 +260,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20482
+        "glideStartMs": 20554
       },
       "id": 12,
-      "durationMs": 356
+      "durationMs": 340
     },
     {
       "kind": "screenshot",
       "label": "winning-path",
-      "startMs": 24015,
-      "endMs": 24221,
+      "startMs": 24436,
+      "endMs": 25201,
       "data": {
         "slug": "winning-path",
         "narrative": "Player 1 connects both opposite rails, lighting up the winning chain.",
@@ -277,13 +277,13 @@
         "index": 1
       },
       "id": 13,
-      "durationMs": 206
+      "durationMs": 765
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24221,
-      "endMs": 33181,
+      "startMs": 25201,
+      "endMs": 34161,
       "durationMs": 8960,
       "data": {
         "cueIndex": 3,
@@ -296,21 +296,21 @@
     {
       "kind": "click",
       "label": "Copy link",
-      "startMs": 25307,
-      "endMs": 25884,
+      "startMs": 26449,
+      "endMs": 27040,
       "point": {
         "x": 232.2,
-        "y": 175.5,
+        "y": 142.5,
         "normX": 0.1613,
-        "normY": 0.1755
+        "normY": 0.1425
       },
       "box": {
         "x": 191.3,
-        "y": 159,
+        "y": 126,
         "width": 81.8,
         "height": 33,
         "normX": 0.1329,
-        "normY": 0.159,
+        "normY": 0.126,
         "normWidth": 0.0568,
         "normHeight": 0.033
       },
@@ -320,16 +320,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24231
+        "glideStartMs": 25213
       },
       "id": 15,
-      "durationMs": 577
+      "durationMs": 591
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33641,
-      "endMs": 44361,
+      "startMs": 34621,
+      "endMs": 45341,
       "durationMs": 10720,
       "data": {
         "cueIndex": 4,
@@ -342,21 +342,21 @@
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 34708,
-      "endMs": 35241,
+      "startMs": 35855,
+      "endMs": 36393,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -367,16 +367,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33657
+        "glideStartMs": 34643
       },
       "id": 17,
-      "durationMs": 533
+      "durationMs": 538
     },
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 37605,
-      "endMs": 38352,
+      "startMs": 39925,
+      "endMs": 40754,
       "point": {
         "x": 886,
         "y": 676.9,
@@ -400,16 +400,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35253
+        "glideStartMs": 36401
       },
       "id": 18,
-      "durationMs": 747
+      "durationMs": 829
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 40661,
-      "endMs": 41293,
+      "startMs": 44360,
+      "endMs": 45052,
       "point": {
         "x": 963,
         "y": 45,
@@ -434,16 +434,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38362
+        "glideStartMs": 40768
       },
       "id": 19,
-      "durationMs": 632
+      "durationMs": 692
     },
     {
       "kind": "screenshot",
       "label": "theme-new-game",
-      "startMs": 41324,
-      "endMs": 41666,
+      "startMs": 45068,
+      "endMs": 46186,
       "data": {
         "slug": "theme-new-game",
         "narrative": "New Game light ThemeCAD palette applied live to the completed board.",
@@ -451,26 +451,26 @@
         "index": 2
       },
       "id": 20,
-      "durationMs": 342
+      "durationMs": 1118
     },
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 42651,
-      "endMs": 43183,
+      "startMs": 47447,
+      "endMs": 48040,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -481,16 +481,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41679
+        "glideStartMs": 46197
       },
       "id": 21,
-      "durationMs": 532
+      "durationMs": 593
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 45570,
-      "endMs": 46319,
+      "startMs": 51539,
+      "endMs": 52639,
       "point": {
         "x": 554,
         "y": 676.9,
@@ -514,16 +514,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43190
+        "glideStartMs": 48054
       },
       "id": 22,
-      "durationMs": 749
+      "durationMs": 1100
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 48833,
-      "endMs": 49465,
+      "startMs": 56288,
+      "endMs": 57024,
       "point": {
         "x": 963,
         "y": 45,
@@ -548,16 +548,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46333
+        "glideStartMs": 52668
       },
       "id": 23,
-      "durationMs": 632
+      "durationMs": 736
     },
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 49493,
-      "endMs": 49834,
+      "startMs": 57052,
+      "endMs": 58172,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave neon ThemeCAD palette with high-contrast player tiles and rails.",
@@ -565,26 +565,26 @@
         "index": 3
       },
       "id": 24,
-      "durationMs": 341
+      "durationMs": 1120
     },
     {
       "kind": "click",
       "label": "⚙ Settings",
-      "startMs": 50859,
-      "endMs": 51388,
+      "startMs": 59397,
+      "endMs": 59941,
       "point": {
         "x": 124.3,
-        "y": 214.5,
+        "y": 181.5,
         "normX": 0.0863,
-        "normY": 0.2145
+        "normY": 0.1815
       },
       "box": {
         "x": 76.5,
-        "y": 198,
+        "y": 165,
         "width": 95.6,
         "height": 33,
         "normX": 0.0531,
-        "normY": 0.198,
+        "normY": 0.165,
         "normWidth": 0.0664,
         "normHeight": 0.033
       },
@@ -595,16 +595,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49845
+        "glideStartMs": 58183
       },
       "id": 25,
-      "durationMs": 529
+      "durationMs": 544
     },
     {
       "kind": "click",
       "label": "Jungle Biome",
-      "startMs": 53687,
-      "endMs": 54467,
+      "startMs": 63594,
+      "endMs": 64807,
       "point": {
         "x": 886,
         "y": 639.9,
@@ -628,16 +628,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 51397
+        "glideStartMs": 59948
       },
       "id": 26,
-      "durationMs": 780
+      "durationMs": 1213
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 54467,
-      "endMs": 60627,
+      "startMs": 64807,
+      "endMs": 70967,
       "durationMs": 6160,
       "data": {
         "cueIndex": 5,
@@ -650,8 +650,8 @@
     {
       "kind": "select",
       "label": "set-borders",
-      "startMs": 54468,
-      "endMs": 57356,
+      "startMs": 64807,
+      "endMs": 68788,
       "point": {
         "x": 762,
         "y": 791.9,
@@ -677,13 +677,13 @@
         "value": "spanning"
       },
       "id": 28,
-      "durationMs": 2888
+      "durationMs": 3981
     },
     {
       "kind": "click",
       "label": "Close settings",
-      "startMs": 59745,
-      "endMs": 60340,
+      "startMs": 72244,
+      "endMs": 72985,
       "point": {
         "x": 963,
         "y": 45,
@@ -708,16 +708,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57375
+        "glideStartMs": 68799
       },
       "id": 29,
-      "durationMs": 595
+      "durationMs": 741
     },
     {
       "kind": "screenshot",
       "label": "theme-jungle-biome",
-      "startMs": 61105,
-      "endMs": 61339,
+      "startMs": 73014,
+      "endMs": 73999,
       "data": {
         "slug": "theme-jungle-biome",
         "narrative": "Jungle Biome ThemeCAD palette with spanning border mode highlighting the winning path.",
@@ -725,13 +725,13 @@
         "index": 4
       },
       "id": 30,
-      "durationMs": 234
+      "durationMs": 985
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 61339,
-      "endMs": 66699,
+      "startMs": 73999,
+      "endMs": 79359,
       "durationMs": 5360,
       "data": {
         "cueIndex": 6,
@@ -744,8 +744,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Bridges · Hex on Any Tiling",
-      "startMs": 67163,
-      "endMs": 71048,
+      "startMs": 79828,
+      "endMs": 83743,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -773,7 +773,7 @@
         }
       },
       "id": 32,
-      "durationMs": 3885
+      "durationMs": 3915
     }
   ]
 }

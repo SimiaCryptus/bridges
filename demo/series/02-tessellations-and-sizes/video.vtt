@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:03.483 --> 00:00:11.003
+00:00:03.401 --> 00:00:10.921
 Bridges turns one connection engine into eleven distinct board games by swapping the underlying tessellation and outline shape.
 
 2
-00:00:11.463 --> 00:00:20.503
+00:00:11.376 --> 00:00:20.416
 Opening Settings lets you choose any tiling. Classic Hexagons create a clean degree-three board where draws are mathematically impossible.
 
 3
-00:00:21.222 --> 00:00:30.422
+00:00:21.532 --> 00:00:30.732
 Switching to Cairo Pentagons or a Tri-Hexagonal kagome lattice transforms the geometry and tactics, updating the live topology readout as you go.
 
 4
-00:00:31.652 --> 00:00:41.972
+00:00:32.002 --> 00:00:42.322
 Drag the size slider for a quick tactical duel or a sprawling marathon, or switch the outline to Hexagon to open a three-player board with three pairs of opposite rails.
 
 5
-00:00:49.018 --> 00:00:57.978
+00:00:49.660 --> 00:00:58.620
 Every tiling and outline reshapes how chains form and cross. Next, we look at bots, undo, the pie rule, and Go mode.
 
