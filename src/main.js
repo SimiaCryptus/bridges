@@ -54,6 +54,7 @@ let renderer, hud, settings, welcome, help, pauseDialog;
 let config, board, game, mp, difficultySync;
 /* eslint-enable prefer-const */
 let paused = false;
+let gameStartedAt = 0;
 let difficultyCfg = getDifficultyConfig(DEFAULT_DIFFICULTY);
 let pendingDifficultySize = null;
 
@@ -429,6 +430,7 @@ function start(cfg, moves) {
   }
   config = cfg;
   board = b;
+  gameStartedAt = Date.now();
   game = new Game(board, config);
   game.on('move', (res) => {
     if (!res.swap && !res.pass) renderer.applyMove(game, res);
@@ -703,6 +705,117 @@ Object.defineProperty(window, '__bridges', {
     difficulty: difficultyCfg,
   }),
   configurable: true,
+});
+
+// Standardized read-only playtest observation adapter (visible board, arcs & cells only; no AI internals)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'bridges',
+  getConfig() {
+    const diffId = difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY;
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (config?.classic) params.set('classic', '1');
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: config ? `${config.tiling}-${config.size}x${config.size}` : 'hex',
+      seed: seed || undefined,
+      params: {
+        boardSize: difficultyCfg.boardSize,
+        botStrategy: difficultyCfg.botStrategy,
+        botBudgetMs: difficultyCfg.botBudgetMs,
+        botNoise: difficultyCfg.botNoise,
+        botBlunderRate: difficultyCfg.botBlunderRate,
+        allowUndo: difficultyCfg.allowUndo,
+        showDistanceMeter: difficultyCfg.showDistanceMeter,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (welcome?.isOpen) return 'title';
+    if (paused) return 'paused';
+    if (!game) return 'title';
+    if (game.phase === 'won') {
+      return game.seatOf(game.winner) === 0 ? 'won' : 'lost';
+    }
+    if (game.phase === 'draw' || game.phase === 'timeout') return 'lost';
+    return 'playing';
+  },
+  getMetrics() {
+    const myColour = game ? game.colourOf(0) : 0;
+    let myClaims = 0;
+    if (game && game.owner) {
+      for (let i = 0; i < game.owner.length; i += 1) {
+        if (game.owner[i] === myColour) myClaims += 1;
+      }
+    }
+    const won = game && game.phase === 'won' && game.seatOf(game.winner) === 0;
+    const boardSize = config?.size ?? 11;
+    return {
+      score: won ? Math.max(200, 1000 - (game?.plies ?? 0) * 15) : myClaims * 30,
+      elapsedMs: gameStartedAt > 0 ? Math.max(0, Date.now() - gameStartedAt) : 0,
+      moves: myClaims,
+      progress: won ? 1 : Math.min(0.95, myClaims / Math.max(1, boardSize)),
+      mistakes: 0,
+      custom: {
+        plies: game?.plies ?? 0,
+        claims: game?.claims ?? 0,
+        bridges: game?.bridges?.length ?? 0,
+        boardSize,
+      },
+    };
+  },
+  getVisibleState() {
+    if (!board || !game || !renderer?.camera || !renderer?.boardMesh) {
+      return { ready: false, isMyTurn: false, cells: [], arcs: [] };
+    }
+    const camera = renderer.camera;
+    camera.updateMatrixWorld(true);
+    const rect = renderer.canvas.getBoundingClientRect();
+    const hudRect = document.getElementById('hud')?.getBoundingClientRect() ?? null;
+    const h = renderer.boardMesh.height ?? 0.16;
+    const tmp = camera.position.clone();
+    const cells = board.cells.map((c) => {
+      let screen = null;
+      if (game.isLegal(c.id)) {
+        tmp.set(c.centroid[0], h, -c.centroid[1]).project(camera);
+        if (tmp.z >= -1 && tmp.z <= 1) {
+          const sx = rect.left + ((tmp.x + 1) / 2) * rect.width;
+          const sy = rect.top + ((-tmp.y + 1) / 2) * rect.height;
+          const inBounds = sx >= 24 && sx <= rect.width - 24 && sy >= 24 && sy <= rect.height - 24;
+          const inHud =
+            hudRect &&
+            sx >= hudRect.left - 8 &&
+            sx <= hudRect.right + 8 &&
+            sy >= hudRect.top - 8 &&
+            sy <= hudRect.bottom + 8;
+          if (inBounds && !inHud && renderer.pick(sx, sy) === c.id) {
+            screen = { x: Math.round(sx), y: Math.round(sy) };
+          }
+        }
+      }
+      return {
+        id: c.id,
+        owner: game.owner[c.id],
+        legal: game.isLegal(c.id),
+        neighbors: Array.from(c.neighbors),
+        screen,
+      };
+    });
+    return {
+      ready: true,
+      isMyTurn: game.phase === 'playing' && !isBotTurn() && isInteractive(),
+      myColour: game.colourOf(0),
+      oppColour: game.colourOf(1),
+      plies: game.plies,
+      arcs: board.arcs.map((a) => ({ owner: a.owner, cells: Array.from(a.cells) })),
+      cells,
+    };
+  },
 });
 
 // ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------

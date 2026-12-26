@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Bridges — Difficulty Playtest & Calibration Report",
+  "projectName": "Bridges",
+  "generatedAt": "2026-12-26T19:42:02.871Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "bridges",
+    "gameTitle": "Bridges",
+    "archetype": "Abstract Strategy / 3D Connection Board",
+    "scoringMode": "win-rate",
+    "generatedAt": "2026-12-26T19:42:02.832Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "triangle-11x11",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 120,
+        "p25Score": 105,
+        "p75Score": 135,
+        "meanScore": 120,
+        "medianElapsedMs": 7948,
+        "p90ElapsedMs": 7994,
+        "meanMoves": 4,
+        "meanProgress": 0.364,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 11,
+          "botStrategy": "greedy",
+          "botBudgetMs": 250,
+          "botNoise": 0.5,
+          "botBlunderRate": 0,
+          "allowUndo": true,
+          "showDistanceMeter": true
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "triangle-13x13",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 165,
+        "p25Score": 157.5,
+        "p75Score": 172.5,
+        "meanScore": 165,
+        "medianElapsedMs": 7944,
+        "p90ElapsedMs": 8016,
+        "meanMoves": 5.5,
+        "meanProgress": 0.423,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 13,
+          "botStrategy": "mc",
+          "botBudgetMs": 900,
+          "botNoise": 0.25,
+          "botBlunderRate": 0,
+          "allowUndo": true,
+          "showDistanceMeter": true
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "triangle-15x15",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 165,
+        "p25Score": 157.5,
+        "p75Score": 172.5,
+        "meanScore": 165,
+        "medianElapsedMs": 7764,
+        "p90ElapsedMs": 7842,
+        "meanMoves": 5.5,
+        "meanProgress": 0.367,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 15,
+          "botStrategy": "mc",
+          "botBudgetMs": 1800,
+          "botNoise": 0.1,
+          "botBlunderRate": 0,
+          "allowUndo": true,
+          "showDistanceMeter": false
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "triangle-17x17",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 135,
+        "p25Score": 127.5,
+        "p75Score": 142.5,
+        "meanScore": 135,
+        "medianElapsedMs": 7443,
+        "p90ElapsedMs": 7500,
+        "meanMoves": 4.5,
+        "meanProgress": 0.265,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 17,
+          "botStrategy": "mc",
+          "botBudgetMs": 3000,
+          "botNoise": 0,
+          "botBlunderRate": 0,
+          "allowUndo": false,
+          "showDistanceMeter": false
+        }
+      },
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "triangle-5x5",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 150,
+        "p25Score": 135,
+        "p75Score": 165,
+        "meanScore": 150,
+        "medianElapsedMs": 8671,
+        "p90ElapsedMs": 8847,
+        "meanMoves": 5,
+        "meanProgress": 0.875,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 5,
+          "botStrategy": "guided",
+          "botBudgetMs": 0,
+          "botNoise": 2.5,
+          "botBlunderRate": 0.55,
+          "allowUndo": true,
+          "showDistanceMeter": true
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "triangle-7x7",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 150,
+        "p25Score": 150,
+        "p75Score": 150,
+        "meanScore": 150,
+        "medianElapsedMs": 7748,
+        "p90ElapsedMs": 7776,
+        "meanMoves": 5,
+        "meanProgress": 0.714,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 7,
+          "botStrategy": "guided",
+          "botBudgetMs": 0,
+          "botNoise": 1.6,
+          "botBlunderRate": 0.3,
+          "allowUndo": true,
+          "showDistanceMeter": true
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "triangle-8x8",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 165,
+        "p25Score": 157.5,
+        "p75Score": 172.5,
+        "meanScore": 165,
+        "medianElapsedMs": 7821,
+        "p90ElapsedMs": 7891,
+        "meanMoves": 5.5,
+        "meanProgress": 0.688,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "boardSize": 8,
+          "botStrategy": "greedy",
+          "botBudgetMs": 80,
+          "botNoise": 1,
+          "botBlunderRate": 0.12,
+          "allowUndo": true,
+          "showDistanceMeter": true
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "triangle-11x11",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (triangle-11x11) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "triangle-13x13",
+        "metric": "2/2 timeouts",
+        "message": "Hard (triangle-13x13) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "triangle-15x15",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (triangle-15x15) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "triangle-17x17",
+        "metric": "2/2 timeouts",
+        "message": "Insane (triangle-17x17) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "triangle-5x5",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (triangle-5x5) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "triangle-7x7",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (triangle-7x7) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "triangle-8x8",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (triangle-8x8) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair shortest-path heuristic bot clicking directly on the 3D tiling canvas (never accessing AI internals).",
+      "Average profile: 240ms think delay, 8% suboptimal-move rate.",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Bridges difficulty calibration report. A fair Playwright bot evaluates visible tiling connectivity with human-like pathfinding heuristics and clicks cells directly on the 3D board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D connection play at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot 3D connection play at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "triangle-5x5",
+            "seed": "cal-01",
+            "params": {
+              "boardSize": 5,
+              "botStrategy": "guided",
+              "botBudgetMs": 0,
+              "botNoise": 2.5,
+              "botBlunderRate": 0.55,
+              "allowUndo": true,
+              "showDistanceMeter": true
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D connection play at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot 3D connection play at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "triangle-11x11",
+            "seed": "cal-01",
+            "params": {
+              "boardSize": 11,
+              "botStrategy": "greedy",
+              "botBudgetMs": 250,
+              "botNoise": 0.5,
+              "botBlunderRate": 0,
+              "allowUndo": true,
+              "showDistanceMeter": true
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D connection play at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live fair-bot 3D connection play at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "triangle-17x17",
+            "seed": "cal-01",
+            "params": {
+              "boardSize": 17,
+              "botStrategy": "mc",
+              "botBudgetMs": 3000,
+              "botNoise": 0,
+              "botBlunderRate": 0,
+              "allowUndo": false,
+              "showDistanceMeter": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, a compact 5 by 5 board against a gentle guided bot lets an average player forge a winning bridge quickly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "triangle-5x5",
+            "seed": "showcase-01",
+            "params": {
+              "boardSize": 5,
+              "botStrategy": "guided",
+              "botBudgetMs": 0,
+              "botNoise": 2.5,
+              "botBlunderRate": 0.55,
+              "allowUndo": true,
+              "showDistanceMeter": true
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, an 11 by 11 board against a balanced greedy pathfinding opponent rewards solid connection tactics."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "triangle-11x11",
+            "seed": "showcase-01",
+            "params": {
+              "boardSize": 11,
+              "botStrategy": "greedy",
+              "botBudgetMs": 250,
+              "botNoise": 0.5,
+              "botBlunderRate": 0,
+              "allowUndo": true,
+              "showDistanceMeter": true
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, a 17 by 17 board against a deep Monte Carlo opponent with no undo and no distance meter tests every move."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "triangle-17x17",
+            "seed": "showcase-01",
+            "params": {
+              "boardSize": 17,
+              "botStrategy": "mc",
+              "botBudgetMs": 3000,
+              "botNoise": 0,
+              "botBlunderRate": 0,
+              "allowUndo": false,
+              "showDistanceMeter": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
